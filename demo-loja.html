@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Demo Factor 5 — Loja</title>
+    <title>Demo Factor 5 — Loja de Roupa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -21,6 +21,7 @@
         --orange:#ff7a1a;
         --orange-soft:#c75100;
         --line:rgba(23,74,140,.15);
+        /* WhatsApp (tema claro) */
         --wa-header:#f0f2f5;
         --wa-bg:#efeae2;
         --wa-in:#ffffff;
@@ -31,17 +32,18 @@
         --wa-tick:#53bdeb;
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      html,body{height:100%;margin:0;overflow:hidden}
       body{
-        margin:0;
+        height:100dvh;
+        display:flex;
+        flex-direction:column;
         font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
         background:var(--bg);
         color:var(--ink);
         -webkit-font-smoothing:antialiased;
-        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-        overflow-x:hidden;
       }
-      .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;
+      .backdrop{
+        position:fixed;inset:0;z-index:-1;pointer-events:none;
         background:
           radial-gradient(560px 380px at 12% -6%,rgba(10,127,224,.13),transparent 65%),
           radial-gradient(520px 360px at 96% 108%,rgba(255,122,26,.12),transparent 65%),
@@ -49,109 +51,86 @@
           linear-gradient(90deg,rgba(30,100,180,.055) 1px,transparent 1px);
         background-size:auto,auto,44px 44px,44px 44px;
       }
+
+      /* ---------- Estrutura de ecrã único centrada ---------- */
       .wrap{
-        max-width:1160px;margin:0 auto;
-        padding:30px 20px 44px;
-        display:grid;gap:30px;
-        grid-template-columns:minmax(0,1fr);
-        grid-template-areas:"intro" "phone" "benefits";
-      }
-      .wrap>*{min-width:0}
-      @media(min-width:980px){
-        .wrap{
-          grid-template-columns:minmax(0,1fr) 432px;
-          grid-template-areas:"intro phone" "benefits phone";
-          grid-template-rows:auto 1fr;
-          column-gap:64px;row-gap:8px;
-          padding-top:52px;
-          align-items:start;
-        }
+        flex:1;
+        min-height:0;
+        width:100%;
+        max-width:780px;
+        margin:0 auto;
+        padding:12px 16px max(10px,env(safe-area-inset-bottom,0px));
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:8px;
+        overflow:hidden;
       }
 
-      .intro{grid-area:intro;max-width:560px}
-      .brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-      .brand-mark{
-        width:34px;height:34px;border-radius:10px;flex:none;
-        display:grid;place-items:center;
-        background:linear-gradient(135deg,var(--blue),#0b63c4);
-        font-family:"Sora",sans-serif;font-weight:800;font-size:15px;color:#fff;
-        box-shadow:0 6px 18px rgba(10,127,224,.30);
-      }
-      .brand-name{font-family:"Sora",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em}
-      .brand-name span{color:var(--orange)}
-      .demo-badge{
-        margin-left:auto;
-        font-size:11.5px;font-weight:700;letter-spacing:.04em;
-        color:var(--orange-soft);
-        border:1px solid rgba(255,122,26,.45);
-        background:rgba(255,122,26,.10);
-        padding:5px 10px;border-radius:999px;white-space:nowrap;
+      /* ---------- Título compacto no topo ---------- */
+      .intro{
+        flex:none;
+        width:100%;
+        text-align:center;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
       }
       h1{
         font-family:"Sora",sans-serif;
-        font-size:clamp(29px,5.4vw,44px);
-        line-height:1.13;font-weight:800;letter-spacing:-.015em;
-        margin:0 0 16px;
+        font-size:clamp(15px,2.2vw,20px);
+        line-height:1.25;font-weight:800;letter-spacing:-.015em;
+        margin:2px 0 0;
+        max-width:none;
       }
       h1 .hl-blue{color:var(--blue-soft)}
       h1 .hl-orange{color:var(--orange-soft)}
-      .lede{font-size:16.5px;line-height:1.6;color:var(--muted);margin:0;max-width:52ch}
-      .lede strong{color:var(--ink);font-weight:700}
 
-      .benefits{grid-area:benefits;max-width:560px}
-      .benefits h2{
-        font-family:"Sora",sans-serif;font-size:15px;font-weight:700;
-        letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
-        margin:6px 0 6px;
+      /* ---------- Coluna do telemóvel (centrada e flexível) ---------- */
+      .phone-col{
+        flex:1;
+        min-height:0;
+        width:100%;
+        max-width:396px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:6px;
       }
-      .benefit{
-        display:flex;gap:16px;padding:18px 2px;
-        border-top:1px solid var(--line);
-      }
-      .benefit:last-of-type{border-bottom:1px solid var(--line)}
-      .benefit-icon{
-        width:44px;height:44px;border-radius:13px;flex:none;
-        display:grid;place-items:center;
-        background:rgba(10,127,224,.10);
-        border:1px solid rgba(10,127,224,.24);
-        color:var(--blue-soft);
-      }
-      .benefit:nth-child(3) .benefit-icon{background:rgba(255,122,26,.12);border-color:rgba(255,122,26,.32);color:var(--orange-soft)}
-      .benefit h3{margin:2px 0 5px;font-size:16.5px;font-weight:800}
-      .benefit p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
-      .fineprint{margin:20px 0 0;font-size:13.5px;line-height:1.6;color:var(--faint)}
-      .fineprint strong{color:var(--muted)}
-
-      .phone-col{grid-area:phone;width:100%;max-width:432px;margin:0 auto}
-      @media(min-width:980px){.phone-col{position:sticky;top:28px}}
       .hint{
-        display:flex;align-items:center;gap:8px;
-        font-size:13.5px;font-weight:600;color:var(--muted);
-        margin:0 4px 12px;
+        flex:none;
+        display:flex;align-items:center;justify-content:center;gap:6px;
+        font-size:12px;font-weight:600;color:var(--muted);
+        margin:0;
+        line-height:1.2;
       }
       .hint .dot{
-        width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none;
+        width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none;
         animation:pulse 1.8s ease-in-out infinite;
       }
-      @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.45)}50%{box-shadow:0 0 0 7px rgba(255,122,26,0)}}
+      @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.45)}50%{box-shadow:0 0 0 6px rgba(255,122,26,0)}}
 
       .steps{
-        display:flex;list-style:none;margin:0 2px 16px;padding:0;
+        flex:none;
+        width:100%;
+        display:flex;list-style:none;margin:0;padding:0;
       }
       .steps li{
         flex:1;text-align:center;position:relative;
-        font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--faint);
-        padding-top:20px;
+        font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--faint);
+        padding-top:15px;
+        white-space:nowrap;
       }
       .steps li::before{
-        content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
-        width:11px;height:11px;border-radius:50%;
+        content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);
+        width:9px;height:9px;border-radius:50%;
         background:var(--panel);border:2px solid rgba(30,100,180,.35);
         transition:background .3s,border-color .3s;
         z-index:1;
       }
       .steps li::after{
-        content:"";position:absolute;top:10px;left:calc(-50% + 8px);right:calc(50% + 8px);
+        content:"";position:absolute;top:6px;left:calc(-50% + 7px);right:calc(50% + 7px);
         height:2px;background:rgba(30,100,180,.20);
       }
       .steps li:first-child::after{display:none}
@@ -159,138 +138,132 @@
       .steps li.done::before{background:var(--blue);border-color:var(--blue)}
       .steps li.done::after{background:var(--blue)}
       .steps li.current{color:var(--orange-soft)}
-      .steps li.current::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,26,.20)}
+      .steps li.current::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.20)}
 
+      /* ---------- Telemóvel ---------- */
       .phone{
-        border-radius:46px;
-        padding:11px;
+        flex:1 1 0;
+        min-height:0;
+        width:100%;
+        max-height:620px;
+        display:flex;
+        flex-direction:column;
+        border-radius:36px;
+        padding:7px;
         background:linear-gradient(160deg,#ffffff,#d7e3f2 45%,#eef3fa);
         border:1px solid rgba(30,80,150,.20);
-        box-shadow:0 30px 60px rgba(18,52,92,.20),0 8px 22px rgba(18,52,92,.12),inset 0 1px 0 rgba(255,255,255,.9);
+        box-shadow:0 20px 46px rgba(18,52,92,.18),0 6px 16px rgba(18,52,92,.10),inset 0 1px 0 rgba(255,255,255,.9);
       }
       .screen{
-        border-radius:37px;overflow:hidden;
+        flex:1;
+        min-height:0;
+        width:100%;
+        border-radius:29px;
+        overflow:hidden;
         background:var(--wa-bg);
-        display:flex;flex-direction:column;
-        height:min(700px,calc(100dvh - 210px));
-        min-height:540px;
+        display:flex;
+        flex-direction:column;
         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
         position:relative;
       }
-      @media(max-width:560px){
-        .screen{height:min(640px,calc(100dvh - 190px));min-height:500px}
-      }
       .statusbar{
         flex:none;display:flex;align-items:center;justify-content:space-between;
-        padding:12px 26px 4px;background:var(--wa-header);color:var(--wa-text);
-        font-size:13.5px;font-weight:600;position:relative;
+        padding:8px 22px 2px;background:var(--wa-header);color:var(--wa-text);
+        font-size:12px;font-weight:600;position:relative;
       }
       .statusbar .island{
-        position:absolute;left:50%;top:8px;transform:translateX(-50%);
-        width:96px;height:24px;border-radius:14px;background:#000;
+        position:absolute;left:50%;top:5px;transform:translateX(-50%);
+        width:78px;height:17px;border-radius:12px;background:#000;
       }
-      .status-icons{display:flex;align-items:center;gap:6px;color:var(--wa-text)}
+      .status-icons{display:flex;align-items:center;gap:5px;color:var(--wa-text)}
       .wa-header{
-        flex:none;display:flex;align-items:center;gap:11px;
+        flex:none;display:flex;align-items:center;gap:9px;
         background:var(--wa-header);color:var(--wa-text);
-        padding:8px 14px 11px;
+        padding:5px 12px 7px;
       }
       .wa-back{color:var(--wa-text);opacity:.9;flex:none}
       .avatar{
-        width:40px;height:40px;border-radius:50%;flex:none;
+        width:32px;height:32px;border-radius:50%;flex:none;
         display:grid;place-items:center;color:#fff;
         background:linear-gradient(135deg,#ff8a3d,#e85d04);
         box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
       }
       .wa-who{min-width:0;flex:1}
-      .wa-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .wa-status{font-size:12.5px;color:var(--wa-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wa-name{font-size:14.5px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wa-status{font-size:11.5px;line-height:1.2;color:var(--wa-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .wa-status.typing{color:#128c7e}
-      .wa-actions{display:flex;gap:20px;color:var(--wa-text);flex:none;padding-right:4px}
-      @media(max-width:560px){
-        .wa-header{gap:9px;padding:8px 12px 11px}
-        .avatar{width:38px;height:38px}
-        .wa-name{font-size:15.5px}
-        .wa-actions{gap:0;padding-right:2px}
+      .wa-actions{display:flex;gap:14px;color:var(--wa-text);flex:none;padding-right:2px}
+      @media(max-width:420px){
         .wa-actions svg:first-child{display:none}
       }
 
       .chat{
-        flex:1;overflow-y:auto;overscroll-behavior:contain;
-        padding:16px 14px 12px;
-        display:flex;flex-direction:column;gap:5px;
+        flex:1;
+        min-height:0;
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        padding:10px 11px 8px;
+        display:flex;flex-direction:column;gap:4px;
         background:
           radial-gradient(rgba(84,101,111,.08) 1px,transparent 1.4px) 0 0/22px 22px,
           var(--wa-bg);
         scrollbar-width:thin;scrollbar-color:rgba(84,101,111,.4) transparent;
       }
       .divider{
-        align-self:center;margin:14px 0 10px;
+        align-self:center;margin:8px 0 6px;
         background:#ffffff;color:#54656f;
-        font-size:11.5px;font-weight:500;letter-spacing:.02em;
-        padding:5px 12px;border-radius:8px;
+        font-size:10.5px;font-weight:500;letter-spacing:.02em;
+        padding:3px 10px;border-radius:7px;
         box-shadow:0 1px 1px rgba(11,20,26,.13);
         text-align:center;
       }
-      .divider:first-child{margin-top:2px}
+      .divider:first-child{margin-top:0}
       .row{display:flex;width:100%}
       .row.in{justify-content:flex-start}
       .row.out{justify-content:flex-end}
       .bubble{
-        max-width:84%;
-        padding:7px 10px 6px;
-        font-size:14.8px;line-height:1.42;color:var(--wa-text);
+        max-width:86%;
+        padding:6px 9px 5px;
+        font-size:13.5px;line-height:1.36;color:var(--wa-text);
         border-radius:9px;
         box-shadow:0 1px 1px rgba(11,20,26,.13);
         overflow-wrap:break-word;
-        animation:pop .28s ease both;
+        animation:pop .26s ease both;
       }
       .row.in .bubble{background:var(--wa-in);border-top-left-radius:2px}
       .row.out .bubble{background:var(--wa-out);border-top-right-radius:2px}
-      @keyframes pop{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+      @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
       .bubble .meta{
-        float:right;margin:9px 0 0 10px;
-        font-size:11px;color:rgba(17,27,33,.55);
-        display:inline-flex;align-items:center;gap:3px;
+        float:right;margin:7px 0 0 8px;
+        font-size:10px;color:rgba(17,27,33,.55);
+        display:inline-flex;align-items:center;gap:2px;
         user-select:none;
       }
-      .bubble .ticks{color:var(--wa-tick);font-size:12px;letter-spacing:-4px}
+      .bubble .ticks{color:var(--wa-tick);font-size:11px;letter-spacing:-3.5px}
       .bubble strong{font-weight:700}
-      .confirm-card{margin-top:8px;border-top:1px solid rgba(17,27,33,.12);padding-top:8px;display:grid;gap:5px}
-      .confirm-card div{display:flex;gap:8px;font-size:14px}
-      .confirm-card span{color:var(--wa-dim);flex:none;width:74px}
-      .confirm-card .total{font-weight:700}
-      .stars{color:#e8a00c;letter-spacing:2px;font-size:16px}
-      .swatch{
-        width:16px;height:16px;border-radius:50%;flex:none;
-        border:1px solid rgba(17,27,33,.25);
-        display:inline-block;
-      }
+      .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
+      .confirm-card div{display:flex;gap:8px;font-size:12.8px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:68px}
+      .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
 
-      .typing-bubble{
-        display:inline-flex;gap:4px;align-items:center;
-        padding:13px 14px;
-      }
-      .typing-bubble i{
-        width:7px;height:7px;border-radius:50%;background:#8696a0;
-        animation:blink 1.1s infinite;
-      }
+      .typing-bubble{display:inline-flex;gap:4px;align-items:center;padding:10px 12px}
+      .typing-bubble i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:blink 1.1s infinite}
       .typing-bubble i:nth-child(2){animation-delay:.18s}
       .typing-bubble i:nth-child(3){animation-delay:.36s}
       @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 
       .choices{
-        align-self:flex-start;width:min(88%,330px);
+        align-self:flex-start;width:min(90%,320px);
         display:flex;flex-direction:column;gap:2px;
-        margin:3px 0 8px;
-        animation:pop .3s ease both;
+        margin:2px 0 6px;
+        animation:pop .26s ease both;
       }
       .choices button{
         appearance:none;border:0;cursor:pointer;
         background:var(--wa-in);color:var(--wa-link);
-        font:inherit;font-size:15px;font-weight:500;
-        padding:12px 14px;min-height:48px;
-        display:flex;align-items:center;justify-content:center;gap:8px;
+        font:inherit;font-size:13.5px;font-weight:600;
+        padding:8px 12px;min-height:36px;
+        display:flex;align-items:center;justify-content:center;gap:6px;
         text-align:center;
         box-shadow:0 1px 1px rgba(11,20,26,.13);
         transition:background .15s;
@@ -301,62 +274,91 @@
       .choices button:only-child{border-radius:9px}
       .choices button:hover,.choices button:active{background:#f5f6f6}
       .choices button:focus-visible{outline:2px solid var(--wa-link);outline-offset:2px}
-      .choices button .sub{display:block;font-size:12px;color:var(--wa-dim);font-weight:400;margin-top:1px}
+      .choices button .sub{display:block;font-size:11.5px;color:var(--wa-dim);font-weight:400;margin-top:1px}
       .choices button .stack{display:block}
-      .choices.grid{
-        display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(88%,330px);
-      }
+      .choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(90%,320px)}
       .choices.grid button{border-radius:9px;color:var(--wa-text);font-weight:600}
       .choices.grid button:hover{color:var(--wa-link)}
-      .choices.leaving{opacity:0;transform:translateY(-4px);transition:opacity .22s,transform .22s;pointer-events:none}
+      .choices.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(90%,320px)}
+      .choices.sizes button{border-radius:9px;color:var(--wa-text);font-weight:600;padding:8px 6px}
+      .choices.sizes button:hover{color:var(--wa-link)}
+      .choices.sizes button.span-all{grid-column:1 / -1;color:var(--wa-link);font-weight:500;font-size:12.8px}
+      .choices.leaving{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
 
       .wa-inputbar{
-        flex:none;display:flex;align-items:center;gap:8px;
-        padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));
+        flex:none;display:flex;align-items:center;gap:7px;
+        padding:5px 8px 7px;
         background:transparent;
       }
       .wa-field{
-        flex:1;display:flex;align-items:center;gap:10px;
-        background:#ffffff;border-radius:26px;
+        flex:1;display:flex;align-items:center;gap:8px;
+        background:#ffffff;border-radius:24px;
         box-shadow:0 1px 2px rgba(11,20,26,.16);
-        padding:12px 16px;color:var(--wa-dim);font-size:15px;
+        padding:7px 13px;color:var(--wa-dim);font-size:13.5px;
       }
       .wa-mic{
-        width:48px;height:48px;border-radius:50%;flex:none;
+        width:35px;height:35px;border-radius:50%;flex:none;
         display:grid;place-items:center;background:#00a884;color:#fff;
       }
 
-      .end-note{
-        display:none;margin:18px 2px 0;
-        font-size:14.5px;line-height:1.55;color:var(--muted);text-align:center;
+      /* ---------- Rodapé compacto (altura fixa, sem scroll) ---------- */
+      .bottom-bar{
+        flex:none;
+        width:100%;
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:center;
+        gap:6px 12px;
+        padding-top:2px;
       }
-      .end-note.show{display:block;animation:pop .4s ease both}
-      .end-note strong{color:var(--ink)}
       .restart{
-        margin-top:16px;width:100%;
         appearance:none;cursor:pointer;
-        display:flex;align-items:center;justify-content:center;gap:10px;
-        font:inherit;font-size:15.5px;font-weight:800;
-        color:#fff;min-height:54px;padding:14px 20px;
-        border-radius:16px;border:1px solid rgba(10,127,224,.35);
+        display:inline-flex;align-items:center;justify-content:center;gap:7px;
+        font:inherit;font-size:13px;font-weight:800;
+        color:#fff;height:36px;padding:0 16px;
+        border-radius:999px;border:1px solid rgba(10,127,224,.35);
         background:linear-gradient(135deg,#1a8bf0,#0b63c4);
-        box-shadow:0 12px 26px rgba(10,127,224,.28);
+        box-shadow:0 6px 16px rgba(10,127,224,.26);
         transition:transform .15s,box-shadow .15s,background .2s;
+        white-space:nowrap;
         -webkit-tap-highlight-color:transparent;
       }
-      .restart:hover{transform:translateY(-1px);box-shadow:0 16px 30px rgba(10,127,224,.34)}
+      .restart:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(10,127,224,.32)}
       .restart:active{transform:translateY(0)}
-      .restart:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+      .restart:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
       .restart.attention{
         background:linear-gradient(135deg,#ff8a3d,#e85d04);
         border-color:rgba(255,138,61,.55);
-        box-shadow:0 12px 26px rgba(255,122,26,.32);
+        box-shadow:0 6px 16px rgba(255,122,26,.30);
       }
       .restart svg{transition:transform .5s ease}
       .restart:active svg{transform:rotate(-180deg)}
 
+      .micro,.end-note{
+        margin:0;
+        font-size:11px;
+        line-height:1.25;
+        color:var(--faint);
+        text-align:center;
+      }
+      .end-note{display:none;color:var(--muted)}
+      .end-note.show{display:block;animation:pop .35s ease both}
+      .end-note strong{color:var(--ink)}
+
+      /* Ajuste extra para janelas muito baixas */
+      @media(max-height:660px){
+        .wrap{padding:6px 12px 6px;gap:5px}
+        h1{font-size:clamp(14px,2vw,18px);margin-bottom:0}
+        .phone-col{gap:4px}
+        .hint{font-size:11px}
+        .steps li{padding-top:13px;font-size:9px}
+        .choices button{min-height:31px;padding:5px 10px;font-size:12.8px}
+        .bubble{font-size:12.8px;padding:5px 8px 4px}
+        .restart{height:32px;font-size:12px;padding:0 14px}
+      }
+
       @media(prefers-reduced-motion:reduce){
-        html{scroll-behavior:auto}
         .bubble,.choices,.end-note.show{animation:none}
         .hint .dot,.typing-bubble i{animation:none}
         .restart,.restart svg{transition:none}
@@ -368,17 +370,7 @@
     <main class="wrap">
 
       <section class="intro">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">F5</div>
-          <div class="brand-name">Factor<span>5</span></div>
-          <span class="demo-badge">Demonstração · loja fictícia</span>
-        </div>
         <h1>A cliente encomenda às <span class="hl-orange">21h52</span>. A loja responde <span class="hl-blue">sozinha</span>.</h1>
-        <p class="lede">
-          Isto é uma <strong>simulação interativa</strong> de uma conversa de WhatsApp com uma loja
-          de roupa fictícia do Cartaxo. Toque nas opções da conversa, tal como faria a cliente —
-          demora menos de um minuto e mostra o percurso completo, da encomenda à avaliação.
-        </p>
       </section>
 
       <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
@@ -398,24 +390,24 @@
               <span>21:52</span>
               <span class="island"></span>
               <span class="status-icons">
-                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
-                <svg width="16" height="11" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM8 5.9c1.7 0 3.3.67 4.5 1.86l-1.7 1.7A4 4 0 0 0 8 8.4c-1.06 0-2.06.4-2.8 1.06L3.5 7.76A6.4 6.4 0 0 1 8 5.9ZM8 .9c2.9 0 5.63 1.13 7.68 3.18l-1.7 1.7A8.5 8.5 0 0 0 8 3.4c-2.27 0-4.4.88-6 2.38L.32 4.08A10.9 10.9 0 0 1 8 .9Z" transform="translate(0,-1.4) scale(.92)"/></svg>
-                <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg>
+                <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+                <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM8 5.9c1.7 0 3.3.67 4.5 1.86l-1.7 1.7A4 4 0 0 0 8 8.4c-1.06 0-2.06.4-2.8 1.06L3.5 7.76A6.4 6.4 0 0 1 8 5.9ZM8 .9c2.9 0 5.63 1.13 7.68 3.18l-1.7 1.7A8.5 8.5 0 0 0 8 3.4c-2.27 0-4.4.88-6 2.38L.32 4.08A10.9 10.9 0 0 1 8 .9Z" transform="translate(0,-1.4) scale(.92)"/></svg>
+                <svg width="22" height="11" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg>
               </span>
             </div>
 
             <div class="wa-header">
-              <svg class="wa-back" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               <div class="avatar" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 7.5 5.5 11 8 9.8V20h8V9.8l2.5 1.2 2-3.5L15 4a3 3 0 0 1-6 0Z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
               </div>
               <div class="wa-who">
                 <div class="wa-name">Loja Exemplo</div>
                 <div class="wa-status" id="waStatus">online · responde de imediato</div>
               </div>
               <div class="wa-actions" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
               </div>
             </div>
 
@@ -423,62 +415,24 @@
 
             <div class="wa-inputbar" aria-hidden="true">
               <div class="wa-field">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
                 Mensagem
               </div>
               <div class="wa-mic">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
               </div>
             </div>
           </div>
         </div>
 
-        <p class="end-note" id="endNote"><strong>Fim da simulação.</strong> Foi isto que a cliente viu, do início ao fim — sem ninguém ter de interromper o atendimento ao balcão para responder a mensagens.</p>
-
-        <button class="restart" id="restartBtn" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>
-          Recomeçar a simulação
-        </button>
-      </section>
-
-      <section class="benefits" aria-label="Benefícios para a loja">
-        <h2>O que isto faz pela sua loja</h2>
-
-        <div class="benefit">
-          <div class="benefit-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
-          </div>
-          <div>
-            <h3>Encomendas mesmo com a loja fechada</h3>
-            <p>À noite, ao domingo ou a meio de um atendimento: a cliente escolhe a peça, o tamanho e a cor, e a encomenda fica feita — em vez de ir comprar a uma loja online.</p>
-          </div>
+        <div class="bottom-bar">
+          <button class="restart" id="restartBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>
+            Recomeçar simulação
+          </button>
+          <p class="micro" id="fineprint">Sem compromisso · adaptável à sua loja.</p>
+          <p class="end-note" id="endNote"><strong>Fim da simulação.</strong> Tudo sem interromper o atendimento.</p>
         </div>
-
-        <div class="benefit">
-          <div class="benefit-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <div>
-            <h3>Tamanhos, cores e stock sem telefonemas</h3>
-            <p>As perguntas de sempre — «tem em M?», «há noutra cor?», «quando posso levantar?» — são respondidas na hora, e a peça fica reservada em nome da cliente.</p>
-          </div>
-        </div>
-
-        <div class="benefit">
-          <div class="benefit-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg>
-          </div>
-          <div>
-            <h3>Aviso de recolha e mais avaliações no Google</h3>
-            <p>Quando a encomenda está pronta, a cliente é avisada automaticamente — com opção de trocar o tamanho. Depois da compra, um pedido simpático de avaliação, no momento em que está mais satisfeita.</p>
-          </div>
-        </div>
-
-        <p class="fineprint">
-          <strong>Demonstração Factor 5, sem compromisso.</strong> A loja, as peças e os preços
-          são fictícios; numa implementação real, adaptamos tudo à sua loja — catálogo, tamanhos,
-          stock, horários, entregas e o tom das mensagens.
-        </p>
       </section>
 
     </main>
@@ -490,28 +444,48 @@
         var chat = document.getElementById("chat");
         var statusEl = document.getElementById("waStatus");
         var endNote = document.getElementById("endNote");
+        var fineprint = document.getElementById("fineprint");
         var restartBtn = document.getElementById("restartBtn");
         var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        var PIECES = [
-          { label: "Camisola de malha", sub: "34,90 €", name: "Camisola de malha", price: 34.90, client: "Queria encomendar a camisola de malha, por favor." },
-          { label: "Casaco de ganga", sub: "49,90 €", name: "Casaco de ganga", price: 49.90, client: "Queria encomendar o casaco de ganga, por favor." },
-          { label: "Calças de sarja", sub: "39,90 €", name: "Calças de sarja", price: 39.90, client: "Queria encomendar as calças de sarja, por favor." }
+        var SHIPPING_COST = 3.9;
+        var FREE_SHIPPING_MIN = 50;
+
+        var PRODUCTS = [
+          {
+            name: "Camisola de malha",
+            lower: "camisola de malha",
+            art: "a",
+            price: 34.9,
+            client: "Queria encomendar a camisola de malha.",
+            colors: ["Bege", "Cinzento", "Preto", "Azul-marinho"]
+          },
+          {
+            name: "Casaco de ganga",
+            lower: "casaco de ganga",
+            art: "o",
+            price: 49.9,
+            client: "Queria encomendar o casaco de ganga.",
+            colors: ["Azul clássico", "Azul claro", "Preto"]
+          },
+          {
+            name: "Calças de sarja",
+            lower: "calças de sarja",
+            art: "as",
+            price: 39.9,
+            client: "Queria encomendar as calças de sarja.",
+            colors: ["Caqui", "Preto", "Azul-marinho", "Cru"]
+          }
         ];
-        var SIZES = ["S", "M", "L", "XL"];
-        var COLOURS = [
-          { label: "Azul-marinho", hex: "#1e3a5f", client: "Em azul-marinho, por favor." },
-          { label: "Preto", hex: "#222222", client: "Em preto, por favor." },
-          { label: "Bege", hex: "#d6c2a3", client: "Em bege, por favor." }
-        ];
-        var DELIVERY = [
-          { label: "Levantar na loja", sub: "grátis · amanhã a partir das 10h", value: "pickup", fee: 0, detail: "Levantamento na loja — amanhã, a partir das 10h", client: "Prefiro levantar na loja." },
-          { label: "Envio para casa", sub: "+3,95 € · 2 a 3 dias úteis", value: "shipping", fee: 3.95, detail: "Envio para casa — 2 a 3 dias úteis", client: "Prefiro envio para casa." }
-        ];
+
+        var SIZES = ["XS", "S", "M", "L", "XL"];
 
         var runToken = 0;
 
+        function fmtEur(v) {
+          return v.toFixed(2).replace(".", ",") + " €";
+        }
         function sleep(ms) {
           return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
         }
@@ -535,10 +509,11 @@
             el.classList.add("done");
             el.classList.remove("current");
           });
+          fineprint.hidden = true;
+          endNote.classList.add("show");
+          restartBtn.classList.add("attention");
         }
-        function euros(n) {
-          return n.toFixed(2).replace(".", ",") + " €";
-        }
+        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
         function addDivider(text) {
           var d = document.createElement("div");
@@ -576,18 +551,18 @@
           statusEl.classList.remove("typing");
         }
 
-        async function shopSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 420 : pauseBefore);
+        async function storeSay(token, html, time, pauseBefore) {
+          await sleep(pauseBefore == null ? 400 : pauseBefore);
           guard(token);
           var t = showTyping();
-          await sleep(750 + Math.min(html.length * 4, 650));
+          await sleep(680 + Math.min(html.length * 4, 580));
           guard(token);
           hideTyping(t);
           addBubble("in", html, time);
         }
 
         async function clientSay(token, text, time) {
-          await sleep(260);
+          await sleep(240);
           guard(token);
           addBubble("out", text, time);
         }
@@ -599,18 +574,16 @@
             choices.forEach(function (choice) {
               var btn = document.createElement("button");
               btn.type = "button";
-              var swatch = choice.hex
-                ? '<span class="swatch" style="background:' + choice.hex + '" aria-hidden="true"></span>'
-                : "";
-              btn.innerHTML = swatch + (choice.sub
+              if (choice.cls) btn.className = choice.cls;
+              btn.innerHTML = choice.sub
                 ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label);
+                : choice.label;
               btn.addEventListener("click", function () {
                 if (token !== runToken) { reject({ cancelled: true }); return; }
                 box.classList.add("leaving");
                 setTimeout(function () {
                   if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 230);
+                }, reduced ? 0 : 210);
                 clientSay(token, choice.client, time).then(function () {
                   resolve(choice);
                 }, reject);
@@ -622,159 +595,265 @@
           });
         }
 
-        function sizeChoices(exclude) {
-          return SIZES.filter(function (s) { return s !== exclude; }).map(function (s) {
-            return { label: s, value: s, client: "O tamanho " + s + ", por favor." };
-          });
+        /* Próximos 3 dias úteis/de abertura (loja encerrada ao domingo). */
+        function nextDays() {
+          var days = [];
+          var d = new Date();
+          d.setDate(d.getDate() + 1);
+          var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+          var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+          var isTomorrow = true;
+          while (days.length < 3) {
+            if (d.getDay() !== 0) {
+              days.push({
+                label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                sub: isTomorrow ? "amanhã" : "",
+                full: cap(fmtFull.format(d)),
+                client: cap(fmtFull.format(d)) + ", por favor."
+              });
+            }
+            isTomorrow = false;
+            d.setDate(d.getDate() + 1);
+          }
+          return days;
+        }
+
+        async function showSizeGuide(token, time) {
+          await storeSay(token,
+            "📏 <strong>Guia rápido de tamanhos</strong>" +
+            '<div class="confirm-card">' +
+              "<div><span>XS · S</span>34 · 36</div>" +
+              "<div><span>M · L</span>38 · 40</div>" +
+              "<div><span>XL</span>42</div>" +
+            "</div>" +
+            "<div style=\"margin-top:6px\">Se estiver entre dois tamanhos, recomendamos o acima para maior conforto. Qual prefere?</div>",
+            time, 420);
+          guard(token);
         }
 
         async function sendConfirmation(token, order, time, changed) {
           setStep(3);
-          var title = changed ? "✅ <strong>Encomenda alterada</strong>" : "✅ <strong>Encomenda confirmada</strong>";
-          var payNote = order.delivery.value === "pickup"
-            ? "Pode pagar no levantamento, com multibanco ou MB WAY. Guardamos a peça reservada durante 48 horas — se precisar de trocar o tamanho, basta responder a esta mensagem."
-            : "Enviamos-lhe já o pedido de pagamento por MB WAY. Assim que estiver pago, preparamos o envio — se precisar de trocar o tamanho, basta responder a esta mensagem.";
-          var html = title +
-            '<div class="confirm-card">' +
-              "<div><span>Peça</span>" + order.piece.name + "</div>" +
-              "<div><span>Tamanho</span>" + order.size + "</div>" +
-              "<div><span>Cor</span>" + order.colour.label + "</div>" +
-              "<div><span>Entrega</span>" + order.delivery.detail + "</div>" +
-              '<div class="total"><span>Total</span>' + euros(order.piece.price + order.delivery.fee) + "</div>" +
-            "</div>" +
-            '<div style="margin-top:8px">' + payNote + "</div>";
-          await shopSay(token, html, time, 520);
+          var isPickup = order.method === "pickup";
+          var title = changed ? "✅ <strong>Recolha atualizada</strong>" : "✅ <strong>Encomenda confirmada</strong>";
+          var shipping = isPickup || order.item.price >= FREE_SHIPPING_MIN ? 0 : SHIPPING_COST;
+          var total = order.item.price + shipping;
+          var totalLabel = isPickup
+            ? fmtEur(total) + " (pago na loja)"
+            : shipping > 0
+              ? fmtEur(total) + " (incl. " + fmtEur(shipping) + " portes)"
+              : fmtEur(total) + " (portes grátis)";
+
+          var details =
+            "<div><span>Peça</span>" + order.item.name + "</div>" +
+            "<div><span>Tamanho</span>" + order.size + "</div>" +
+            "<div><span>Cor</span>" + order.color + "</div>";
+
+          if (isPickup) {
+            details +=
+              "<div><span>Recolha</span>" + order.day.full + "</div>" +
+              "<div><span>Local</span>Loja Exemplo — Cartaxo</div>" +
+              "<div><span>Horário</span>Seg–Sáb, 10h–13h · 14h30–19h</div>";
+          } else {
+            details +=
+              "<div><span>Envio</span>CTT · 24–48h úteis</div>" +
+              "<div><span>Pagam.</span>" + order.payment + "</div>";
+          }
+          details += "<div><span>Total</span>" + totalLabel + "</div>";
+
+          var outro = isPickup
+            ? "Guardamos a peça separada durante 3 dias. Pode experimentar à vontade na loja e trocar se necessário."
+            : "Enviamos já amanhã de manhã e partilhamos o código de seguimento aqui. Trocas grátis até 14 dias.";
+
+          await storeSay(token,
+            title + '<div class="confirm-card">' + details + "</div>" +
+            "<div style=\"margin-top:6px\">" + outro + "</div>",
+            time, 480);
           guard(token);
         }
 
         async function run(token) {
           setStep(1);
-          addDivider("Hoje · 21:52 — loja já fechada");
+          addDivider("Hoje · 21:52 — loja fechada");
 
-          await shopSay(token,
-            "Olá! 👋 Bem-vinda à <strong>Loja Exemplo</strong>, aqui no Cartaxo. " +
-            "Sou o assistente virtual da loja e respondo de imediato, a qualquer hora.",
-            "21:52", 650);
-          guard(token);
-          await shopSay(token, "Quer encomendar alguma peça? Estas são as mais procuradas esta semana:", "21:52", 380);
+          await storeSay(token,
+            "Olá! 👋 Bem-vinda à <strong>Loja Exemplo</strong>, aqui no Cartaxo. Sou o assistente virtual da loja e respondo de imediato, a qualquer hora.",
+            "21:52", 520);
           guard(token);
 
-          var pieceChoice = await askChoices(token, PIECES.map(function (p) {
-            return { label: p.label, sub: p.sub, client: p.client, value: p };
-          }), "", "21:53");
+          await storeSay(token,
+            "Quer encomendar alguma peça? Estas são as mais procuradas esta semana:",
+            "21:52", 340);
           guard(token);
-          var piece = pieceChoice.value;
 
+          var pickedProduct = await askChoices(token, PRODUCTS.map(function (p) {
+            return {
+              label: p.name,
+              sub: fmtEur(p.price),
+              client: p.client,
+              value: p
+            };
+          }), "", "21:52");
+          guard(token);
+          var item = pickedProduct.value;
+
+          /* ---------- Passo 2: Tamanho e cor ---------- */
           setStep(2);
-          await shopSay(token, "Boa escolha! <strong>" + piece.name + "</strong>, " + euros(piece.price) + ". Que tamanho procura?", "21:53", 420);
-          guard(token);
-          var sizeChoice = await askChoices(token, sizeChoices(null), "grid", "21:53");
-          guard(token);
-          var size = sizeChoice.value;
-
-          await shopSay(token, "E em que cor prefere?", "21:54", 420);
-          guard(token);
-          var colour = await askChoices(token, COLOURS, "", "21:54");
+          await storeSay(token,
+            "Ótima escolha! Qual é o seu tamanho para " + item.art + " <strong>" + item.lower + "</strong>?",
+            "21:53", 380);
           guard(token);
 
-          await shopSay(token,
-            "Temos o tamanho <strong>" + size + "</strong> em " + colour.label.toLowerCase() +
-            " em stock — fica reservado para si. Como prefere receber a encomenda?",
-            "21:54", 460);
-          guard(token);
-          var deliveryChoice = await askChoices(token, DELIVERY.map(function (d) {
-            return { label: d.label, sub: d.sub, client: d.client, value: d };
-          }), "", "21:55");
-          guard(token);
-          var delivery = deliveryChoice.value;
+          var size = null;
+          var guideShown = false;
+          while (!size) {
+            var sizeOpts = SIZES.map(function (s) {
+              return { label: s, value: s, client: "O tamanho " + s + ", por favor." };
+            });
+            if (!guideShown) {
+              sizeOpts.push({
+                label: "📏 Não tenho a certeza (ver guia)",
+                value: "guide",
+                client: "Pode mostrar-me o guia de tamanhos?",
+                cls: "span-all"
+              });
+            }
+            var sizeChoice = await askChoices(token, sizeOpts, "sizes", "21:53");
+            guard(token);
+            if (sizeChoice.value === "guide") {
+              guideShown = true;
+              await showSizeGuide(token, "21:53");
+            } else {
+              size = sizeChoice.value;
+            }
+          }
 
-          var order = { piece: piece, size: size, colour: colour, delivery: delivery };
+          await storeSay(token,
+            "Temos o tamanho <strong>" + size + "</strong> disponível! Que cor prefere?",
+            "21:53", 380);
+          guard(token);
+
+          var colorChoice = await askChoices(token, item.colors.map(function (c) {
+            return { label: c, value: c, client: "Em " + c.toLowerCase() + ", por favor." };
+          }), item.colors.length === 4 ? "grid" : "", "21:53");
+          guard(token);
+
+          await storeSay(token,
+            "Prefere recolher na loja (pode experimentar na hora) ou receber em casa?",
+            "21:54", 380);
+          guard(token);
+
+          var methodChoice = await askChoices(token, [
+            {
+              label: "🛍️ Recolha na loja",
+              sub: "Grátis · pode experimentar",
+              client: "Prefiro recolher na loja.",
+              value: "pickup"
+            },
+            {
+              label: "📦 Envio por correio",
+              sub: "24–48h · " + fmtEur(SHIPPING_COST) + " (grátis acima de 50 €)",
+              client: "Prefiro envio por correio.",
+              value: "ship"
+            }
+          ], "", "21:54");
+          guard(token);
+
+          var order = {
+            item: item,
+            size: size,
+            color: colorChoice.value,
+            method: methodChoice.value,
+            day: null,
+            payment: ""
+          };
+
+          if (order.method === "pickup") {
+            await storeSay(token, "Para que dia prefere passar pela loja?", "21:54", 360);
+            guard(token);
+            order.day = await askChoices(token, nextDays(), "", "21:54");
+            guard(token);
+          } else {
+            await storeSay(token, "Como prefere pagar?", "21:54", 360);
+            guard(token);
+            var payChoice = await askChoices(token, [
+              { label: "MB Way", client: "Por MB Way, por favor.", value: "MB Way" },
+              { label: "Multibanco", client: "Por referência Multibanco.", value: "Multibanco" }
+            ], "grid", "21:54");
+            guard(token);
+            order.payment = payChoice.value;
+          }
+
+          /* ---------- Passo 3: Confirmação ---------- */
           await sendConfirmation(token, order, "21:55", false);
           guard(token);
 
-          /* Aviso de recolha / envio — com possibilidade de trocar o tamanho. */
-          var firstNotice = true;
-          while (true) {
-            await sleep(reduced ? 200 : 1500);
-            guard(token);
-            setStep(4);
-            if (delivery.value === "pickup") {
-              addDivider(firstNotice ? "No dia seguinte · 10:15" : "Nova peça reservada · 10:15");
-              await shopSay(token,
-                "Olá! 🛍️ A sua encomenda está <strong>pronta a levantar</strong> na loja: " +
-                piece.name.toLowerCase() + ", tamanho " + order.size + ", " + colour.label.toLowerCase() +
-                ". Estamos abertos até às 19h. Consegue passar hoje?",
-                "10:15", 650);
-            } else {
-              addDivider(firstNotice ? "Dois dias depois · 09:40" : "Nova peça a caminho · 09:40");
-              await shopSay(token,
-                "Olá! 📦 A sua encomenda <strong>saiu hoje para entrega</strong>: " +
-                piece.name.toLowerCase() + ", tamanho " + order.size + ", " + colour.label.toLowerCase() +
-                ". Deve recebê-la ainda hoje.",
-                "09:40", 650);
-            }
-            guard(token);
-            var answer = await askChoices(token, [
-              {
-                label: delivery.value === "pickup" ? "Passo hoje a levantar" : "Perfeito, obrigada",
-                client: delivery.value === "pickup" ? "Passo hoje a levantar, obrigada!" : "Perfeito, obrigada!",
-                value: "confirm"
-              },
-              { label: "Preciso de trocar o tamanho", client: "Afinal preciso de trocar o tamanho, desculpe.", value: "swap" }
-            ], "", delivery.value === "pickup" ? "10:22" : "09:47");
-            guard(token);
-            if (answer.value === "confirm") {
-              await shopSay(token,
-                delivery.value === "pickup"
-                  ? "Ótimo, fica guardada no balcão em seu nome. Até logo! 👋"
-                  : "De nada! Se o tamanho não servir, diga-nos e tratamos da troca sem custos. 👋",
-                delivery.value === "pickup" ? "10:22" : "09:47", 450);
+          /* ---------- Passo 4: Recolha / Envio ---------- */
+          if (order.method === "pickup") {
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
               guard(token);
-              break;
+              addDivider("No dia da recolha · 10:15");
+              setStep(4);
+              await storeSay(token,
+                "Olá! 🛍️ A sua peça (<strong>" + order.item.name + " · tam. " + order.size + " · " + order.color + "</strong>) já está separada e pronta a levantar na loja do Cartaxo. Passa hoje por cá?",
+                "10:15", 600);
+              guard(token);
+              var answer = await askChoices(token, [
+                { label: "Sim, passo hoje", client: "Sim, passo hoje. Até já!", value: "confirm" },
+                { label: "Preciso de mudar o dia", client: "Preciso de mudar o dia da recolha.", value: "reschedule" }
+              ], "", "10:19");
+              guard(token);
+              if (answer.value === "confirm") {
+                await storeSay(token,
+                  "Perfeito, fica guardada até às 19h00! Se quiser experimentar ou ver outro tamanho, é só dizer quando chegar. Até já! 😊",
+                  "10:19", 420);
+                guard(token);
+                break;
+              }
+              await storeSay(token,
+                "Sem problema — obrigado por avisar, assim mantemos a peça reservada para si. Escolha o novo dia:",
+                "10:19", 420);
+              guard(token);
+              order.day = await askChoices(token, nextDays(), "", "10:20");
+              guard(token);
+              await sendConfirmation(token, order, "10:20", true);
+              guard(token);
             }
-            await shopSay(token,
-              "Sem problema nenhum — trocamos já. Que tamanho prefere em vez do " + order.size + "?",
-              delivery.value === "pickup" ? "10:22" : "09:47", 450);
-            guard(token);
-            setStep(2);
-            var newSize = await askChoices(token, sizeChoices(order.size), "grid", delivery.value === "pickup" ? "10:23" : "09:48");
-            guard(token);
-            order.size = newSize.value;
-            await shopSay(token,
-              "Temos o tamanho <strong>" + order.size + "</strong> em stock. Fica assim:",
-              delivery.value === "pickup" ? "10:23" : "09:48", 420);
-            guard(token);
-            await sendConfirmation(token, order, delivery.value === "pickup" ? "10:23" : "09:48", true);
-            guard(token);
-            firstNotice = false;
-          }
-
-          /* Pedido de avaliação depois da compra. */
-          await sleep(reduced ? 200 : 1500);
-          guard(token);
-          addDivider("Depois da compra");
-          setStep(5);
-          await shopSay(token,
-            "Obrigada pela compra! 💛 Se ficou satisfeita, uma avaliação no Google " +
-            "ajuda-nos muito a chegar a mais clientes aqui no Cartaxo. Leva menos de um minuto:",
-            "19:30", 650);
-          guard(token);
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Adorei, recomendo!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
-          ], "", "19:34");
-          guard(token);
-
-          if (review.value === "review") {
-            await shopSay(token, "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve.", "19:34", 500);
           } else {
-            await shopSay(token, "Sem problema nenhum. Obrigada pela visita e até breve! 👋", "19:34", 500);
+            await sleep(reduced ? 200 : 1400);
+            guard(token);
+            addDivider("No dia seguinte · 11:20");
+            setStep(4);
+            await storeSay(token,
+              "Olá! 📦 A sua encomenda (<strong>" + order.item.name + " · tam. " + order.size + " · " + order.color + "</strong>) já seguiu pelos CTT. Previsão de entrega: <strong>1 a 2 dias úteis</strong>.",
+              "11:20", 600);
+            guard(token);
           }
+
+          /* ---------- Passo 5: Avaliação ---------- */
+          await sleep(reduced ? 200 : 1400);
+          guard(token);
+          addDivider(order.method === "pickup" ? "Depois da visita" : "Depois da entrega");
+          setStep(5);
+          await storeSay(token,
+            "Obrigada pela preferência! 💛 Se ficou satisfeita com a peça, uma avaliação no Google ajuda-nos muito aqui no Cartaxo. Leva menos de um minuto:",
+            "18:30", 600);
+          guard(token);
+
+          var review = await askChoices(token, [
+            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Peça impecável e atendimento rápido, recomendo!', value: "review" },
+            { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
+          ], "", "18:34");
+          guard(token);
+
+          await storeSay(token,
+            review.value === "review"
+              ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve na loja."
+              : "Sem problema nenhum. Obrigada pela preferência e até breve! 👋",
+            "18:34", 460);
           guard(token);
 
           finishSteps();
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
           scrollChat();
         }
 
@@ -782,6 +861,7 @@
           runToken += 1;
           var token = runToken;
           chat.innerHTML = "";
+          fineprint.hidden = false;
           endNote.classList.remove("show");
           restartBtn.classList.remove("attention");
           statusEl.textContent = "online · responde de imediato";
