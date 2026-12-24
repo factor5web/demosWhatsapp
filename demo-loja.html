@@ -241,9 +241,25 @@
       }
       .bubble .ticks{color:var(--wa-tick);font-size:11px;letter-spacing:-3.5px}
       .bubble strong{font-weight:700}
+      .urgent-note{
+        display:block;
+        margin-top:5px;
+        padding-top:4px;
+        border-top:1px solid rgba(17,27,33,.10);
+        font-size:11.5px;
+        line-height:1.3;
+        color:var(--wa-dim);
+      }
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
       .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
-      .confirm-card div{display:flex;gap:8px;font-size:12.8px}
-      .confirm-card span{color:var(--wa-dim);flex:none;width:68px}
+      .confirm-card div{display:flex;gap:8px;font-size:12.6px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:88px}
+      .confirm-card .total{font-weight:700}
       .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
 
       .typing-bubble{display:inline-flex;gap:4px;align-items:center;padding:10px 12px}
@@ -279,10 +295,6 @@
       .choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(90%,320px)}
       .choices.grid button{border-radius:9px;color:var(--wa-text);font-weight:600}
       .choices.grid button:hover{color:var(--wa-link)}
-      .choices.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(90%,320px)}
-      .choices.sizes button{border-radius:9px;color:var(--wa-text);font-weight:600;padding:8px 6px}
-      .choices.sizes button:hover{color:var(--wa-link)}
-      .choices.sizes button.span-all{grid-column:1 / -1;color:var(--wa-link);font-weight:500;font-size:12.8px}
       .choices.leaving{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
 
       .wa-inputbar{
@@ -306,10 +318,10 @@
         flex:none;
         width:100%;
         display:flex;
-        flex-wrap:wrap;
+        flex-direction:column;
         align-items:center;
         justify-content:center;
-        gap:6px 12px;
+        gap:6px;
         padding-top:2px;
       }
       .restart{
@@ -335,16 +347,14 @@
       .restart svg{transition:transform .5s ease}
       .restart:active svg{transform:rotate(-180deg)}
 
-      .micro,.end-note{
+      .micro{
         margin:0;
         font-size:11px;
         line-height:1.25;
         color:var(--faint);
         text-align:center;
       }
-      .end-note{display:none;color:var(--muted)}
-      .end-note.show{display:block;animation:pop .35s ease both}
-      .end-note strong{color:var(--ink)}
+      .micro strong{color:var(--muted);font-weight:700}
 
       /* Ajuste extra para janelas muito baixas */
       @media(max-height:660px){
@@ -359,7 +369,7 @@
       }
 
       @media(prefers-reduced-motion:reduce){
-        .bubble,.choices,.end-note.show{animation:none}
+        .bubble,.choices{animation:none}
         .hint .dot,.typing-bubble i{animation:none}
         .restart,.restart svg{transition:none}
       }
@@ -370,24 +380,24 @@
     <main class="wrap">
 
       <section class="intro">
-        <h1>A cliente encomenda às <span class="hl-orange">21h52</span>. A loja responde <span class="hl-blue">sozinha</span>.</h1>
+        <h1>A cliente pergunta às <span class="hl-orange">22h06</span>. A loja responde <span class="hl-blue">sozinha</span>.</h1>
       </section>
 
       <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
         <p class="hint"><span class="dot" aria-hidden="true"></span> Toque nas opções da conversa, como faria a cliente.</p>
 
         <ol class="steps" id="steps" aria-label="Progresso da simulação">
-          <li data-step="1">Peça</li>
-          <li data-step="2">Tamanho</li>
+          <li data-step="1">Serviço</li>
+          <li data-step="2">Dia e hora</li>
           <li data-step="3">Confirmação</li>
-          <li data-step="4">Recolha</li>
+          <li data-step="4">Lembrete</li>
           <li data-step="5">Avaliação</li>
         </ol>
 
         <div class="phone">
           <div class="screen">
             <div class="statusbar" aria-hidden="true">
-              <span>21:52</span>
+              <span>22:06</span>
               <span class="island"></span>
               <span class="status-icons">
                 <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
@@ -399,10 +409,10 @@
             <div class="wa-header">
               <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               <div class="avatar" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               </div>
               <div class="wa-who">
-                <div class="wa-name">Loja Exemplo</div>
+                <div class="wa-name">Loja de Roupa Exemplo</div>
                 <div class="wa-status" id="waStatus">online · responde de imediato</div>
               </div>
               <div class="wa-actions" aria-hidden="true">
@@ -440,438 +450,548 @@
       (function () {
         "use strict";
 
-        var chat = document.getElementById("chat");
-        var statusEl = document.getElementById("waStatus");
-        var endNote = document.getElementById("endNote");
-        var fineprint = document.getElementById("fineprint");
-        var restartBtn = document.getElementById("restartBtn");
-        var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var SHIPPING_COST = 3.9;
-        var FREE_SHIPPING_MIN = 50;
-
-        var PRODUCTS = [
-          {
-            name: "Camisola de malha",
-            lower: "camisola de malha",
-            art: "a",
-            price: 34.9,
-            client: "Queria encomendar a camisola de malha.",
-            colors: ["Bege", "Cinzento", "Preto", "Azul-marinho"]
-          },
-          {
-            name: "Casaco de ganga",
-            lower: "casaco de ganga",
-            art: "o",
-            price: 49.9,
-            client: "Queria encomendar o casaco de ganga.",
-            colors: ["Azul clássico", "Azul claro", "Preto"]
-          },
-          {
-            name: "Calças de sarja",
-            lower: "calças de sarja",
-            art: "as",
-            price: 39.9,
-            client: "Queria encomendar as calças de sarja.",
-            colors: ["Caqui", "Preto", "Azul-marinho", "Cru"]
-          }
-        ];
-
-        var SIZES = ["XS", "S", "M", "L", "XL"];
-
-        var runToken = 0;
-
-        function fmtEur(v) {
-          return v.toFixed(2).replace(".", ",") + " €";
-        }
-        function sleep(ms) {
-          return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
-        }
-        function guard(token) {
-          if (token !== runToken) throw { cancelled: true };
-        }
-        function scrollChat() {
-          requestAnimationFrame(function () {
-            chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
-          });
-        }
-        function setStep(n) {
-          stepEls.forEach(function (el) {
-            var s = parseInt(el.getAttribute("data-step"), 10);
-            el.classList.toggle("done", s < n);
-            el.classList.toggle("current", s === n);
-          });
-        }
-        function finishSteps() {
-          stepEls.forEach(function (el) {
-            el.classList.add("done");
-            el.classList.remove("current");
-          });
-          fineprint.hidden = true;
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
-        }
-        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-        function addDivider(text) {
-          var d = document.createElement("div");
-          d.className = "divider";
-          d.textContent = text;
-          chat.appendChild(d);
-          scrollChat();
-        }
-
-        function addBubble(side, html, time) {
-          var row = document.createElement("div");
-          row.className = "row " + side;
-          var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
-          row.innerHTML =
-            '<div class="bubble">' + html +
-            '<span class="meta">' + time + ticks + "</span></div>";
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-
-        function showTyping() {
-          statusEl.textContent = "a escrever…";
-          statusEl.classList.add("typing");
-          var row = document.createElement("div");
-          row.className = "row in";
-          row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-        function hideTyping(row) {
-          if (row && row.parentNode) row.parentNode.removeChild(row);
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-        }
-
-        async function storeSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 400 : pauseBefore);
-          guard(token);
-          var t = showTyping();
-          await sleep(680 + Math.min(html.length * 4, 580));
-          guard(token);
-          hideTyping(t);
-          addBubble("in", html, time);
-        }
-
-        async function clientSay(token, text, time) {
-          await sleep(240);
-          guard(token);
-          addBubble("out", text, time);
-        }
-
-        function askChoices(token, choices, variant, time) {
-          return new Promise(function (resolve, reject) {
-            var box = document.createElement("div");
-            box.className = "choices" + (variant ? " " + variant : "");
-            choices.forEach(function (choice) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              if (choice.cls) btn.className = choice.cls;
-              btn.innerHTML = choice.sub
-                ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label;
-              btn.addEventListener("click", function () {
-                if (token !== runToken) { reject({ cancelled: true }); return; }
-                box.classList.add("leaving");
-                setTimeout(function () {
-                  if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 210);
-                clientSay(token, choice.client, time).then(function () {
-                  resolve(choice);
-                }, reject);
-              });
-              box.appendChild(btn);
-            });
-            chat.appendChild(box);
-            scrollChat();
-          });
-        }
-
-        /* Próximos 3 dias úteis/de abertura (loja encerrada ao domingo). */
-        function nextDays() {
-          var days = [];
-          var d = new Date();
-          d.setDate(d.getDate() + 1);
-          var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
-          var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
-          var isTomorrow = true;
-          while (days.length < 3) {
-            if (d.getDay() !== 0) {
-              days.push({
-                label: cap(fmtBtn.format(d).replace(/\.$/, "")),
-                sub: isTomorrow ? "amanhã" : "",
-                full: cap(fmtFull.format(d)),
-                client: cap(fmtFull.format(d)) + ", por favor."
-              });
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Loja de Roupa: elemento obrigatório #chat não encontrado.");
             }
-            isTomorrow = false;
-            d.setDate(d.getDate() + 1);
-          }
-          return days;
-        }
-
-        async function showSizeGuide(token, time) {
-          await storeSay(token,
-            "📏 <strong>Guia rápido de tamanhos</strong>" +
-            '<div class="confirm-card">' +
-              "<div><span>XS · S</span>34 · 36</div>" +
-              "<div><span>M · L</span>38 · 40</div>" +
-              "<div><span>XL</span>42</div>" +
-            "</div>" +
-            "<div style=\"margin-top:6px\">Se estiver entre dois tamanhos, recomendamos o acima para maior conforto. Qual prefere?</div>",
-            time, 420);
-          guard(token);
-        }
-
-        async function sendConfirmation(token, order, time, changed) {
-          setStep(3);
-          var isPickup = order.method === "pickup";
-          var title = changed ? "✅ <strong>Recolha atualizada</strong>" : "✅ <strong>Encomenda confirmada</strong>";
-          var shipping = isPickup || order.item.price >= FREE_SHIPPING_MIN ? 0 : SHIPPING_COST;
-          var total = order.item.price + shipping;
-          var totalLabel = isPickup
-            ? fmtEur(total) + " (pago na loja)"
-            : shipping > 0
-              ? fmtEur(total) + " (incl. " + fmtEur(shipping) + " portes)"
-              : fmtEur(total) + " (portes grátis)";
-
-          var details =
-            "<div><span>Peça</span>" + order.item.name + "</div>" +
-            "<div><span>Tamanho</span>" + order.size + "</div>" +
-            "<div><span>Cor</span>" + order.color + "</div>";
-
-          if (isPickup) {
-            details +=
-              "<div><span>Recolha</span>" + order.day.full + "</div>" +
-              "<div><span>Local</span>Loja Exemplo — Cartaxo</div>" +
-              "<div><span>Horário</span>Seg–Sáb, 10h–13h · 14h30–19h</div>";
-          } else {
-            details +=
-              "<div><span>Envio</span>CTT · 24–48h úteis</div>" +
-              "<div><span>Pagam.</span>" + order.payment + "</div>";
-          }
-          details += "<div><span>Total</span>" + totalLabel + "</div>";
-
-          var outro = isPickup
-            ? "Guardamos a peça separada durante 3 dias. Pode experimentar à vontade na loja e trocar se necessário."
-            : "Enviamos já amanhã de manhã e partilhamos o código de seguimento aqui. Trocas grátis até 14 dias.";
-
-          await storeSay(token,
-            title + '<div class="confirm-card">' + details + "</div>" +
-            "<div style=\"margin-top:6px\">" + outro + "</div>",
-            time, 480);
-          guard(token);
-        }
-
-        async function run(token) {
-          setStep(1);
-          addDivider("Hoje · 21:52 — loja fechada");
-
-          await storeSay(token,
-            "Olá! 👋 Bem-vinda à <strong>Loja Exemplo</strong>, aqui no Cartaxo. Sou o assistente virtual da loja e respondo de imediato, a qualquer hora.",
-            "21:52", 520);
-          guard(token);
-
-          await storeSay(token,
-            "Quer encomendar alguma peça? Estas são as mais procuradas esta semana:",
-            "21:52", 340);
-          guard(token);
-
-          var pickedProduct = await askChoices(token, PRODUCTS.map(function (p) {
-            return {
-              label: p.name,
-              sub: fmtEur(p.price),
-              client: p.client,
-              value: p
-            };
-          }), "", "21:52");
-          guard(token);
-          var item = pickedProduct.value;
-
-          /* ---------- Passo 2: Tamanho e cor ---------- */
-          setStep(2);
-          await storeSay(token,
-            "Ótima escolha! Qual é o seu tamanho para " + item.art + " <strong>" + item.lower + "</strong>?",
-            "21:53", 380);
-          guard(token);
-
-          var size = null;
-          var guideShown = false;
-          while (!size) {
-            var sizeOpts = SIZES.map(function (s) {
-              return { label: s, value: s, client: "O tamanho " + s + ", por favor." };
-            });
-            if (!guideShown) {
-              sizeOpts.push({
-                label: "📏 Não tenho a certeza (ver guia)",
-                value: "guide",
-                client: "Pode mostrar-me o guia de tamanhos?",
-                cls: "span-all"
-              });
-            }
-            var sizeChoice = await askChoices(token, sizeOpts, "sizes", "21:53");
-            guard(token);
-            if (sizeChoice.value === "guide") {
-              guideShown = true;
-              await showSizeGuide(token, "21:53");
-            } else {
-              size = sizeChoice.value;
-            }
+            return;
           }
 
-          await storeSay(token,
-            "Temos o tamanho <strong>" + size + "</strong> disponível! Que cor prefere?",
-            "21:53", 380);
-          guard(token);
+          var statusEl = document.getElementById("waStatus");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
 
-          var colorChoice = await askChoices(token, item.colors.map(function (c) {
-            return { label: c, value: c, client: "Em " + c.toLowerCase() + ", por favor." };
-          }), item.colors.length === 4 ? "grid" : "", "21:53");
-          guard(token);
-
-          await storeSay(token,
-            "Prefere recolher na loja (pode experimentar na hora) ou receber em casa?",
-            "21:54", 380);
-          guard(token);
-
-          var methodChoice = await askChoices(token, [
+          var SERVICES = [
             {
-              label: "🛍️ Recolha na loja",
-              sub: "Grátis · pode experimentar",
-              client: "Prefiro recolher na loja.",
-              value: "pickup"
+              id: "reserve",
+              label: "Reservar peça para experimentar",
+              sub: "guardamos 24h na loja · sem compromisso",
+              name: "Reserva em loja",
+              detailLabel: "Peça",
+              detailQuestion: "Qual é a peça que gostaria de experimentar?",
+              options: [
+                { label: "Casaco acolchoado de inverno", sub: "59,90 € · bege ou preto", client: "Quero reservar o casaco acolchoado para experimentar.", price: 59.90, isVoucher: false },
+                { label: "Camisola de malha", sub: "32,90 € · coleção outono/inverno", client: "Quero reservar a camisola de malha.", price: 32.90, isVoucher: false },
+                { label: "Calças de ganga / malha", sub: "29,90 € · corte direito ou largo", client: "Quero experimentar as calças.", price: 29.90, isVoucher: false },
+                { label: "Vestido midi casual", sub: "39,90 € · estampado ou liso", client: "Quero reservar o vestido midi casual.", price: 39.90, isVoucher: false }
+              ],
+              extraLabel: "Tamanho",
+              extraQuestion: "Que tamanho prefere que separemos?",
+              extras: [
+                { label: "XS / S", client: "No tamanho XS / S, por favor.", value: "XS / S" },
+                { label: "M", client: "No tamanho M, por favor.", value: "M" },
+                { label: "L / XL", client: "No tamanho L / XL, por favor.", value: "L / XL" },
+                { label: "Separar dois tamanhos para testar", client: "Se possível, separem dois tamanhos seguidos.", value: "Dois tamanhos" }
+              ]
             },
             {
-              label: "📦 Envio por correio",
-              sub: "24–48h · " + fmtEur(SHIPPING_COST) + " (grátis acima de 50 €)",
-              client: "Prefiro envio por correio.",
-              value: "ship"
+              id: "order",
+              label: "Encomendar peça / Envio",
+              sub: "levantar em loja ou envio CTT (24–48h)",
+              name: "Encomenda",
+              detailLabel: "Artigo",
+              detailQuestion: "Qual destes artigos pretende encomendar?",
+              options: [
+                { label: "Camisa 100% algodão", sub: "32,90 € · corte clássico", client: "Quero encomendar a camisa 100% algodão.", price: 32.90, isVoucher: false },
+                { label: "Vestido midi estampado", sub: "39,90 € · fluido c/ manga comprida", client: "Quero encomendar o vestido midi estampado.", price: 39.90, isVoucher: false },
+                { label: "Casaco efeito pelo", sub: "59,90 € · portes grátis no envio", client: "Quero encomendar o casaco efeito pelo.", price: 59.90, isVoucher: false },
+                { label: "Vale-oferta (prenda)", sub: "50,00 € · digital ou em envelope", client: "Quero oferecer um vale-oferta de 50 €.", price: 50.00, isVoucher: true }
+              ],
+              extraLabel: "Tamanho",
+              extraQuestion: "Qual é o tamanho pretendido?",
+              extras: [
+                { label: "XS / S", client: "Tamanho XS / S, por favor.", value: "XS / S" },
+                { label: "M", client: "Tamanho M, por favor.", value: "M" },
+                { label: "L / XL", client: "Tamanho L / XL, por favor.", value: "L / XL" }
+              ]
+            },
+            {
+              id: "exchange",
+              label: "Troca ou Ajuste de tamanho",
+              sub: "troca com talão, cor ou bainha",
+              name: "Troca / Ajuste",
+              detailLabel: "Pedido",
+              detailQuestion: "Como podemos ajudar com a sua compra?",
+              options: [
+                { label: "Troca de tamanho (c/ etiqueta)", sub: "sujeito a stock disponível", client: "Preciso de trocar o tamanho de uma peça.", price: 0, estimateText: "Sem custo (igual valor)", isVoucher: false },
+                { label: "Troca por outro artigo / vale", sub: "mediante política da loja", client: "Quero trocar por outro artigo ou vale.", price: 0, estimateText: "Acerto na loja", isVoucher: false },
+                { label: "Bainha ou arranjo simples", sub: "orçamento confirmado ao balcão", client: "Preciso de fazer uma bainha/arranjo.", price: 0, estimateText: "Sob consulta na loja", isVoucher: false }
+              ],
+              extraLabel: "Comprovativo",
+              extraQuestion: "Tem o talão e a etiqueta intacta na peça?",
+              extras: [
+                { label: "Sim, talão e etiqueta intacta", client: "Tenho o talão e a etiqueta intacta.", value: "Talão + etiqueta" },
+                { label: "É prenda (talão de troca)", client: "Foi prenda e tenho talão de troca.", value: "Talão de troca" },
+                { label: "Preciso de confirmar na loja", client: "Vou confirmar os detalhes quando passar aí.", value: "A confirmar na loja" }
+              ]
             }
-          ], "", "21:54");
-          guard(token);
+          ];
 
-          var order = {
-            item: item,
-            size: size,
-            color: colorChoice.value,
-            method: methodChoice.value,
-            day: null,
-            payment: ""
-          };
+          var VOUCHER_EXTRAS = [
+            { label: "Digital (envio por email/WhatsApp)", client: "Prefiro vale digital, por favor.", value: "Digital", isDigital: true },
+            { label: "Envelope físico (levantar na loja)", client: "Prefiro levantar em envelope físico na loja.", value: "Envelope físico", isDigital: false }
+          ];
 
-          if (order.method === "pickup") {
-            await storeSay(token, "Para que dia prefere passar pela loja?", "21:54", 360);
-            guard(token);
-            order.day = await askChoices(token, nextDays(), "", "21:54");
-            guard(token);
-          } else {
-            await storeSay(token, "Como prefere pagar?", "21:54", 360);
-            guard(token);
-            var payChoice = await askChoices(token, [
-              { label: "MB Way", client: "Por MB Way, por favor.", value: "MB Way" },
-              { label: "Multibanco", client: "Por referência Multibanco.", value: "Multibanco" }
-            ], "grid", "21:54");
-            guard(token);
-            order.payment = payChoice.value;
+          var WEEKDAY_TIMES = ["10:00", "11:30", "14:30", "16:00", "17:30", "18:30"];
+          var SATURDAY_TIMES = ["10:00", "11:00", "12:00", "12:30"];
+
+          var runToken = 0;
+
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
+            });
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function euros(n) {
+            return n.toFixed(2).replace(".", ",") + " €";
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+          function calcShippingFee(price) {
+            if (price >= 50) return 0;
+            return 4.50;
           }
 
-          /* ---------- Passo 3: Confirmação ---------- */
-          await sendConfirmation(token, order, "21:55", false);
-          guard(token);
+          function formatTotal(option, isShipping, isDigital) {
+            if (option.estimateText) return option.estimateText;
+            if (isDigital) return euros(option.price) + " (envio digital)";
+            if (!isShipping) return euros(option.price) + " (indicativo)";
+            var fee = calcShippingFee(option.price);
+            var total = option.price + fee;
+            return euros(total) + (fee === 0 ? " (portes grátis)" : " (incl. " + euros(fee) + " portes)");
+          }
 
-          /* ---------- Passo 4: Recolha / Envio ---------- */
-          if (order.method === "pickup") {
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo da loja de roupa:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
+            scrollChat();
+          }
+
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
+
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
+
+          async function shopSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
+            guard(token);
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
+            guard(token);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
+
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
+
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
+              });
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
+
+          /* Próximos 3 dias úteis/sábado (domingo encerrado). */
+          function nextDays() {
+            var days = [];
+            var d = new Date();
+            d.setDate(d.getDate() + 1);
+            var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+            var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+            var isTomorrow = true;
+            while (days.length < 3) {
+              if (d.getDay() !== 0) {
+                var isSat = d.getDay() === 6;
+                days.push({
+                  label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                  sub: isSat
+                    ? (isTomorrow ? "amanhã · só de manhã" : "só de manhã")
+                    : (isTomorrow ? "amanhã" : ""),
+                  full: cap(fmtFull.format(d)),
+                  isSaturday: isSat,
+                  client: cap(fmtFull.format(d)) + ", por favor."
+                });
+              }
+              isTomorrow = false;
+              d.setDate(d.getDate() + 1);
+            }
+            return days;
+          }
+
+          async function pickDayAndTime(token, mode, time, isReschedule) {
+            setStep(2);
+            var dayQuestion = isReschedule
+              ? (mode === "shipping"
+                  ? "Escolha um novo dia para a expedição / contacto:"
+                  : (mode === "digital"
+                      ? "Para que dia prefere agendar o envio do vale?"
+                      : "Escolha um novo dia para passar pela loja:"))
+              : (mode === "shipping"
+                  ? "Para que dia prefere agendar a expedição por CTT?"
+                  : (mode === "digital"
+                      ? "Para que dia quer agendar o envio do vale digital?"
+                      : (mode === "reserve"
+                          ? "Em que dia gostaria de passar para experimentar?"
+                          : (mode === "exchange"
+                              ? "Para que dia prefere passar na loja?"
+                              : "Em que dia prefere levantar a encomenda?"))));
+            await shopSay(token, dayQuestion, time, 380);
+            guard(token);
+            var day = await askChoices(token, nextDays(), "", time);
+            guard(token);
+            var slots = day.isSaturday ? SATURDAY_TIMES : WEEKDAY_TIMES;
+            var promptText = day.isSaturday
+              ? "Ao sábado abrimos apenas de manhã. Estas são as horas livres:"
+              : (mode === "shipping"
+                  ? "Confirmamos a morada e o MB WAY numa destas horas antes de expedir:"
+                  : (mode === "digital"
+                      ? "Escolha a hora a que prefere que enviemos o vale:"
+                      : "Temos estes horários disponíveis nesse dia:"));
+            await shopSay(token, promptText, time, 380);
+            guard(token);
+            var picked = await askChoices(token, slots.map(function (t) {
+              return { label: t, value: t, client: "Às " + t + ", por favor." };
+            }), "grid", time);
+            guard(token);
+            return { day: day, time: picked.value };
+          }
+
+          async function sendConfirmation(token, appt, time, changed) {
+            setStep(3);
+            var title = changed
+              ? "✅ <strong>Horário alterado</strong>"
+              : (appt.service.id === "reserve"
+                  ? "✅ <strong>Peça reservada</strong>"
+                  : (appt.service.id === "exchange"
+                      ? "✅ <strong>Visita registada</strong>"
+                      : "✅ <strong>Encomenda registada</strong>"));
+            var modeLabel = appt.isDigital
+              ? "Digital (email/WhatsApp)"
+              : (appt.isShipping ? "Envio CTT (24–48h úteis)" : "Na loja (Cartaxo)");
+            var dateLabel = appt.isDigital
+              ? "Envio"
+              : (appt.isShipping ? "Expedição" : "Data");
+            var note = changed
+              ? "Fica atualizado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Se precisar de mudar outra vez, responda a esta mensagem."
+              : (appt.isDigital
+                  ? "Confirmamos o MB WAY na hora indicada e enviamos o vale em PDF logo de seguida."
+                  : (appt.isShipping
+                      ? "Enviamos com número de seguimento CTT após confirmação de morada e pagamento por MB WAY. Em compras à distância, tem 14 dias legais para devolução."
+                      : (appt.service.id === "reserve"
+                          ? "A peça fica separada em seu nome durante 24h, sem compromisso de compra. Se precisar de alterar a hora, basta responder aqui."
+                          : "Pode pagar por MB WAY ou ao balcão no levantamento. Traga o talão se aplicável.")));
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Serviço</span>" + appt.service.name + "</div>" +
+                "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
+                "<div><span>" + appt.extraLabel + "</span>" + appt.extra.value + "</div>" +
+                "<div><span>Modalidade</span>" + modeLabel + "</div>" +
+                "<div><span>" + dateLabel + "</span>" + appt.slot.day.full + "</div>" +
+                "<div><span>Hora</span>" + appt.slot.time + "</div>" +
+                '<div class="total"><span>Estimativa</span>' + formatTotal(appt.option, appt.isShipping, appt.isDigital) + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await shopSay(token, html, time, 480);
+            guard(token);
+          }
+
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 22:06 — loja fechada");
+
+            await shopSay(token,
+              "Olá! 👋 Bem-vinda à <strong>Loja de Roupa Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual da loja e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
+              '<span class="urgent-note">Trocas em loja seguem a política comercial (talão e etiqueta intacta). Em compras à distância/online, vigoram 14 dias legais para devolução.</span>',
+              "22:06", 520);
+            guard(token);
+            await shopSay(token, "Como podemos ajudar hoje?", "22:06", 340);
+            guard(token);
+
+            var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
+              return { label: s.label, sub: s.sub, client: "Quero: " + s.label + ".", value: s };
+            }), "", "22:07");
+            guard(token);
+            var service = serviceChoice.value;
+
+            await shopSay(token, service.detailQuestion, "22:07", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, service.options.map(function (o) {
+              return { label: o.label, sub: o.sub || "", client: o.client, value: o };
+            }), "", "22:07");
+            guard(token);
+            var option = optionChoice.value;
+
+            var extraLabel = option.isVoucher ? "Formato" : service.extraLabel;
+            var extraQuestion = option.isVoucher ? "Prefere o vale em formato digital ou em envelope físico?" : service.extraQuestion;
+            var extraList = option.isVoucher ? VOUCHER_EXTRAS : service.extras;
+
+            await shopSay(token, extraQuestion, "22:08", 380);
+            guard(token);
+            var extraChoice = await askChoices(token, extraList, "", "22:08");
+            guard(token);
+
+            var isDigital = Boolean(extraChoice.isDigital);
+            var isShipping = false;
+            var mode = service.id;
+
+            if (service.id === "order" && !option.isVoucher) {
+              var fee = calcShippingFee(option.price);
+              var shipSub = fee === 0
+                ? "grátis (compra ≥ 50,00 €)"
+                : "+" + euros(fee) + " · Portugal Continental";
+              await shopSay(token, "Prefere levantar na loja ou receber por envio CTT?", "22:08", 380);
+              guard(token);
+              var modeChoice = await askChoices(token, [
+                { label: "Levantar na loja (Cartaxo)", sub: "sem custo adicional", client: "Prefiro levantar na loja.", value: "store" },
+                { label: "Envio CTT (24–48h úteis)", sub: shipSub, client: "Prefiro envio por CTT.", value: "shipping" }
+              ], "", "22:09");
+              guard(token);
+              isShipping = modeChoice.value === "shipping";
+              mode = isShipping ? "shipping" : "store";
+            } else if (isDigital) {
+              mode = "digital";
+            }
+
+            var slot = await pickDayAndTime(token, mode, "22:09", false);
+            guard(token);
+
+            var appt = {
+              service: service,
+              option: option,
+              extraLabel: extraLabel,
+              extra: extraChoice,
+              isDigital: isDigital,
+              isShipping: isShipping,
+              mode: mode,
+              slot: slot
+            };
+            await sendConfirmation(token, appt, "22:10", false);
+            guard(token);
+
+            /* Lembrete antes da visita / expedição — permite confirmar ou alterar dia/hora. */
+            var firstReminder = true;
             while (true) {
               await sleep(reduced ? 200 : 1400);
               guard(token);
-              addDivider("No dia da recolha · 10:15");
               setStep(4);
-              await storeSay(token,
-                "Olá! 🛍️ A sua peça (<strong>" + order.item.name + " · tam. " + order.size + " · " + order.color + "</strong>) já está separada e pronta a levantar na loja do Cartaxo. Passa hoje por cá?",
-                "10:15", 600);
+              var remTime = firstReminder ? "09:30" : "09:35";
+              var remReply = firstReminder ? "09:34" : "09:37";
+              var remNext = firstReminder ? "09:35" : "09:38";
+              addDivider(firstReminder
+                ? (appt.isShipping ? "Dia da expedição · " + remTime : (appt.isDigital ? "Dia do envio · " + remTime : "Dia da visita · " + remTime))
+                : "Horário atualizado · " + remTime);
+
+              var reminderText = appt.isDigital
+                ? "Bom dia! ✨ Lembrete do seu <strong>" + option.label + "</strong> (" + extraChoice.value + ") agendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Mantemos a hora para envio?"
+                : (appt.isShipping
+                    ? "Bom dia! 📦 A sua encomenda (<strong>" + option.label + "</strong>, " + extraChoice.value + ") está pronta a seguir! Confirmamos os dados às <strong>" + appt.slot.time + "</strong> (" + appt.slot.day.full + ")?"
+                    : (service.id === "reserve"
+                        ? "Bom dia! 👗 Lembrete: a sua peça (<strong>" + option.label + "</strong>, " + extraChoice.value + ") está separada em seu nome! Consegue passar em <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>?"
+                        : "Bom dia! ✨ Lembrete da sua visita à <strong>Loja de Roupa Exemplo</strong> (<strong>" + option.label + "</strong>) em <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Mantém a marcação?"));
+              await shopSay(token, reminderText, remTime, 600);
               guard(token);
+
+              var confirmLabel = appt.isShipping
+                ? "Sim, confirmo às " + appt.slot.time
+                : (appt.isDigital ? "Sim, pode enviar às " + appt.slot.time : "Sim, passo às " + appt.slot.time);
+              var confirmClient = appt.isShipping
+                ? "Sim, confirmo às " + appt.slot.time + ". Obrigada!"
+                : (appt.isDigital ? "Sim, podem enviar às " + appt.slot.time + ". Obrigada!" : "Sim, passo às " + appt.slot.time + ". Obrigada!");
               var answer = await askChoices(token, [
-                { label: "Sim, passo hoje", client: "Sim, passo hoje. Até já!", value: "confirm" },
-                { label: "Preciso de mudar o dia", client: "Preciso de mudar o dia da recolha.", value: "reschedule" }
-              ], "", "10:19");
+                { label: confirmLabel, client: confirmClient, value: "confirm" },
+                { label: "Preciso de alterar dia/hora", client: "Afinal preciso de alterar o dia ou a hora.", value: "reschedule" }
+              ], "", remReply);
               guard(token);
+
               if (answer.value === "confirm") {
-                await storeSay(token,
-                  "Perfeito, fica guardada até às 19h00! Se quiser experimentar ou ver outro tamanho, é só dizer quando chegar. Até já! 😊",
-                  "10:19", 420);
+                await shopSay(token,
+                  appt.isShipping
+                    ? "Perfeito — enviamos o código de seguimento assim que seguir! 📦"
+                    : (appt.isDigital
+                        ? "Perfeito — segue às " + appt.slot.time + " pronto a oferecer! 🎁"
+                        : "Ótimo — fica separado em seu nome na loja. Até logo! 🛍️"),
+                  remReply, 420);
                 guard(token);
                 break;
               }
-              await storeSay(token,
-                "Sem problema — obrigado por avisar, assim mantemos a peça reservada para si. Escolha o novo dia:",
-                "10:19", 420);
+              await shopSay(token,
+                "Sem problema nenhum — obrigado por avisar! Escolha o novo dia e hora que lhe der mais jeito:",
+                remReply, 420);
               guard(token);
-              order.day = await askChoices(token, nextDays(), "", "10:20");
+              appt.slot = await pickDayAndTime(token, appt.mode, remNext, true);
               guard(token);
-              await sendConfirmation(token, order, "10:20", true);
+              await sendConfirmation(token, appt, remNext, true);
               guard(token);
+              firstReminder = false;
             }
-          } else {
+
+            /* Pedido de avaliação depois da entrega / visita. */
             await sleep(reduced ? 200 : 1400);
             guard(token);
-            addDivider("No dia seguinte · 11:20");
-            setStep(4);
-            await storeSay(token,
-              "Olá! 📦 A sua encomenda (<strong>" + order.item.name + " · tam. " + order.size + " · " + order.color + "</strong>) já seguiu pelos CTT. Previsão de entrega: <strong>1 a 2 dias úteis</strong>.",
-              "11:20", 600);
+            addDivider(appt.isShipping || appt.isDigital ? "Depois da entrega" : "Depois da visita à loja");
+            setStep(5);
+            await shopSay(token,
+              "Obrigada pela preferência! 💛 Se gostou da experiência na <strong>Loja de Roupa Exemplo</strong>, " +
+              "uma avaliação no Google ajuda outros clientes aqui no Cartaxo. Leva menos de um minuto:",
+              "19:15", 600);
             guard(token);
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Peças lindas, atendimento rápido e super atencioso!', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
+            ], "", "19:21");
+            guard(token);
+
+            await shopSay(token,
+              review.value === "review"
+                ? "Muito obrigada pela avaliação! ⭐ Esperamos voltar a vê-la em breve."
+                : "Sem problema nenhum. Obrigada pela confiança e até breve! 👋",
+              "19:21", 460);
+            guard(token);
+
+            finishSteps();
+            scrollChat();
           }
 
-          /* ---------- Passo 5: Avaliação ---------- */
-          await sleep(reduced ? 200 : 1400);
-          guard(token);
-          addDivider(order.method === "pickup" ? "Depois da visita" : "Depois da entrega");
-          setStep(5);
-          await storeSay(token,
-            "Obrigada pela preferência! 💛 Se ficou satisfeita com a peça, uma avaliação no Google ajuda-nos muito aqui no Cartaxo. Leva menos de um minuto:",
-            "18:30", 600);
-          guard(token);
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
 
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Peça impecável e atendimento rápido, recomendo!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
-          ], "", "18:34");
-          guard(token);
-
-          await storeSay(token,
-            review.value === "review"
-              ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve na loja."
-              : "Sem problema nenhum. Obrigada pela preferência e até breve! 👋",
-            "18:34", 460);
-          guard(token);
-
-          finishSteps();
-          scrollChat();
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
         }
 
-        function start() {
-          runToken += 1;
-          var token = runToken;
-          chat.innerHTML = "";
-          fineprint.hidden = false;
-          endNote.classList.remove("show");
-          restartBtn.classList.remove("attention");
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-          run(token).catch(function (err) {
-            if (!err || !err.cancelled) throw err;
-          });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
         }
-
-        restartBtn.addEventListener("click", start);
-        start();
       })();
     </script>
   </body>
