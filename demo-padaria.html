@@ -241,6 +241,12 @@
       }
       .bubble .ticks{color:var(--wa-tick);font-size:11px;letter-spacing:-3.5px}
       .bubble strong{font-weight:700}
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
       .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
       .confirm-card div{display:flex;gap:8px;font-size:12.8px}
       .confirm-card span{color:var(--wa-dim);flex:none;width:74px}
@@ -336,6 +342,7 @@
         color:var(--faint);
         text-align:center;
       }
+      .micro strong{color:var(--muted);font-weight:700}
       .end-note{display:none;color:var(--muted)}
       .end-note.show{display:block;animation:pop .35s ease both}
       .end-note strong{color:var(--ink)}
@@ -425,6 +432,7 @@
             Recomeçar simulação
           </button>
           <p class="micro" id="fineprint">Demo de automação produzida por <strong>FACTOR 5</strong>.</p>
+          <p class="end-note" id="endNote"><strong>Fim da simulação.</strong> Tudo sem largar o forno ou o balcão. · Demo por <strong>FACTOR 5</strong>.</p>
         </div>
       </section>
 
@@ -434,340 +442,397 @@
       (function () {
         "use strict";
 
-        var chat = document.getElementById("chat");
-        var statusEl = document.getElementById("waStatus");
-        var endNote = document.getElementById("endNote");
-        var fineprint = document.getElementById("fineprint");
-        var restartBtn = document.getElementById("restartBtn");
-        var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var PRODUCTS = [
-          {
-            label: "Bolo de aniversário", sub: "desde 16,90 €", name: "Bolo de aniversário",
-            client: "Boa noite! Queria encomendar um bolo de aniversário para amanhã, por favor.",
-            variantQuestion: "Com todo o gosto! 🎂 Para quantas pessoas é o bolo?",
-            variantLabel: "Tamanho",
-            variants: [
-              { label: "Para 8 pessoas", sub: "16,90 €", price: 16.90, client: "Para 8 pessoas, por favor." },
-              { label: "Para 12 pessoas", sub: "22,90 €", price: 22.90, client: "Para 12 pessoas, por favor." },
-              { label: "Para 20 pessoas", sub: "32,90 €", price: 32.90, client: "Para 20 pessoas, por favor." }
-            ],
-            optionQuestion: "E que sabor prefere?",
-            optionLabel: "Sabor",
-            options: [
-              { label: "Chocolate", client: "De chocolate, por favor." },
-              { label: "Morango e chantilly", client: "De morango e chantilly, por favor." },
-              { label: "Frutos vermelhos", client: "De frutos vermelhos, por favor." }
-            ]
-          },
-          {
-            label: "Caixa de salgados", sub: "50 unidades · 24,90 €", name: "Caixa de salgados",
-            client: "Boa noite! Queria encomendar salgados para amanhã, por favor.",
-            variantQuestion: "Claro! Quantos salgados precisa?",
-            variantLabel: "Quantidade",
-            variants: [
-              { label: "50 unidades", sub: "24,90 €", price: 24.90, client: "50 unidades chegam, obrigada." },
-              { label: "100 unidades", sub: "44,90 €", price: 44.90, client: "100 unidades, por favor." },
-              { label: "150 unidades", sub: "62,90 €", price: 62.90, client: "150 unidades, por favor." }
-            ],
-            optionQuestion: "E como prefere a caixa?",
-            optionLabel: "Tipo",
-            options: [
-              { label: "Sortido misto", client: "Sortido misto, por favor." },
-              { label: "Só rissóis", client: "Só rissóis, por favor." },
-              { label: "Croquetes e bolinhas de queijo", client: "Croquetes e bolinhas de queijo, por favor." }
-            ]
-          },
-          {
-            label: "Cabaz de pão e pastelaria", sub: "desde 9,90 €", name: "Cabaz de pão e pastelaria",
-            client: "Boa noite! Queria encomendar um cabaz de pão e pastelaria para amanhã de manhã.",
-            variantQuestion: "Que boa ideia para o pequeno-almoço! 🥐 Para quantas pessoas?",
-            variantLabel: "Tamanho",
-            variants: [
-              { label: "Para 2 pessoas", sub: "9,90 €", price: 9.90, client: "Para 2 pessoas, por favor." },
-              { label: "Para 4 pessoas", sub: "16,90 €", price: 16.90, client: "Para 4 pessoas, por favor." },
-              { label: "Para 6 pessoas", sub: "24,90 €", price: 24.90, client: "Para 6 pessoas, por favor." }
-            ],
-            optionQuestion: "E como prefere o cabaz?",
-            optionLabel: "Preferência",
-            options: [
-              { label: "Mais pão", client: "Com mais pão, por favor." },
-              { label: "Mais pastelaria", client: "Com mais pastelaria, por favor." },
-              { label: "Equilibrado", client: "Equilibrado, por favor." }
-            ]
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Padaria: elemento obrigatório #chat não encontrado.");
+            }
+            return;
           }
-        ];
 
-        var SLOTS = [
-          { label: "Amanhã às 08:00", sub: "logo à abertura", time: "08:00", client: "Levanto amanhã às 08:00." },
-          { label: "Amanhã às 10:30", sub: "a meio da manhã", time: "10:30", client: "Levanto amanhã às 10:30." },
-          { label: "Amanhã às 17:30", sub: "ao fim da tarde", time: "17:30", client: "Levanto amanhã às 17:30." }
-        ];
+          var statusEl = document.getElementById("waStatus");
+          var endNote = document.getElementById("endNote");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
 
-        var runToken = 0;
+          var PRODUCTS = [
+            {
+              label: "Bolo de aniversário", sub: "desde 16,90 €", name: "Bolo de aniversário",
+              client: "Boa noite! Queria encomendar um bolo de aniversário para amanhã, por favor.",
+              variantQuestion: "Com todo o gosto! 🎂 Para quantas pessoas é o bolo?",
+              variantLabel: "Tamanho",
+              variants: [
+                { label: "Para 8 pessoas", sub: "16,90 €", price: 16.90, client: "Para 8 pessoas, por favor." },
+                { label: "Para 12 pessoas", sub: "22,90 €", price: 22.90, client: "Para 12 pessoas, por favor." },
+                { label: "Para 20 pessoas", sub: "32,90 €", price: 32.90, client: "Para 20 pessoas, por favor." }
+              ],
+              optionQuestion: "E que sabor prefere?",
+              optionLabel: "Sabor",
+              options: [
+                { label: "Chocolate", client: "De chocolate, por favor." },
+                { label: "Morango e chantilly", client: "De morango e chantilly, por favor." },
+                { label: "Frutos vermelhos", client: "De frutos vermelhos, por favor." }
+              ]
+            },
+            {
+              label: "Caixa de salgados", sub: "50 unidades · 24,90 €", name: "Caixa de salgados",
+              client: "Boa noite! Queria encomendar salgados para amanhã, por favor.",
+              variantQuestion: "Claro! Quantos salgados precisa?",
+              variantLabel: "Quantidade",
+              variants: [
+                { label: "50 unidades", sub: "24,90 €", price: 24.90, client: "50 unidades chegam, obrigada." },
+                { label: "100 unidades", sub: "44,90 €", price: 44.90, client: "100 unidades, por favor." },
+                { label: "150 unidades", sub: "62,90 €", price: 62.90, client: "150 unidades, por favor." }
+              ],
+              optionQuestion: "E como prefere a caixa?",
+              optionLabel: "Tipo",
+              options: [
+                { label: "Sortido misto", client: "Sortido misto, por favor." },
+                { label: "Só rissóis", client: "Só rissóis, por favor." },
+                { label: "Croquetes e bolinhas de queijo", client: "Croquetes e bolinhas de queijo, por favor." }
+              ]
+            },
+            {
+              label: "Cabaz de pão e pastelaria", sub: "desde 9,90 €", name: "Cabaz de pão e pastelaria",
+              client: "Boa noite! Queria encomendar um cabaz de pão e pastelaria para amanhã de manhã.",
+              variantQuestion: "Que boa ideia para o pequeno-almoço! 🥐 Para quantas pessoas?",
+              variantLabel: "Tamanho",
+              variants: [
+                { label: "Para 2 pessoas", sub: "9,90 €", price: 9.90, client: "Para 2 pessoas, por favor." },
+                { label: "Para 4 pessoas", sub: "16,90 €", price: 16.90, client: "Para 4 pessoas, por favor." },
+                { label: "Para 6 pessoas", sub: "24,90 €", price: 24.90, client: "Para 6 pessoas, por favor." }
+              ],
+              optionQuestion: "E como prefere o cabaz?",
+              optionLabel: "Preferência",
+              options: [
+                { label: "Mais pão", client: "Com mais pão, por favor." },
+                { label: "Mais pastelaria", client: "Com mais pastelaria, por favor." },
+                { label: "Equilibrado", client: "Equilibrado, por favor." }
+              ]
+            }
+          ];
 
-        function sleep(ms) {
-          return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
-        }
-        function guard(token) {
-          if (token !== runToken) throw { cancelled: true };
-        }
-        function scrollChat() {
-          requestAnimationFrame(function () {
-            chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
-          });
-        }
-        function setStep(n) {
-          stepEls.forEach(function (el) {
-            var s = parseInt(el.getAttribute("data-step"), 10);
-            el.classList.toggle("done", s < n);
-            el.classList.toggle("current", s === n);
-          });
-        }
-        function finishSteps() {
-          stepEls.forEach(function (el) {
-            el.classList.add("done");
-            el.classList.remove("current");
-          });
-          fineprint.hidden = true;
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
-        }
-        function euros(n) {
-          return n.toFixed(2).replace(".", ",") + " €";
-        }
+          var SLOTS = [
+            { label: "Amanhã às 08:00", sub: "logo à abertura", time: "08:00", client: "Levanto amanhã às 08:00." },
+            { label: "Amanhã às 10:30", sub: "a meio da manhã", time: "10:30", client: "Levanto amanhã às 10:30." },
+            { label: "Amanhã às 17:30", sub: "ao fim da tarde", time: "17:30", client: "Levanto amanhã às 17:30." }
+          ];
 
-        function addDivider(text) {
-          var d = document.createElement("div");
-          d.className = "divider";
-          d.textContent = text;
-          chat.appendChild(d);
-          scrollChat();
-        }
+          var runToken = 0;
 
-        function addBubble(side, html, time) {
-          var row = document.createElement("div");
-          row.className = "row " + side;
-          var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
-          row.innerHTML =
-            '<div class="bubble">' + html +
-            '<span class="meta">' + time + ticks + "</span></div>";
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-
-        function showTyping() {
-          statusEl.textContent = "a escrever…";
-          statusEl.classList.add("typing");
-          var row = document.createElement("div");
-          row.className = "row in";
-          row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-        function hideTyping(row) {
-          if (row && row.parentNode) row.parentNode.removeChild(row);
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-        }
-
-        async function shopSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 400 : pauseBefore);
-          guard(token);
-          var t = showTyping();
-          await sleep(680 + Math.min(html.length * 4, 580));
-          guard(token);
-          hideTyping(t);
-          addBubble("in", html, time);
-        }
-
-        async function clientSay(token, text, time) {
-          await sleep(240);
-          guard(token);
-          addBubble("out", text, time);
-        }
-
-        function askChoices(token, choices, variant, time) {
-          return new Promise(function (resolve, reject) {
-            var box = document.createElement("div");
-            box.className = "choices" + (variant ? " " + variant : "");
-            choices.forEach(function (choice) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.innerHTML = choice.sub
-                ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label;
-              btn.addEventListener("click", function () {
-                if (token !== runToken) { reject({ cancelled: true }); return; }
-                box.classList.add("leaving");
-                setTimeout(function () {
-                  if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 210);
-                clientSay(token, choice.client, time).then(function () {
-                  resolve(choice);
-                }, reject);
-              });
-              box.appendChild(btn);
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
             });
-            chat.appendChild(box);
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint && endNote) fineprint.hidden = true;
+            if (endNote) endNote.classList.add("show");
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function euros(n) {
+            return n.toFixed(2).replace(".", ",") + " €";
+          }
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo da padaria:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
             scrollChat();
-          });
-        }
+          }
 
-        async function sendConfirmation(token, order, time, changed) {
-          setStep(3);
-          var title = changed ? "✅ <strong>Hora de levantamento alterada</strong>" : "✅ <strong>Encomenda confirmada</strong>";
-          var note = changed
-            ? "Fica então para <strong>hoje às " + order.slot.time + "</strong>. Se precisar de mudar outra vez, basta responder a esta mensagem."
-            : "Pode pagar por MB WAY agora ou no levantamento. A encomenda fica registada na nossa lista de produção — se precisar de alterar a hora, basta responder a esta mensagem.";
-          var html = title +
-            '<div class="confirm-card">' +
-              "<div><span>Produto</span>" + order.product.name + "</div>" +
-              "<div><span>" + order.product.variantLabel + "</span>" + order.variant.label + "</div>" +
-              "<div><span>" + order.product.optionLabel + "</span>" + order.option.label + "</div>" +
-              "<div><span>Levantar</span>" + (changed ? "Hoje" : "Amanhã") + " às " + order.slot.time + "</div>" +
-              '<div class="total"><span>Total</span>' + euros(order.variant.price) + "</div>" +
-            "</div>" +
-            '<div style="margin-top:6px">' + note + "</div>";
-          await shopSay(token, html, time, 480);
-          guard(token);
-        }
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
 
-        async function run(token) {
-          setStep(1);
-          addDivider("Hoje · 21:38 — padaria já fechada");
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
 
-          await shopSay(token,
-            "Olá! 👋 Bem-vinda à <strong>Padaria Exemplo</strong>, aqui no Cartaxo. " +
-            "Sou o assistente virtual da padaria e respondo de imediato, a qualquer hora — " +
-            "mesmo depois de fecharmos.",
-            "21:38", 520);
-          guard(token);
-          await shopSay(token, "Quer deixar uma encomenda para amanhã? Estas são as mais pedidas:", "21:38", 340);
-          guard(token);
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
 
-          var productChoice = await askChoices(token, PRODUCTS.map(function (p) {
-            return { label: p.label, sub: p.sub, client: p.client, value: p };
-          }), "", "21:39");
-          guard(token);
-          var product = productChoice.value;
+          async function shopSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
+            guard(token);
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
+            guard(token);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
 
-          setStep(2);
-          await shopSay(token, product.variantQuestion, "21:39", 380);
-          guard(token);
-          var variantChoice = await askChoices(token, product.variants.map(function (v) {
-            return { label: v.label, sub: v.sub, client: v.client, value: v };
-          }), "", "21:40");
-          guard(token);
-          var variant = variantChoice.value;
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
 
-          await shopSay(token, product.optionQuestion, "21:40", 380);
-          guard(token);
-          var optionChoice = await askChoices(token, product.options.map(function (o) {
-            return { label: o.label, client: o.client, value: o };
-          }), "", "21:41");
-          guard(token);
-          var option = optionChoice.value;
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
+              });
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
 
-          await shopSay(token,
-            "Perfeito: <strong>" + product.name.toLowerCase() + "</strong>, " +
-            variant.label.toLowerCase() + ", " + option.label.toLowerCase() +
-            " — " + euros(variant.price) + ". A que horas quer levantar amanhã?",
-            "21:41", 420);
-          guard(token);
-          var slotChoice = await askChoices(token, SLOTS.map(function (s) {
-            return { label: s.label, sub: s.sub, client: s.client, value: s };
-          }), "", "21:42");
-          guard(token);
+          async function sendConfirmation(token, order, time, changed) {
+            setStep(3);
+            var title = changed ? "✅ <strong>Hora de levantamento alterada</strong>" : "✅ <strong>Encomenda confirmada</strong>";
+            var note = changed
+              ? "Fica então para <strong>hoje às " + order.slot.time + "</strong>. Se precisar de mudar outra vez, basta responder a esta mensagem."
+              : "Pode pagar por MB WAY agora ou no levantamento. A encomenda fica registada na nossa lista de produção — se precisar de alterar a hora, basta responder a esta mensagem.";
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Produto</span>" + order.product.name + "</div>" +
+                "<div><span>" + order.product.variantLabel + "</span>" + order.variant.label + "</div>" +
+                "<div><span>" + order.product.optionLabel + "</span>" + order.option.label + "</div>" +
+                "<div><span>Levantar</span>" + (changed ? "Hoje" : "Amanhã") + " às " + order.slot.time + "</div>" +
+                '<div class="total"><span>Total</span>' + euros(order.variant.price) + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await shopSay(token, html, time, 480);
+            guard(token);
+          }
 
-          var order = { product: product, variant: variant, option: option, slot: slotChoice.value };
-          await sendConfirmation(token, order, "21:42", false);
-          guard(token);
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 21:38 — padaria já fechada");
 
-          /* Lembrete na manhã do levantamento — com possibilidade de alterar a hora. */
-          var firstReminder = true;
-          while (true) {
+            await shopSay(token,
+              "Olá! 👋 Bem-vinda à <strong>Padaria Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual da padaria e respondo de imediato, a qualquer hora — " +
+              "mesmo depois de fecharmos.",
+              "21:38", 520);
+            guard(token);
+            await shopSay(token, "Quer deixar uma encomenda para amanhã? Estas são as mais pedidas:", "21:38", 340);
+            guard(token);
+
+            var productChoice = await askChoices(token, PRODUCTS.map(function (p) {
+              return { label: p.label, sub: p.sub, client: p.client, value: p };
+            }), "", "21:39");
+            guard(token);
+            var product = productChoice.value;
+
+            setStep(2);
+            await shopSay(token, product.variantQuestion, "21:39", 380);
+            guard(token);
+            var variantChoice = await askChoices(token, product.variants.map(function (v) {
+              return { label: v.label, sub: v.sub, client: v.client, value: v };
+            }), "", "21:40");
+            guard(token);
+            var variant = variantChoice.value;
+
+            await shopSay(token, product.optionQuestion, "21:40", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, product.options.map(function (o) {
+              return { label: o.label, client: o.client, value: o };
+            }), "", "21:41");
+            guard(token);
+            var option = optionChoice.value;
+
+            await shopSay(token,
+              "Perfeito: <strong>" + product.name.toLowerCase() + "</strong>, " +
+              variant.label.toLowerCase() + ", " + option.label.toLowerCase() +
+              " — " + euros(variant.price) + ". A que horas quer levantar amanhã?",
+              "21:41", 420);
+            guard(token);
+            var slotChoice = await askChoices(token, SLOTS.map(function (s) {
+              return { label: s.label, sub: s.sub, client: s.client, value: s };
+            }), "", "21:42");
+            guard(token);
+
+            var order = { product: product, variant: variant, option: option, slot: slotChoice.value };
+            await sendConfirmation(token, order, "21:42", false);
+            guard(token);
+
+            /* Lembrete na manhã do levantamento — com possibilidade de alterar a hora. */
+            var firstReminder = true;
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
+              guard(token);
+              setStep(4);
+              addDivider(firstReminder ? "No dia seguinte · 07:45" : "Hora atualizada · 07:45");
+              await shopSay(token,
+                "Bom dia! ☀️ Lembrete da sua encomenda: <strong>" + product.name.toLowerCase() + "</strong> (" +
+                variant.label.toLowerCase() + ", " + option.label.toLowerCase() +
+                "), pronta a levantar hoje às <strong>" + order.slot.time + "</strong>. Consegue passar a essa hora?",
+                "07:45", 600);
+              guard(token);
+              var answer = await askChoices(token, [
+                { label: "Sim, passo às " + order.slot.time, client: "Sim, passo às " + order.slot.time + ". Obrigada!", value: "confirm" },
+                { label: "Preciso de alterar a hora", client: "Afinal preciso de alterar a hora, desculpe.", value: "change" }
+              ], "", "07:52");
+              guard(token);
+              if (answer.value === "confirm") {
+                await shopSay(token,
+                  "Ótimo — fica guardada em seu nome, prontinha às " + order.slot.time + ". Até logo! 👋",
+                  "07:52", 420);
+                guard(token);
+                break;
+              }
+              await shopSay(token, "Sem problema nenhum. A que horas prefere levantar?", "07:52", 420);
+              guard(token);
+              var others = SLOTS.filter(function (s) { return s.time !== order.slot.time; });
+              var newSlot = await askChoices(token, others.map(function (s) {
+                return { label: "Hoje às " + s.time, sub: s.sub, client: "Passo hoje às " + s.time + ", pode ser?", value: s };
+              }), "", "07:53");
+              guard(token);
+              order.slot = newSlot.value;
+              await sendConfirmation(token, order, "07:53", true);
+              guard(token);
+              firstReminder = false;
+            }
+
+            /* Pedido de avaliação depois do levantamento. */
             await sleep(reduced ? 200 : 1400);
             guard(token);
-            setStep(4);
-            addDivider(firstReminder ? "No dia seguinte · 07:45" : "Hora atualizada · 07:45");
+            addDivider("Depois do levantamento");
+            setStep(5);
             await shopSay(token,
-              "Bom dia! ☀️ Lembrete da sua encomenda: <strong>" + product.name.toLowerCase() + "</strong> (" +
-              variant.label.toLowerCase() + ", " + option.label.toLowerCase() +
-              "), pronta a levantar hoje às <strong>" + order.slot.time + "</strong>. Consegue passar a essa hora?",
-              "07:45", 600);
+              "Obrigada pela encomenda! 💛 Se ficou satisfeita, uma avaliação no Google " +
+              "ajuda-nos muito a chegar a mais clientes aqui no Cartaxo. Leva menos de um minuto:",
+              "19:05", 600);
             guard(token);
-            var answer = await askChoices(token, [
-              { label: "Sim, passo às " + order.slot.time, client: "Sim, passo às " + order.slot.time + ". Obrigada!", value: "confirm" },
-              { label: "Preciso de alterar a hora", client: "Afinal preciso de alterar a hora, desculpe.", value: "change" }
-            ], "", "07:52");
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Estava tudo ótimo, recomendo!', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
+            ], "", "19:12");
             guard(token);
-            if (answer.value === "confirm") {
-              await shopSay(token,
-                "Ótimo — fica guardada em seu nome, prontinha às " + order.slot.time + ". Até logo! 👋",
-                "07:52", 420);
-              guard(token);
-              break;
-            }
-            await shopSay(token, "Sem problema nenhum. A que horas prefere levantar?", "07:52", 420);
+
+            await shopSay(token,
+              review.value === "review"
+                ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve."
+                : "Sem problema nenhum. Obrigada pela visita e até breve! 👋",
+              "19:12", 460);
             guard(token);
-            var others = SLOTS.filter(function (s) { return s.time !== order.slot.time; });
-            var newSlot = await askChoices(token, others.map(function (s) {
-              return { label: "Hoje às " + s.time, sub: s.sub, client: "Passo hoje às " + s.time + ", pode ser?", value: s };
-            }), "", "07:53");
-            guard(token);
-            order.slot = newSlot.value;
-            await sendConfirmation(token, order, "07:53", true);
-            guard(token);
-            firstReminder = false;
+
+            finishSteps();
+            scrollChat();
           }
 
-          /* Pedido de avaliação depois do levantamento. */
-          await sleep(reduced ? 200 : 1400);
-          guard(token);
-          addDivider("Depois do levantamento");
-          setStep(5);
-          await shopSay(token,
-            "Obrigada pela encomenda! 💛 Se ficou satisfeita, uma avaliação no Google " +
-            "ajuda-nos muito a chegar a mais clientes aqui no Cartaxo. Leva menos de um minuto:",
-            "19:05", 600);
-          guard(token);
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Estava tudo ótimo, recomendo!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
-          ], "", "19:12");
-          guard(token);
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (endNote) endNote.classList.remove("show");
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
 
-          await shopSay(token,
-            review.value === "review"
-              ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve."
-              : "Sem problema nenhum. Obrigada pela visita e até breve! 👋",
-            "19:12", 460);
-          guard(token);
-
-          finishSteps();
-          scrollChat();
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
         }
 
-        function start() {
-          runToken += 1;
-          var token = runToken;
-          chat.innerHTML = "";
-          fineprint.hidden = false;
-          endNote.classList.remove("show");
-          restartBtn.classList.remove("attention");
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-          run(token).catch(function (err) {
-            if (!err || !err.cancelled) throw err;
-          });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
         }
-
-        restartBtn.addEventListener("click", start);
-        start();
       })();
     </script>
   </body>
