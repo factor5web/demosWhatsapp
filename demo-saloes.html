@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Demo Factor 5 — Salão</title>
+    <title>Demo Factor 5 — Salão de Beleza</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -241,9 +241,25 @@
       }
       .bubble .ticks{color:var(--wa-tick);font-size:11px;letter-spacing:-3.5px}
       .bubble strong{font-weight:700}
+      .urgent-note{
+        display:block;
+        margin-top:5px;
+        padding-top:4px;
+        border-top:1px solid rgba(17,27,33,.10);
+        font-size:11.5px;
+        line-height:1.3;
+        color:var(--wa-dim);
+      }
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
       .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
-      .confirm-card div{display:flex;gap:8px;font-size:12.8px}
-      .confirm-card span{color:var(--wa-dim);flex:none;width:68px}
+      .confirm-card div{display:flex;gap:8px;font-size:12.6px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:96px}
+      .confirm-card .total{font-weight:700}
       .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
 
       .typing-bubble{display:inline-flex;gap:4px;align-items:center;padding:10px 12px}
@@ -261,8 +277,8 @@
       .choices button{
         appearance:none;border:0;cursor:pointer;
         background:var(--wa-in);color:var(--wa-link);
-        font:inherit;font-size:13.5px;font-weight:500;
-        padding:7px 12px;min-height:35px;
+        font:inherit;font-size:13.5px;font-weight:600;
+        padding:8px 12px;min-height:36px;
         display:flex;align-items:center;justify-content:center;gap:6px;
         text-align:center;
         box-shadow:0 1px 1px rgba(11,20,26,.13);
@@ -274,7 +290,7 @@
       .choices button:only-child{border-radius:9px}
       .choices button:hover,.choices button:active{background:#f5f6f6}
       .choices button:focus-visible{outline:2px solid var(--wa-link);outline-offset:2px}
-      .choices button .sub{display:block;font-size:11px;color:var(--wa-dim);font-weight:400;margin-top:0}
+      .choices button .sub{display:block;font-size:11.5px;color:var(--wa-dim);font-weight:400;margin-top:1px}
       .choices button .stack{display:block}
       .choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(90%,320px)}
       .choices.grid button{border-radius:9px;color:var(--wa-text);font-weight:600}
@@ -331,7 +347,7 @@
       .restart svg{transition:transform .5s ease}
       .restart:active svg{transform:rotate(-180deg)}
 
-      .micro,.end-note{
+      .micro{
         margin:0;
         font-size:11px;
         line-height:1.25;
@@ -339,9 +355,6 @@
         text-align:center;
       }
       .micro strong{color:var(--muted);font-weight:700}
-      .end-note{display:none;color:var(--muted)}
-      .end-note.show{display:block;animation:pop .35s ease both}
-      .end-note strong{color:var(--ink)}
 
       /* Ajuste extra para janelas muito baixas */
       @media(max-height:660px){
@@ -356,7 +369,7 @@
       }
 
       @media(prefers-reduced-motion:reduce){
-        .bubble,.choices,.end-note.show{animation:none}
+        .bubble,.choices{animation:none}
         .hint .dot,.typing-bubble i{animation:none}
         .restart,.restart svg{transition:none}
       }
@@ -367,14 +380,14 @@
     <main class="wrap">
 
       <section class="intro">
-        <h1>A cliente marca às <span class="hl-orange">21h47</span>. O salão responde <span class="hl-blue">sozinho</span>.</h1>
+        <h1>A cliente marca às <span class="hl-orange">21h43</span>. O salão responde <span class="hl-blue">sozinho</span>.</h1>
       </section>
 
       <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
-        <p class="hint"><span class="dot" aria-hidden="true"></span> Toque nas opções abaixo para experimentar.</p>
+        <p class="hint"><span class="dot" aria-hidden="true"></span> Toque nas opções da conversa, como faria a cliente.</p>
 
         <ol class="steps" id="steps" aria-label="Progresso da simulação">
-          <li data-step="1">Serviços</li>
+          <li data-step="1">Serviço</li>
           <li data-step="2">Dia e hora</li>
           <li data-step="3">Confirmação</li>
           <li data-step="4">Lembrete</li>
@@ -384,7 +397,7 @@
         <div class="phone">
           <div class="screen">
             <div class="statusbar" aria-hidden="true">
-              <span>21:47</span>
+              <span>21:43</span>
               <span class="island"></span>
               <span class="status-icons">
                 <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
@@ -396,10 +409,10 @@
             <div class="wa-header">
               <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               <div class="avatar" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>
               </div>
               <div class="wa-who">
-                <div class="wa-name">Salão Exemplo — Cartaxo</div>
+                <div class="wa-name">Salão de Beleza Exemplo</div>
                 <div class="wa-status" id="waStatus">online · responde de imediato</div>
               </div>
               <div class="wa-actions" aria-hidden="true">
@@ -437,479 +450,501 @@
       (function () {
         "use strict";
 
-        var chat = document.getElementById("chat");
-        var statusEl = document.getElementById("waStatus");
-        var endNote = document.getElementById("endNote");
-        var fineprint = document.getElementById("fineprint");
-        var restartBtn = document.getElementById("restartBtn");
-        var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var SERVICES = [
-          {
-            label: "Corte",
-            sub: "cerca de 45 min",
-            name: "Corte",
-            lower: "corte",
-            duration: "cerca de 45 min",
-            price: "22,00 €",
-            client: "Queria marcar um corte.",
-            detailQuestion: "Prefere algum extra ou detalhe para o corte?",
-            details: [
-              { label: "Com lavagem e brushing", client: "Com lavagem e brushing, por favor.", value: "Com lavagem e brushing" },
-              { label: "Só corte e secagem", client: "Só corte e secagem simples.", value: "Só corte e secagem" },
-              { label: "Acerto de pontas / franja", client: "É só acerto de pontas / franja.", value: "Acerto de pontas / franja" },
-              { label: "Sem pedidos especiais", client: "Sem pedidos especiais, obrigada.", value: "" }
-            ]
-          },
-          {
-            label: "Coloração",
-            sub: "cerca de 2 horas",
-            name: "Coloração",
-            lower: "coloração",
-            duration: "cerca de 2 horas",
-            price: "48,00 €",
-            client: "Queria marcar uma coloração.",
-            detailQuestion: "Que tipo de coloração pretende fazer?",
-            details: [
-              { label: "Cor completa (raiz e pontas)", client: "Cor completa, por favor.", value: "Cor completa" },
-              { label: "Retoque de raiz", client: "Só retoque de raiz.", value: "Retoque de raiz" },
-              { label: "Madeixas / balayage", client: "Queria madeixas / balayage.", value: "Madeixas / balayage" },
-              { label: "Quero aconselhamento na hora", client: "Prefiro ver e decidir na hora com a cabeleireira.", value: "Aconselhamento na hora" }
-            ]
-          },
-          {
-            label: "Manicure",
-            sub: "cerca de 45 min",
-            name: "Manicure",
-            lower: "manicure",
-            duration: "cerca de 45 min",
-            price: "18,00 €",
-            client: "Queria marcar manicure.",
-            detailQuestion: "Qual é a opção que prefere?",
-            details: [
-              { label: "Verniz gel", client: "Com verniz gel, por favor.", value: "Verniz gel" },
-              { label: "Manicure simples", client: "Manicure simples, por favor.", value: "Manicure simples" },
-              { label: "Preciso de remover verniz gel", client: "Preciso também de remover verniz gel.", value: "Com remoção de verniz gel" },
-              { label: "Sem pedidos especiais", client: "Sem pedidos especiais, obrigada.", value: "" }
-            ]
-          }
-        ];
-
-        var TIMES = ["09:30", "11:00", "14:30", "15:30", "17:00", "18:00"];
-
-        var runToken = 0;
-
-        function sleep(ms) {
-          return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
-        }
-        function guard(token) {
-          if (token !== runToken) throw { cancelled: true };
-        }
-        function scrollChat() {
-          requestAnimationFrame(function () {
-            chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
-          });
-        }
-        function setStep(n) {
-          stepEls.forEach(function (el) {
-            var s = parseInt(el.getAttribute("data-step"), 10);
-            el.classList.toggle("done", s < n);
-            el.classList.toggle("current", s === n);
-          });
-        }
-        function finishSteps() {
-          stepEls.forEach(function (el) {
-            el.classList.add("done");
-            el.classList.remove("current");
-          });
-          fineprint.hidden = true;
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
-        }
-        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-        function addDivider(text) {
-          var d = document.createElement("div");
-          d.className = "divider";
-          d.textContent = text;
-          chat.appendChild(d);
-          scrollChat();
-        }
-
-        function addBubble(side, html, time) {
-          var row = document.createElement("div");
-          row.className = "row " + side;
-          var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
-          row.innerHTML =
-            '<div class="bubble">' + html +
-            '<span class="meta">' + time + ticks + "</span></div>";
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-
-        function showTyping() {
-          statusEl.textContent = "a escrever…";
-          statusEl.classList.add("typing");
-          var row = document.createElement("div");
-          row.className = "row in";
-          row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-        function hideTyping(row) {
-          if (row && row.parentNode) row.parentNode.removeChild(row);
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-        }
-
-        async function salonSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 400 : pauseBefore);
-          guard(token);
-          var t = showTyping();
-          await sleep(700 + Math.min(html.length * 4, 600));
-          guard(token);
-          hideTyping(t);
-          addBubble("in", html, time);
-        }
-
-        async function clientSay(token, text, time) {
-          await sleep(240);
-          guard(token);
-          addBubble("out", text, time);
-        }
-
-        function askChoices(token, choices, variant, time) {
-          return new Promise(function (resolve, reject) {
-            var box = document.createElement("div");
-            box.className = "choices" + (variant ? " " + variant : "");
-            choices.forEach(function (choice) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.innerHTML = choice.sub
-                ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label;
-              btn.addEventListener("click", function () {
-                if (token !== runToken) { reject({ cancelled: true }); return; }
-                box.classList.add("leaving");
-                setTimeout(function () {
-                  if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 210);
-                clientSay(token, choice.client, time).then(function () {
-                  resolve(choice);
-                }, reject);
-              });
-              box.appendChild(btn);
-            });
-            chat.appendChild(box);
-            scrollChat();
-          });
-        }
-
-        /* Próximos 3 dias de abertura (salão encerrado domingo e segunda). */
-        function nextDays() {
-          var days = [];
-          var d = new Date();
-          d.setDate(d.getDate() + 1);
-          var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
-          var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
-          var isTomorrow = true;
-          while (days.length < 3) {
-            if (d.getDay() !== 0 && d.getDay() !== 1) {
-              days.push({
-                label: cap(fmtBtn.format(d).replace(/\.$/, "")),
-                sub: isTomorrow ? "amanhã" : "",
-                full: cap(fmtFull.format(d)),
-                client: cap(fmtFull.format(d)) + ", por favor."
-              });
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Salão de Beleza: elemento obrigatório #chat não encontrado.");
             }
-            isTomorrow = false;
-            d.setDate(d.getDate() + 1);
-          }
-          return days;
-        }
-
-        async function pickDayAndTime(token, service, time) {
-          setStep(2);
-          await salonSay(token, "Para que dia prefere marcar?", time);
-          guard(token);
-          var day = await askChoices(token, nextDays(), "", time);
-          guard(token);
-          await salonSay(token, "Temos estas horas livres para <strong>" + service.lower + "</strong> (" + service.duration + ") nesse dia:", time);
-          guard(token);
-          var times = TIMES.map(function (t) {
-            return { label: t, value: t, client: "Às " + t + ", por favor." };
-          });
-          var picked = await askChoices(token, times, "grid", time);
-          guard(token);
-          return { day: day, time: picked.value };
-        }
-
-        async function sendConfirmation(token, service, booking, detail, time, changed) {
-          setStep(3);
-          var title = changed ? "✅ <strong>Marcação alterada</strong>" : "✅ <strong>Marcação confirmada</strong>";
-          var detailRow = detail ? "<div><span>Detalhe</span>" + detail + "</div>" : "";
-          var html = title +
-            '<div class="confirm-card">' +
-              "<div><span>Serviço</span>" + service.name + " (" + service.duration + ")</div>" +
-              detailRow +
-              "<div><span>Dia</span>" + booking.day.full + "</div>" +
-              "<div><span>Hora</span>" + booking.time + "</div>" +
-              "<div><span>Local</span>Salão Exemplo — Cartaxo</div>" +
-            "</div>" +
-            "<div style=\"margin-top:6px\">Guardamos a sua vaga com 15 minutos de tolerância. Se precisar de alterar, basta responder aqui. Até já!</div>";
-          await salonSay(token, html, time, 480);
-          guard(token);
-        }
-
-        async function showServices(token) {
-          await salonSay(token,
-            "💇‍♀️ <strong>Serviços e preços</strong>" +
-            '<div class="confirm-card">' +
-              "<div><span>Cabelo</span>Corte · 22,00 € (45 min)<br>Brushing · 15,00 € (30 min)</div>" +
-              "<div><span>Cor</span>Coloração · 48,00 € (2 h)<br>Madeixas · 65,00 € (2 h 30)</div>" +
-              "<div><span>Unhas</span>Manicure · 18,00 € (45 min)<br>Verniz gel · 22,00 € (50 min)</div>" +
-              "<div><span>Tratam.</span>Hidratação profunda · 25,00 €</div>" +
-            "</div>" +
-            "<div style=\"margin-top:6px\">Valores indicativos. Quer fazer já uma marcação ou reservar produtos?</div>",
-            "21:48", 480);
-          guard(token);
-        }
-
-        async function productsFlow(token) {
-          await salonSay(token, "🛍️ Claro! Qual produto gostaria de reservar para levantar no salão?", "21:48", 380);
-          guard(token);
-          var prod = await askChoices(token, [
-            { label: "Champô hidratante", sub: "16,50 € · 300 ml", client: "Queria reservar o champô hidratante.", value: "Champô hidratante — 16,50 €" },
-            { label: "Máscara reparadora", sub: "21,00 € · nutrição intensa", client: "Queria reservar a máscara reparadora.", value: "Máscara reparadora — 21,00 €" },
-            { label: "Óleo nutritivo", sub: "14,90 € · brilho e pontas", client: "Queria reservar o óleo nutritivo.", value: "Óleo nutritivo — 14,90 €" }
-          ], "", "21:48");
-          guard(token);
-          await salonSay(token, "Para que dia prefere passar a levantar?", "21:49", 360);
-          guard(token);
-          var day = await askChoices(token, nextDays(), "", "21:49");
-          guard(token);
-          await salonSay(token, "E por volta de que horas?", "21:49", 360);
-          guard(token);
-          var when = await askChoices(token, [
-            { label: "10:00", client: "Por volta das 10:00.", value: "10:00" },
-            { label: "12:00", client: "Por volta das 12:00.", value: "12:00" },
-            { label: "15:30", client: "Por volta das 15:30.", value: "15:30" },
-            { label: "18:00", client: "Por volta das 18:00.", value: "18:00" }
-          ], "grid", "21:49");
-          guard(token);
-          setStep(3);
-          await salonSay(token,
-            "✅ <strong>Reserva de produto confirmada</strong>" +
-            '<div class="confirm-card">' +
-              "<div><span>Produto</span>" + prod.value + "</div>" +
-              "<div><span>Recolha</span>" + day.full + " · " + when.value + "</div>" +
-              "<div><span>Local</span>Salão Exemplo — Cartaxo</div>" +
-              "<div><span>Pagam.</span>MB Way ou cartão no local</div>" +
-            "</div>" +
-            "<div style=\"margin-top:6px\">Fica separado em seu nome na receção. Obrigada!</div>",
-            "21:49", 480);
-          guard(token);
-        }
-
-        async function eventsFlow(token) {
-          await salonSay(token, "✨ Com todo o gosto! Que ocasião especial está a preparar?", "21:48", 380);
-          guard(token);
-          var kind = await askChoices(token, [
-            { label: "Casamento / noiva", client: "É para um casamento / noiva.", value: "Casamento / noiva" },
-            { label: "Batizado ou comunhão", client: "É para um batizado ou comunhão.", value: "Batizado ou comunhão" },
-            { label: "Festa / evento especial", client: "É para uma festa ou evento especial.", value: "Festa / evento especial" }
-          ], "", "21:48");
-          guard(token);
-          await salonSay(token, "Para quantas pessoas precisa de penteado e/ou maquilhagem?", "21:49", 380);
-          guard(token);
-          var size = await askChoices(token, [
-            { label: "Só eu (1 pessoa)", client: "É só para mim.", value: "1 pessoa" },
-            { label: "2 a 4 pessoas", client: "Entre 2 a 4 pessoas.", value: "2 a 4 pessoas" },
-            { label: "5 ou mais pessoas", client: "Para 5 ou mais pessoas.", value: "5 ou mais pessoas" }
-          ], "", "21:49");
-          guard(token);
-          await salonSay(token,
-            "✅ <strong>Pedido registado</strong>" +
-            '<div class="confirm-card">' +
-              "<div><span>Ocasião</span>" + kind.value + "</div>" +
-              "<div><span>Pessoas</span>" + size.value + "</div>" +
-            "</div>" +
-            "<div style=\"margin-top:6px\">Entramos em contacto amanhã de manhã com disponibilidade, pack e orçamento. Obrigada!</div>",
-            "21:49", 480);
-          guard(token);
-        }
-
-        async function run(token) {
-          setStep(1);
-          addDivider("Hoje · 21:47 — salão fechado");
-
-          await salonSay(token,
-            "Olá! 👋 Bem-vinda ao <strong>Salão Exemplo</strong>, aqui no Cartaxo. Sou a assistente virtual do salão e respondo de imediato, a qualquer hora.",
-            "21:47", 550);
-          guard(token);
-
-          var action = null;
-          while (!action) {
-            await salonSay(token, "Como posso ajudar?", "21:47", 340);
-            guard(token);
-            var main = await askChoices(token, [
-              { label: "💇‍♀️ Ver serviços e preços", client: "Queria ver os serviços e preços.", value: "servicos" },
-              { label: "📅 Fazer marcação", client: "Queria fazer uma marcação.", value: "marcacao" },
-              { label: "🛍️ Reservar produtos", client: "Queria reservar um produto do salão.", value: "produtos" },
-              { label: "✨ Noivas e eventos", client: "Queria informações para noivas e eventos.", value: "eventos" },
-              { label: "📞 Ligar", client: "Queria ligar para o salão.", value: "ligar" }
-            ], "", "21:47");
-            guard(token);
-            if (main.value === "servicos") {
-              await showServices(token);
-              var afterServices = await askChoices(token, [
-                { label: "📅 Fazer marcação", client: "Quero fazer uma marcação.", value: "marcacao" },
-                { label: "🛍️ Reservar produtos", client: "Quero reservar um produto.", value: "produtos" },
-                { label: "↩️ Voltar ao início", client: "Voltar ao início.", value: "voltar" }
-              ], "", "21:48");
-              guard(token);
-              if (afterServices.value !== "voltar") action = afterServices.value;
-            } else if (main.value === "ligar") {
-              await salonSay(token,
-                "📞 <strong>243 000 000</strong> · Ter–Sáb, 9h–19h (dom. e seg. encerrado).<br>" +
-                "Estamos fechadas agora, mas pode marcar ou reservar produtos já por aqui.",
-                "21:48", 460);
-              guard(token);
-            } else if (main.value === "eventos") {
-              await eventsFlow(token);
-              var afterEvents = await askChoices(token, [
-                { label: "↩️ Voltar ao início", client: "Voltar ao início.", value: "voltar" },
-                { label: "📅 Fazer marcação", client: "Quero fazer uma marcação.", value: "marcacao" }
-              ], "", "21:49");
-              guard(token);
-              if (afterEvents.value === "marcacao") action = "marcacao";
-            } else {
-              action = main.value;
-            }
-          }
-
-          if (action === "produtos") {
-            await productsFlow(token);
-            await sleep(reduced ? 200 : 1400);
-            guard(token);
-            addDivider("Depois do levantamento");
-            setStep(5);
-            await salonSay(token,
-              "Obrigada pela preferência! 💛 Se gostou do atendimento, uma avaliação no Google ajuda-nos muito aqui no Cartaxo:",
-              "18:45", 600);
-            guard(token);
-            var reviewP = await askChoices(token, [
-              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Atendimento impecável, recomendo!', value: "review" },
-              { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
-            ], "", "18:49");
-            guard(token);
-            await salonSay(token,
-              reviewP.value === "review"
-                ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve."
-                : "Sem problema nenhum. Obrigada e até breve! 👋",
-              "18:49", 460);
-            guard(token);
-            finishSteps();
-            scrollChat();
             return;
           }
 
-          await salonSay(token, "O que gostaria de marcar?", "21:48", 360);
-          guard(token);
+          var statusEl = document.getElementById("waStatus");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
 
-          var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
-            return { label: s.label, sub: s.sub, client: s.client, value: s };
-          }), "", "21:48");
-          guard(token);
-          var service = serviceChoice.value;
-
-          await salonSay(token, "Ótima escolha! <strong>" + service.name + "</strong> (" + service.duration + " · " + service.price + ").", "21:48", 380);
-          guard(token);
-
-          var booking = await pickDayAndTime(token, service, "21:48");
-          guard(token);
-
-          await salonSay(token, service.detailQuestion, "21:49", 380);
-          guard(token);
-          var detailChoice = await askChoices(token, service.details, "", "21:49");
-          guard(token);
-          var detail = detailChoice.value;
-
-          await sendConfirmation(token, service, booking, detail, "21:49", false);
-          guard(token);
-
-          while (true) {
-            await sleep(reduced ? 200 : 1400);
-            guard(token);
-            addDivider("No dia da marcação · 09:00");
-            setStep(4);
-            await salonSay(token,
-              "Olá! ⏰ Lembrete: <strong>hoje às " + booking.time + "</strong> tem a sua marcação de <strong>" +
-              service.lower + "</strong>. Podemos contar consigo?",
-              "09:00", 600);
-            guard(token);
-            var answer = await askChoices(token, [
-              { label: "Sim, confirmo", client: "Sim, confirmo. Até logo!", value: "confirm" },
-              { label: "Preciso de remarcar", client: "Preciso de remarcar, desculpe.", value: "reschedule" }
-            ], "", "09:04");
-            guard(token);
-            if (answer.value === "confirm") {
-              await salonSay(token, "Ótimo, fica confirmado. Até logo! 💇‍♀️", "09:04", 420);
-              guard(token);
-              break;
+          var SERVICES = [
+            {
+              id: "hair",
+              label: "Cabelo",
+              sub: "desde 13,00 € · corte, brushing e cor",
+              name: "Cabelo",
+              detailLabel: "Serviço",
+              detailQuestion: "Qual é o serviço de cabelo que pretende marcar?",
+              options: [
+                {
+                  label: "Corte + brushing",
+                  sub: "30,00 € a 42,00 € · conforme comprimento",
+                  client: "Quero marcar corte e brushing.",
+                  prices: { curto: 30.00, medio: 35.00, comprido: 42.00 },
+                  isColor: false
+                },
+                {
+                  label: "Brushing",
+                  sub: "13,00 € a 20,00 € · conforme comprimento",
+                  client: "Quero marcar apenas brushing.",
+                  prices: { curto: 13.00, medio: 16.00, comprido: 20.00 },
+                  isColor: false
+                },
+                {
+                  label: "Coloração completa",
+                  sub: "32,00 € a 50,00 € · conforme comprimento",
+                  client: "Quero marcar coloração completa.",
+                  prices: { curto: 32.00, medio: 40.00, comprido: 50.00 },
+                  isColor: true
+                },
+                {
+                  label: "Madeixas / Balayage",
+                  sub: "desde 55,00 € · requer avaliação",
+                  client: "Quero marcar madeixas ou balayage.",
+                  prices: null,
+                  estimateText: "desde 55,00 € (após avaliação)",
+                  isColor: true
+                }
+              ],
+              extraLabel: "Comprimento",
+              extraQuestion: "Qual é o comprimento do seu cabelo?",
+              extras: [
+                { label: "Curto (acima dos ombros)", client: "Cabelo curto.", value: "Curto", lengthKey: "curto" },
+                { label: "Médio (pelos ombros)", client: "Cabelo médio.", value: "Médio", lengthKey: "medio" },
+                { label: "Comprido (abaixo dos ombros)", client: "Cabelo comprido.", value: "Comprido", lengthKey: "comprido" }
+              ]
+            },
+            {
+              id: "nails",
+              label: "Unhas (Mãos e Pés)",
+              sub: "desde 18,00 € · verniz gel, gel e pedicure",
+              name: "Unhas",
+              detailLabel: "Serviço",
+              detailQuestion: "Qual é o serviço de unhas que prefere?",
+              options: [
+                { label: "Verniz gel (mãos)", sub: "18,00 € · valor indicativo", client: "Quero marcar verniz gel nas mãos.", price: 18.00 },
+                { label: "Extensão de unhas de gel", sub: "35,00 € · 1.ª aplicação", client: "Quero fazer extensão de unhas de gel.", price: 35.00 },
+                { label: "Manutenção de gel", sub: "27,50 € · 3 a 4 semanas", client: "Quero marcar manutenção de gel.", price: 27.50 },
+                { label: "Pedicure com verniz gel", sub: "25,00 € · pés completos", client: "Quero marcar pedicure com verniz gel.", price: 25.00 }
+              ],
+              extraLabel: "Remoção",
+              extraQuestion: "Precisa de remoção de aplicação anterior?",
+              extras: [
+                { label: "Não (unha natural / 1.ª vez)", client: "Não preciso de remoção.", value: "Sem remoção", addFee: 0 },
+                { label: "Sim, feito cá no salão", client: "Sim, mas foi feito cá no salão.", value: "Remoção interna", addFee: 0, noteInternal: true },
+                { label: "Sim, trabalho de outro salão (+9,00 €)", client: "Sim, tenho gel/verniz gel de outro salão.", value: "Remoção externa (+9,00 €)", addFee: 9.00 }
+              ]
+            },
+            {
+              id: "aesthetics",
+              label: "Estética e Olhar",
+              sub: "desde 12,00 € · sobrancelhas, pestanas e rosto",
+              name: "Estética / Olhar",
+              detailLabel: "Tratamento",
+              detailQuestion: "Qual é o tratamento que pretende agendar?",
+              options: [
+                { label: "Design de sobrancelhas (linha / pinça)", sub: "12,00 € · acabamento natural", client: "Quero marcar design de sobrancelhas.", price: 12.00, isFacial: false },
+                { label: "Laminação de sobrancelhas", sub: "30,00 € · brow lamination", client: "Quero marcar laminação de sobrancelhas.", price: 30.00, isFacial: false },
+                { label: "Lifting de pestanas", sub: "35,00 € · curvatura natural", client: "Quero marcar lifting de pestanas.", price: 35.00, isFacial: false },
+                { label: "Limpeza de pele profunda (1h)", sub: "70,00 € · higienização e hidratação", client: "Quero marcar limpeza de pele profunda.", price: 70.00, isFacial: true }
+              ],
+              extraLabel: "Perfil",
+              extraQuestion: "Já realizou este serviço connosco antes?",
+              extras: [
+                { label: "1.ª vez neste serviço", client: "É a minha primeira vez neste serviço.", value: "1.ª vez" },
+                { label: "Cliente habitual / manutenção", client: "Já sou cliente habitual.", value: "Manutenção" },
+                { label: "Pele sensível ou alergias", client: "Tenho pele sensível ou histórico de alergias.", value: "Pele sensível", sensitive: true }
+              ]
             }
-            await salonSay(token, "Sem problema — obrigada por avisar a tempo, assim libertamos a vaga. Escolha um novo dia:", "09:04", 420);
+          ];
+
+          var WEEKDAY_TIMES = ["09:30", "11:00", "14:00", "15:30", "17:00", "18:15"];
+          var SATURDAY_TIMES = ["09:00", "10:30", "12:00", "14:30"];
+
+          var runToken = 0;
+
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
+            });
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function euros(n) {
+            return n.toFixed(2).replace(".", ",") + " €";
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+          function formatEstimate(service, option, extra) {
+            if (service.id === "hair") {
+              if (option.prices && extra.lengthKey && option.prices[extra.lengthKey] != null) {
+                return euros(option.prices[extra.lengthKey]) + " (indicativo)";
+              }
+              return option.estimateText || "Sob avaliação";
+            }
+            if (service.id === "nails") {
+              var total = option.price + (extra.addFee || 0);
+              return euros(total) + (extra.addFee ? " (incl. remoção)" : " (indicativo)");
+            }
+            return euros(option.price) + " (indicativo)";
+          }
+
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo do salão de beleza:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
+            scrollChat();
+          }
+
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
+
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
+
+          async function salonSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
             guard(token);
-            booking = await pickDayAndTime(token, service, "09:05");
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
             guard(token);
-            await sendConfirmation(token, service, booking, detail, "09:05", true);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
+
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
+
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
+              });
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
+
+          /* Próximos 3 dias de abertura (encerra ao domingo e à segunda-feira). */
+          function nextDays() {
+            var days = [];
+            var d = new Date();
+            d.setDate(d.getDate() + 1);
+            var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+            var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+            var isTomorrow = true;
+            while (days.length < 3) {
+              var dow = d.getDay();
+              if (dow !== 0 && dow !== 1) {
+                var isSat = dow === 6;
+                days.push({
+                  label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                  sub: isSat
+                    ? (isTomorrow ? "amanhã · horário reduzido" : "horário reduzido")
+                    : (isTomorrow ? "amanhã" : ""),
+                  full: cap(fmtFull.format(d)),
+                  isSaturday: isSat,
+                  client: cap(fmtFull.format(d)) + ", por favor."
+                });
+              }
+              isTomorrow = false;
+              d.setDate(d.getDate() + 1);
+            }
+            return days;
+          }
+
+          async function pickDayAndTime(token, isReschedule, time) {
+            setStep(2);
+            var dayQuestion = isReschedule
+              ? "Escolha um novo dia (abrimos de terça a sábado):"
+              : "Para que dia pretende agendar? (abrimos de terça a sábado)";
+            await salonSay(token, dayQuestion, time, 380);
+            guard(token);
+            var day = await askChoices(token, nextDays(), "", time);
+            guard(token);
+            var slots = day.isSaturday ? SATURDAY_TIMES : WEEKDAY_TIMES;
+            var promptText = day.isSaturday
+              ? "Ao sábado temos estas vagas disponíveis:"
+              : "Temos estas horas livres nesse dia:";
+            await salonSay(token, promptText, time, 380);
+            guard(token);
+            var picked = await askChoices(token, slots.map(function (t) {
+              return { label: t, value: t, client: "Às " + t + ", por favor." };
+            }), "grid", time);
+            guard(token);
+            return { day: day, time: picked.value };
+          }
+
+          async function sendConfirmation(token, appt, time, changed) {
+            setStep(3);
+            var title = changed
+              ? "✅ <strong>Marcação alterada</strong>"
+              : "✅ <strong>Marcação confirmada</strong>";
+            var extraNote = "";
+            if (appt.service.id === "hair" && appt.option.isColor) {
+              extraNote = "Nota: em 1.ª coloração ou mudança de marca, recomendamos teste de alergia até 48h antes da marcação.";
+            } else if (appt.service.id === "nails" && appt.extra.noteInternal) {
+              extraNote = "Na nova aplicação, a remoção de trabalho feito no salão é normalmente isenta ou confirmada na hora.";
+            } else if (appt.service.id === "aesthetics" && appt.option.isFacial) {
+              extraNote = "Para melhor resultado, compareça sem maquilhagem, se possível.";
+            } else {
+              extraNote = "Caso precise de alterar ou cancelar, agradecemos aviso com pelo menos 24h de antecedência.";
+            }
+            if (appt.extra.sensitive) {
+              extraNote += " <em>Faremos uma breve avaliação antes de iniciar devido à sensibilidade cutânea.</em>";
+            }
+            var note = changed
+              ? "Fica reagendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. " + extraNote
+              : extraNote;
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Área</span>" + appt.service.name + "</div>" +
+                "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
+                "<div><span>" + appt.service.extraLabel + "</span>" + appt.extra.value + "</div>" +
+                "<div><span>Data</span>" + appt.slot.day.full + "</div>" +
+                "<div><span>Hora</span>" + appt.slot.time + "</div>" +
+                '<div class="total"><span>Estimativa</span>' + formatEstimate(appt.service, appt.option, appt.extra) + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await salonSay(token, html, time, 480);
             guard(token);
           }
 
-          await sleep(reduced ? 200 : 1400);
-          guard(token);
-          addDivider("Depois da visita");
-          setStep(5);
-          await salonSay(token,
-            "Obrigada pela visita! 💛 Se ficou satisfeita, uma avaliação no Google ajuda-nos muito aqui no Cartaxo. Leva menos de um minuto:",
-            "19:15", 600);
-          guard(token);
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Adorei o resultado, recomendo!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
-          ], "", "19:18");
-          guard(token);
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 21:43 — salão já fechado");
 
-          await salonSay(token,
-            review.value === "review"
-              ? "Muito obrigada pela avaliação! ⭐ Esperamos vê-la em breve."
-              : "Sem problema nenhum. Obrigada pela visita e até breve! 👋",
-            "19:18", 460);
-          guard(token);
+            await salonSay(token,
+              "Olá! 👋 Bem-vinda ao <strong>Salão de Beleza Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual de marcações e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
+              '<span class="urgent-note">Alterações ou cancelamentos: agradecemos aviso com 24h de antecedência. Serviços técnicos de cor podem requerer teste de sensibilidade 48h antes.</span>',
+              "21:43", 520);
+            guard(token);
+            await salonSay(token, "Que serviço gostaria de marcar?", "21:43", 340);
+            guard(token);
 
-          finishSteps();
-          scrollChat();
+            var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
+              return { label: s.label, sub: s.sub, client: "Quero marcar: " + s.label + ".", value: s };
+            }), "", "21:44");
+            guard(token);
+            var service = serviceChoice.value;
+
+            await salonSay(token, service.detailQuestion, "21:44", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, service.options.map(function (o) {
+              return { label: o.label, sub: o.sub || "", client: o.client, value: o };
+            }), "", "21:44");
+            guard(token);
+            var option = optionChoice.value;
+
+            await salonSay(token, service.extraQuestion, "21:45", 380);
+            guard(token);
+            var extraChoice = await askChoices(token, service.extras, "", "21:45");
+            guard(token);
+
+            var slot = await pickDayAndTime(token, false, "21:45");
+            guard(token);
+
+            var appt = {
+              service: service,
+              option: option,
+              extra: extraChoice,
+              slot: slot
+            };
+            await sendConfirmation(token, appt, "21:46", false);
+            guard(token);
+
+            /* Lembrete na véspera — permite confirmar ou remarcar. */
+            var firstReminder = true;
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
+              guard(token);
+              setStep(4);
+              var remTime = firstReminder ? "17:30" : "17:35";
+              var remReply = firstReminder ? "17:34" : "17:37";
+              var remNext = firstReminder ? "17:35" : "17:38";
+              addDivider(firstReminder ? "Véspera da marcação · " + remTime : "Horário atualizado · " + remTime);
+              await salonSay(token,
+                "Boa tarde! ✨ Lembrete da sua marcação no <strong>Salão de Beleza Exemplo</strong>: <strong>" +
+                option.label + "</strong> para <strong>" + appt.slot.day.full +
+                " às " + appt.slot.time + "</strong>. Confirma a sua presença?",
+                remTime, 600);
+              guard(token);
+              var answer = await askChoices(token, [
+                { label: "Sim, confirmo às " + appt.slot.time, client: "Sim, confirmo às " + appt.slot.time + ". Obrigada!", value: "confirm" },
+                { label: "Preciso de remarcar", client: "Afinal preciso de remarcar para outro dia.", value: "reschedule" }
+              ], "", remReply);
+              guard(token);
+              if (answer.value === "confirm") {
+                await salonSay(token,
+                  "Perfeito — a sua vaga fica guardada às " + appt.slot.time + ". Até amanhã! 💇‍♀️",
+                  remReply, 420);
+                guard(token);
+                break;
+              }
+              await salonSay(token,
+                "Sem problema — obrigada por avisar com antecedência, assim conseguimos libertar o horário. Escolha um novo dia:",
+                remReply, 420);
+              guard(token);
+              appt.slot = await pickDayAndTime(token, true, remNext);
+              guard(token);
+              await sendConfirmation(token, appt, remNext, true);
+              guard(token);
+              firstReminder = false;
+            }
+
+            /* Pedido de avaliação depois do atendimento. */
+            await sleep(reduced ? 200 : 1400);
+            guard(token);
+            addDivider("Depois do atendimento");
+            setStep(5);
+            await salonSay(token,
+              "Obrigada pela visita! 💛 Se gostou do resultado no <strong>Salão de Beleza Exemplo</strong>, " +
+              "uma avaliação no Google ajuda outros clientes aqui no Cartaxo. Leva menos de um minuto:",
+              "19:15", 600);
+            guard(token);
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Adorei o resultado! Atendimento pontual e muito cuidado.', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigada.", value: "skip" }
+            ], "", "19:20");
+            guard(token);
+
+            await salonSay(token,
+              review.value === "review"
+                ? "Muito obrigada pela avaliação! ⭐ Esperamos voltar a vê-la em breve."
+                : "Sem problema nenhum. Obrigada pela confiança e até breve! 👋",
+              "19:20", 460);
+            guard(token);
+
+            finishSteps();
+            scrollChat();
+          }
+
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
+
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
         }
 
-        function start() {
-          runToken += 1;
-          var token = runToken;
-          chat.innerHTML = "";
-          fineprint.hidden = false;
-          endNote.classList.remove("show");
-          restartBtn.classList.remove("attention");
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-          run(token).catch(function (err) {
-            if (!err || !err.cancelled) throw err;
-          });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
         }
-
-        restartBtn.addEventListener("click", start);
-        start();
       })();
     </script>
   </body>
