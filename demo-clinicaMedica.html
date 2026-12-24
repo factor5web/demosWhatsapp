@@ -250,9 +250,15 @@
         line-height:1.3;
         color:var(--wa-dim);
       }
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
       .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
       .confirm-card div{display:flex;gap:8px;font-size:12.6px}
-      .confirm-card span{color:var(--wa-dim);flex:none;width:82px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:96px}
       .confirm-card .total{font-weight:700}
       .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
 
@@ -341,7 +347,7 @@
       .restart svg{transition:transform .5s ease}
       .restart:active svg{transform:rotate(-180deg)}
 
-      .micro,.end-note{
+      .micro{
         margin:0;
         font-size:11px;
         line-height:1.25;
@@ -349,9 +355,6 @@
         text-align:center;
       }
       .micro strong{color:var(--muted);font-weight:700}
-      .end-note{display:none;color:var(--muted)}
-      .end-note.show{display:block;animation:pop .35s ease both}
-      .end-note strong{color:var(--ink)}
 
       /* Ajuste extra para janelas muito baixas */
       @media(max-height:660px){
@@ -366,7 +369,7 @@
       }
 
       @media(prefers-reduced-motion:reduce){
-        .bubble,.choices,.end-note.show{animation:none}
+        .bubble,.choices{animation:none}
         .hint .dot,.typing-bubble i{animation:none}
         .restart,.restart svg{transition:none}
       }
@@ -377,14 +380,14 @@
     <main class="wrap">
 
       <section class="intro">
-        <h1>O utente marca às <span class="hl-orange">22h14</span>. A clínica responde <span class="hl-blue">sozinha</span>.</h1>
+        <h1>O utente marca às <span class="hl-orange">22h17</span>. A clínica responde <span class="hl-blue">sozinha</span>.</h1>
       </section>
 
       <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
         <p class="hint"><span class="dot" aria-hidden="true"></span> Toque nas opções da conversa, como faria o utente.</p>
 
         <ol class="steps" id="steps" aria-label="Progresso da simulação">
-          <li data-step="1">Marcação</li>
+          <li data-step="1">Serviço</li>
           <li data-step="2">Dia e hora</li>
           <li data-step="3">Confirmação</li>
           <li data-step="4">Lembrete</li>
@@ -394,7 +397,7 @@
         <div class="phone">
           <div class="screen">
             <div class="statusbar" aria-hidden="true">
-              <span>22:14</span>
+              <span>22:17</span>
               <span class="island"></span>
               <span class="status-icons">
                 <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
@@ -406,10 +409,10 @@
             <div class="wa-header">
               <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               <div class="avatar" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3a1 1 0 0 0-1 1v5H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h5v5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-5h5a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-5V4a1 1 0 0 0-1-1h-4Z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
               </div>
               <div class="wa-who">
-                <div class="wa-name">Clínica Exemplo</div>
+                <div class="wa-name">Clínica Médica Exemplo</div>
                 <div class="wa-status" id="waStatus">online · responde de imediato</div>
               </div>
               <div class="wa-actions" aria-hidden="true">
@@ -447,409 +450,447 @@
       (function () {
         "use strict";
 
-        var chat = document.getElementById("chat");
-        var statusEl = document.getElementById("waStatus");
-        var endNote = document.getElementById("endNote");
-        var fineprint = document.getElementById("fineprint");
-        var restartBtn = document.getElementById("restartBtn");
-        var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var SERVICES = [
-          {
-            label: "Consulta de Clínica Geral",
-            sub: "presencial 60,00 € · teleconsulta 45,00 €",
-            name: "Clínica Geral",
-            detailQuestion: "Qual é o motivo principal da consulta?",
-            detailLabel: "Motivo",
-            allowTeleconsulta: true,
-            teleDiscount: 15,
-            options: [
-              { label: "Consulta de rotina / check-up", client: "É para uma consulta de rotina / check-up.", price: 60 },
-              { label: "Queixa ou sintoma recente", client: "Tenho uma queixa recente que quero avaliar.", price: 60 },
-              { label: "Receitas ou atestado médico", client: "Preciso de renovação de receita ou atestado.", price: 60 }
-            ]
-          },
-          {
-            label: "Consulta de Especialidade",
-            sub: "desde 50,00 € · 4 especialidades",
-            name: "Especialidade",
-            detailQuestion: "Que especialidade pretende marcar?",
-            detailLabel: "Especialidade",
-            allowTeleconsulta: true,
-            teleDiscount: 10,
-            options: [
-              { label: "Nutrição", sub: "50,00 € · cerca de 45 min", client: "Quero marcar Nutrição.", price: 50 },
-              { label: "Psicologia Clínica", sub: "55,00 € · cerca de 50 min", client: "Quero marcar Psicologia Clínica.", price: 55 },
-              { label: "Pediatria", sub: "70,00 € · cerca de 30 min", client: "Quero marcar Pediatria.", price: 70 },
-              { label: "Dermatologia", sub: "80,00 € · cerca de 30 min", client: "Quero marcar Dermatologia.", price: 80 }
-            ]
-          },
-          {
-            label: "Exames e Enfermagem",
-            sub: "análises, ECG e pensos",
-            name: "Exames / Enfermagem",
-            detailQuestion: "Qual é o serviço que precisa?",
-            detailLabel: "Serviço",
-            allowTeleconsulta: false,
-            teleDiscount: 0,
-            options: [
-              { label: "Análises clínicas", sub: "consoante requisição médica", client: "Quero marcar análises clínicas.", price: null, fastingHint: true },
-              { label: "Eletrocardiograma (ECG)", sub: "40,00 € · cerca de 20 min", client: "Quero marcar um eletrocardiograma (ECG).", price: 40 },
-              { label: "Atendimento de enfermagem", sub: "desde 25,00 € · pensos e injetáveis", client: "Preciso de atendimento de enfermagem.", price: 25 }
-            ]
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Clínica Médica: elemento obrigatório #chat não encontrado.");
+            }
+            return;
           }
-        ];
 
-        var REGIMES = [
-          { label: "Particular", sub: "pagamento na receção ou MB WAY", client: "A título particular.", value: "particular" },
-          { label: "Seguro de saúde", sub: "copagamento conforme apólice", client: "Tenho seguro de saúde.", value: "seguro" },
-          { label: "Acordo / Subsistema", sub: "sujeito a validação na receção", client: "É através de acordo / subsistema.", value: "acordo" }
-        ];
+          var statusEl = document.getElementById("waStatus");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
 
-        var REGULAR_TIMES = ["09:30", "10:30", "11:30", "14:30", "16:00", "17:30"];
-        var FASTING_TIMES = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30"];
+          var SERVICES = [
+            {
+              label: "Medicina Geral e Familiar",
+              sub: "desde 35,00 € · presencial ou online",
+              name: "Medicina Geral",
+              detailLabel: "Tipo",
+              detailQuestion: "Que tipo de consulta pretende agendar?",
+              options: [
+                { label: "Consulta presencial (adulto / família)", sub: "55,00 € · valor indicativo particular", client: "Quero marcar uma consulta presencial de Medicina Geral.", estimate: "55,00 € (particular)", isTele: false, isAnalyses: false },
+                { label: "Teleconsulta / videoconsulta", sub: "35,00 € · avaliação ou resultados", client: "Quero agendar uma teleconsulta.", estimate: "35,00 € (particular)", isTele: true, isAnalyses: false },
+                { label: "Atestado médico (ex.: carta de condução)", sub: "35,00 € · consulta presencial", client: "Preciso de marcar um atestado médico.", estimate: "35,00 € (particular)", isTele: false, isAnalyses: false }
+              ],
+              extraLabel: "Regime",
+              extraQuestion: "A marcação é a título particular ou com seguro/subsistema?",
+              extras: [
+                { label: "Particular (sem seguro)", client: "É a título particular.", value: "Particular" },
+                { label: "Seguro / subsistema de saúde", client: "Tenho seguro ou subsistema de saúde.", value: "Seguro / Subsistema" }
+              ]
+            },
+            {
+              label: "Consultas de Especialidade",
+              sub: "desde 70,00 € · 1.ª consulta ou seguimento",
+              name: "Especialidade",
+              detailLabel: "Especialidade",
+              detailQuestion: "Qual é a especialidade pretendida?",
+              options: [
+                { label: "Pediatria", sub: "70,00 € · particular indicativo", client: "Quero marcar Pediatria.", estimate: "70,00 € (particular)", isTele: false, isAnalyses: false },
+                { label: "Cardiologia", sub: "75,00 € · particular indicativo", client: "Quero marcar Cardiologia.", estimate: "75,00 € (particular)", isTele: false, isAnalyses: false },
+                { label: "Dermatologia", sub: "80,00 € · particular indicativo", client: "Quero marcar Dermatologia.", estimate: "80,00 € (particular)", isTele: false, isAnalyses: false }
+              ],
+              extraLabel: "Regime",
+              extraQuestion: "Trata-se de primeira consulta ou tem seguro/subsistema?",
+              extras: [
+                { label: "1.ª consulta · Particular", client: "É primeira consulta, a particular.", value: "1.ª consulta (particular)" },
+                { label: "Seguimento · Particular", client: "É consulta de seguimento, a particular.", value: "Seguimento (particular)" },
+                { label: "Seguro / subsistema de saúde", client: "Vou utilizar seguro ou subsistema.", value: "Seguro / Subsistema" }
+              ]
+            },
+            {
+              label: "Enfermagem e Exames Rápidos",
+              sub: "desde 15,00 € · ou com credencial",
+              name: "Enfermagem / Exames",
+              detailLabel: "Ato / Exame",
+              detailQuestion: "De que serviço ou exame precisa?",
+              options: [
+                { label: "Consulta / penso de enfermagem", sub: "15,00 € · consumíveis à parte", client: "Preciso de uma consulta ou penso de enfermagem.", estimate: "15,00 € (indicativo)", isTele: false, isAnalyses: false },
+                { label: "Administração de vacina / injeção", sub: "15,00 € · c/ prescrição médica", client: "Quero agendar a administração de vacina ou injeção.", estimate: "15,00 € (indicativo)", isTele: false, isAnalyses: false },
+                { label: "Eletrocardiograma simples (ECG)", sub: "30,00 € · c/ relatório", client: "Preciso de fazer um eletrocardiograma (ECG).", estimate: "30,00 € (indicativo)", isTele: false, isAnalyses: false },
+                { label: "Análises clínicas (laboratório)", sub: "com credencial ou tabela própria", client: "Quero marcar análises clínicas.", estimate: "Sob consulta / tabela", isTele: false, isAnalyses: true }
+              ],
+              extraLabel: "Requisição",
+              extraQuestion: "Já tem prescrição médica ou credencial?",
+              extras: [
+                { label: "Sim, tenho credencial / receita", client: "Sim, já tenho credencial ou prescrição.", value: "Com requisição" },
+                { label: "Não, é marcação particular", client: "Não, será a título particular.", value: "Particular (sem req.)" }
+              ]
+            }
+          ];
 
-        var runToken = 0;
+          var WEEKDAY_TIMES = ["09:00", "10:30", "11:45", "14:30", "16:00", "17:30"];
+          var SATURDAY_TIMES = ["09:00", "10:00", "11:00", "12:00"];
+          var ANALYSIS_TIMES = ["08:30", "09:15", "10:00", "10:45"];
 
-        function sleep(ms) {
-          return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
-        }
-        function guard(token) {
-          if (token !== runToken) throw { cancelled: true };
-        }
-        function scrollChat() {
-          requestAnimationFrame(function () {
-            chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
-          });
-        }
-        function setStep(n) {
-          stepEls.forEach(function (el) {
-            var s = parseInt(el.getAttribute("data-step"), 10);
-            el.classList.toggle("done", s < n);
-            el.classList.toggle("current", s === n);
-          });
-        }
-        function finishSteps() {
-          stepEls.forEach(function (el) {
-            el.classList.add("done");
-            el.classList.remove("current");
-          });
-          fineprint.hidden = true;
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
-        }
-        function euros(n) {
-          return n.toFixed(2).replace(".", ",") + " €";
-        }
-        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+          var runToken = 0;
 
-        function formatBookingPrice(price, regimeValue) {
-          if (regimeValue === "seguro") return "Consoante copagamento";
-          if (regimeValue === "acordo") return "Sujeito a acordo";
-          if (price == null) return "Consoante requisição";
-          return euros(price) + " (indicativo)";
-        }
-
-        function addDivider(text) {
-          var d = document.createElement("div");
-          d.className = "divider";
-          d.textContent = text;
-          chat.appendChild(d);
-          scrollChat();
-        }
-
-        function addBubble(side, html, time) {
-          var row = document.createElement("div");
-          row.className = "row " + side;
-          var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
-          row.innerHTML =
-            '<div class="bubble">' + html +
-            '<span class="meta">' + time + ticks + "</span></div>";
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-
-        function showTyping() {
-          statusEl.textContent = "a escrever…";
-          statusEl.classList.add("typing");
-          var row = document.createElement("div");
-          row.className = "row in";
-          row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-        function hideTyping(row) {
-          if (row && row.parentNode) row.parentNode.removeChild(row);
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-        }
-
-        async function clinicSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 400 : pauseBefore);
-          guard(token);
-          var t = showTyping();
-          await sleep(680 + Math.min(html.length * 4, 580));
-          guard(token);
-          hideTyping(t);
-          addBubble("in", html, time);
-        }
-
-        async function patientSay(token, text, time) {
-          await sleep(240);
-          guard(token);
-          addBubble("out", text, time);
-        }
-
-        function askChoices(token, choices, variant, time) {
-          return new Promise(function (resolve, reject) {
-            var box = document.createElement("div");
-            box.className = "choices" + (variant ? " " + variant : "");
-            choices.forEach(function (choice) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.innerHTML = choice.sub
-                ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label;
-              btn.addEventListener("click", function () {
-                if (token !== runToken) { reject({ cancelled: true }); return; }
-                box.classList.add("leaving");
-                setTimeout(function () {
-                  if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 210);
-                patientSay(token, choice.client, time).then(function () {
-                  resolve(choice);
-                }, reject);
-              });
-              box.appendChild(btn);
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
             });
-            chat.appendChild(box);
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo da clínica médica:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
             scrollChat();
-          });
-        }
+          }
 
-        /* Próximos 3 dias de abertura (segunda a sábado; domingo encerrado). */
-        function nextDays() {
-          var days = [];
-          var d = new Date();
-          d.setDate(d.getDate() + 1);
-          var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
-          var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
-          var isTomorrow = true;
-          while (days.length < 3) {
-            if (d.getDay() !== 0) {
-              days.push({
-                label: cap(fmtBtn.format(d).replace(/\.$/, "")),
-                sub: isTomorrow ? "amanhã" : "",
-                full: cap(fmtFull.format(d)),
-                client: cap(fmtFull.format(d)) + ", por favor."
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
+
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
+
+          async function clinicSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
+            guard(token);
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
+            guard(token);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
+
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
+
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
               });
-            }
-            isTomorrow = false;
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
+
+          /* Próximos 3 dias de abertura (domingo encerrado; sábado só de manhã). */
+          function nextDays() {
+            var days = [];
+            var d = new Date();
             d.setDate(d.getDate() + 1);
-          }
-          return days;
-        }
-
-        async function pickDayAndTime(token, isFasting, time) {
-          setStep(2);
-          await clinicSay(token, "Para que dia pretende agendar?", time, 380);
-          guard(token);
-          var day = await askChoices(token, nextDays(), "", time);
-          guard(token);
-          var slotList = isFasting ? FASTING_TIMES : REGULAR_TIMES;
-          var promptMsg = isFasting
-            ? "Para análises, temos estas vagas de manhã (ideais se precisar de jejum):"
-            : "Temos estes horários disponíveis nesse dia:";
-          await clinicSay(token, promptMsg, time, 380);
-          guard(token);
-          var picked = await askChoices(token, slotList.map(function (t) {
-            return { label: t, value: t, client: "Às " + t + ", por favor." };
-          }), "grid", time);
-          guard(token);
-          return { day: day, time: picked.value };
-        }
-
-        async function sendConfirmation(token, appt, time, changed) {
-          setStep(3);
-          var title = changed ? "✅ <strong>Marcação alterada</strong>" : "✅ <strong>Pedido de marcação confirmado</strong>";
-          var extra = appt.isTele
-            ? "Receberá a ligação da videochamada por WhatsApp e email 15 minutos antes da hora."
-            : (appt.option.fastingHint
-                ? "Se a sua requisição exigir jejum, traga o documento e chegue 10 minutos antes."
-                : "Agradece-se que chegue 10 minutos antes com documento de identificação" +
-                  (appt.regime.value !== "particular" ? " e cartão do seguro/subsistema." : "."));
-          var note = changed
-            ? "Fica reagendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. " + extra
-            : extra + " Se precisar de alterar, basta responder a esta mensagem.";
-
-          var html = title +
-            '<div class="confirm-card">' +
-              "<div><span>Serviço</span>" + appt.service.name + "</div>" +
-              "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
-              "<div><span>Modalidade</span>" + appt.modalityLabel + "</div>" +
-              "<div><span>Regime</span>" + appt.regime.label + "</div>" +
-              "<div><span>Data</span>" + appt.slot.day.full + "</div>" +
-              "<div><span>Hora</span>" + appt.slot.time + "</div>" +
-              '<div class="total"><span>Valor</span>' + formatBookingPrice(appt.finalPrice, appt.regime.value) + "</div>" +
-            "</div>" +
-            '<div style="margin-top:6px">' + note + "</div>";
-          await clinicSay(token, html, time, 480);
-          guard(token);
-        }
-
-        async function run(token) {
-          setStep(1);
-          addDivider("Hoje · 22:14 — clínica encerrada");
-
-          await clinicSay(token,
-            "Olá! 👋 Bem-vindo(a) à <strong>Clínica Exemplo</strong>, aqui no Cartaxo. " +
-            "Sou o assistente virtual e respondo de imediato, a qualquer hora — mesmo depois de encerrarmos." +
-            '<span class="urgent-note">Emergências: ligue <strong>112</strong>. Triagem clínica 24h: SNS 24 (<strong>808 24 24 24</strong>).</span>',
-            "22:14", 520);
-          guard(token);
-          await clinicSay(token, "O que pretende marcar?", "22:14", 340);
-          guard(token);
-
-          var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
-            return { label: s.label, sub: s.sub, client: "Quero marcar: " + s.label + ".", value: s };
-          }), "", "22:15");
-          guard(token);
-          var service = serviceChoice.value;
-
-          await clinicSay(token, service.detailQuestion, "22:15", 380);
-          guard(token);
-          var optionChoice = await askChoices(token, service.options.map(function (o) {
-            return { label: o.label, sub: o.sub || "", client: o.client, value: o };
-          }), "", "22:15");
-          guard(token);
-          var option = optionChoice.value;
-
-          var isTele = false;
-          var modalityLabel = "Presencial na clínica";
-          var finalPrice = option.price;
-
-          if (service.allowTeleconsulta) {
-            await clinicSay(token, "Prefere consulta presencial ou por teleconsulta?", "22:16", 380);
-            guard(token);
-            var telePrice = option.price - service.teleDiscount;
-            var modChoice = await askChoices(token, [
-              { label: "Presencial na clínica", sub: euros(option.price) + " (particular)", client: "Prefiro presencial na clínica.", value: "presencial" },
-              { label: "Teleconsulta", sub: euros(telePrice) + " (particular · videochamada)", client: "Prefiro teleconsulta, por favor.", value: "tele" }
-            ], "", "22:16");
-            guard(token);
-            if (modChoice.value === "tele") {
-              isTele = true;
-              modalityLabel = "Teleconsulta";
-              finalPrice = telePrice;
+            var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+            var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+            var isTomorrow = true;
+            while (days.length < 3) {
+              if (d.getDay() !== 0) {
+                var isSat = d.getDay() === 6;
+                days.push({
+                  label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                  sub: isSat
+                    ? (isTomorrow ? "amanhã · só de manhã" : "só de manhã")
+                    : (isTomorrow ? "amanhã" : ""),
+                  full: cap(fmtFull.format(d)),
+                  isSaturday: isSat,
+                  client: cap(fmtFull.format(d)) + ", por favor."
+                });
+              }
+              isTomorrow = false;
+              d.setDate(d.getDate() + 1);
             }
+            return days;
           }
 
-          await clinicSay(token, "Como pretende efetuar a marcação?", "22:16", 380);
-          guard(token);
-          var regimeChoice = await askChoices(token, REGIMES, "", "22:17");
-          guard(token);
-          var regime = regimeChoice;
+          async function pickDayAndTime(token, option, time) {
+            setStep(2);
+            await clinicSay(token, "Para que dia prefere agendar?", time, 380);
+            guard(token);
+            var day = await askChoices(token, nextDays(), "", time);
+            guard(token);
+            var slots = option.isAnalyses
+              ? ANALYSIS_TIMES
+              : (day.isSaturday ? SATURDAY_TIMES : WEEKDAY_TIMES);
+            var promptText = option.isAnalyses
+              ? "As colheitas realizam-se de manhã. Escolha a hora mais conveniente:"
+              : (day.isSaturday
+                  ? "Ao sábado atendemos apenas de manhã. Estas são as vagas livres:"
+                  : (option.isTele
+                      ? "Temos estes horários disponíveis para a videoconsulta:"
+                      : "Temos estas vagas disponíveis nesse dia:"));
+            await clinicSay(token, promptText, time, 380);
+            guard(token);
+            var picked = await askChoices(token, slots.map(function (t) {
+              return { label: t, value: t, client: "Às " + t + ", por favor." };
+            }), "grid", time);
+            guard(token);
+            return { day: day, time: picked.value };
+          }
 
-          var isFasting = !!option.fastingHint;
-          var slot = await pickDayAndTime(token, isFasting, "22:17");
-          guard(token);
+          async function sendConfirmation(token, appt, time, changed) {
+            setStep(3);
+            var isInsurance = appt.extra.value.indexOf("Seguro") !== -1;
+            var estimateText = isInsurance ? "Consoante acordo / seguro" : appt.option.estimate;
+            var title = changed
+              ? "✅ <strong>Marcação alterada</strong>"
+              : "✅ <strong>Marcação confirmada</strong>";
+            var extraNote = appt.option.isTele
+              ? "Enviaremos a ligação da videoconsulta 15 minutos antes da hora marcada."
+              : (appt.option.isAnalyses
+                  ? "Compareça 10 minutos antes com o Cartão de Cidadão e a credencial (se aplicável). Em caso de jejum, beba apenas água."
+                  : "Compareça 10 minutos antes com o Cartão de Cidadão" + (isInsurance ? ", cartão do seguro" : "") + " e exames recentes, se tiver.");
+            var note = changed
+              ? "Fica reagendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. " + extraNote
+              : extraNote + " <em>Por privacidade, não envie dados clínicos sensíveis nem resultados pelo WhatsApp.</em>";
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Serviço</span>" + appt.service.name + "</div>" +
+                "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
+                "<div><span>" + appt.service.extraLabel + "</span>" + appt.extra.value + "</div>" +
+                "<div><span>Data</span>" + appt.slot.day.full + "</div>" +
+                "<div><span>Hora</span>" + appt.slot.time + "</div>" +
+                '<div class="total"><span>Estimativa</span>' + estimateText + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await clinicSay(token, html, time, 480);
+            guard(token);
+          }
 
-          var appt = {
-            service: service,
-            option: option,
-            isTele: isTele,
-            modalityLabel: modalityLabel,
-            finalPrice: finalPrice,
-            regime: regime,
-            slot: slot
-          };
-          await sendConfirmation(token, appt, "22:18", false);
-          guard(token);
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 22:17 — clínica já fechada");
 
-          /* Lembrete na véspera — permite confirmar presença ou remarcar. */
-          var firstReminder = true;
-          while (true) {
+            await clinicSay(token,
+              "Olá! 👋 Bem-vindo(a) à <strong>Clínica Médica Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual de marcações e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
+              '<span class="urgent-note">Emergência ou risco de vida (ex.: dor no peito, falta de ar)? Ligue <strong>112</strong> de imediato. Problemas não emergentes: linha <strong>SNS 24 (808 24 24 24)</strong>.</span>',
+              "22:17", 520);
+            guard(token);
+            await clinicSay(token, "Qual é o serviço que pretende agendar?", "22:17", 340);
+            guard(token);
+
+            var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
+              return { label: s.label, sub: s.sub, client: "Quero marcar: " + s.label + ".", value: s };
+            }), "", "22:18");
+            guard(token);
+            var service = serviceChoice.value;
+
+            await clinicSay(token, service.detailQuestion, "22:18", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, service.options.map(function (o) {
+              return { label: o.label, sub: o.sub || "", client: o.client, value: o };
+            }), "", "22:18");
+            guard(token);
+            var option = optionChoice.value;
+
+            await clinicSay(token, service.extraQuestion, "22:19", 380);
+            guard(token);
+            var extraChoice = await askChoices(token, service.extras, "", "22:19");
+            guard(token);
+
+            var slot = await pickDayAndTime(token, option, "22:19");
+            guard(token);
+
+            var appt = {
+              service: service,
+              option: option,
+              extra: extraChoice,
+              slot: slot
+            };
+            await sendConfirmation(token, appt, "22:20", false);
+            guard(token);
+
+            /* Lembrete na véspera — permite confirmar ou remarcar. */
+            var firstReminder = true;
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
+              guard(token);
+              setStep(4);
+              addDivider(firstReminder ? "Véspera da marcação · 17:30" : "Horário atualizado · 17:35");
+              await clinicSay(token,
+                "Boa tarde! ⏰ Lembrete da sua marcação na <strong>Clínica Médica Exemplo</strong>: <strong>" +
+                option.label + "</strong> agendada para <strong>" + appt.slot.day.full +
+                " às " + appt.slot.time + "</strong>. Confirma a sua presença?",
+                firstReminder ? "17:30" : "17:35", 600);
+              guard(token);
+              var answer = await askChoices(token, [
+                { label: "Sim, confirmo", client: "Sim, confirmo às " + appt.slot.time + ". Obrigado!", value: "confirm" },
+                { label: "Preciso de remarcar", client: "Afinal preciso de remarcar para outro dia.", value: "reschedule" }
+              ], "", firstReminder ? "17:34" : "17:37");
+              guard(token);
+              if (answer.value === "confirm") {
+                await clinicSay(token,
+                  option.isTele
+                    ? "Ótimo — o link de acesso será enviado antes das " + appt.slot.time + ". Até amanhã! 🩺"
+                    : "Ótimo — a sua vaga fica reservada às " + appt.slot.time + ". Até amanhã! 🩺",
+                  firstReminder ? "17:34" : "17:37", 420);
+                guard(token);
+                break;
+              }
+              await clinicSay(token,
+                "Sem problema — obrigado por avisar com antecedência, assim libertamos a vaga para outro utente. Escolha um novo dia:",
+                firstReminder ? "17:34" : "17:37", 420);
+              guard(token);
+              appt.slot = await pickDayAndTime(token, option, firstReminder ? "17:35" : "17:38");
+              guard(token);
+              await sendConfirmation(token, appt, firstReminder ? "17:35" : "17:38", true);
+              guard(token);
+              firstReminder = false;
+            }
+
+            /* Pedido de avaliação depois da consulta/exame. */
             await sleep(reduced ? 200 : 1400);
             guard(token);
-            setStep(4);
-            addDivider(firstReminder ? "Véspera da marcação · 18:00" : "Horário atualizado · 18:05");
+            addDivider("Depois da marcação");
+            setStep(5);
             await clinicSay(token,
-              "Boa tarde! ⏰ Lembrete da sua marcação de <strong>" + option.label +
-              "</strong> (" + modalityLabel.toLowerCase() + ") para <strong>" + appt.slot.day.full +
-              " às " + appt.slot.time + "</strong>. Confirma a sua presença?",
-              firstReminder ? "18:00" : "18:05", 600);
+              "Obrigado por escolher a <strong>Clínica Médica Exemplo</strong>! 💛 Se ficou satisfeito(a) com o atendimento, " +
+              "uma avaliação no Google ajuda outros utentes aqui no Cartaxo. Leva menos de um minuto:",
+              "19:10", 600);
             guard(token);
-            var answer = await askChoices(token, [
-              { label: "Sim, confirmo presença", client: "Sim, confirmo presença. Obrigado!", value: "confirm" },
-              { label: "Preciso de remarcar", client: "Afinal preciso de remarcar para outro horário.", value: "reschedule" }
-            ], "", firstReminder ? "18:04" : "18:07");
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Atendimento atencioso, pontual e clínica muito organizada!', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigado.", value: "skip" }
+            ], "", "19:16");
             guard(token);
-            if (answer.value === "confirm") {
-              await clinicSay(token,
-                "Perfeito, fica confirmado! " +
-                (isTele ? "Enviaremos o link antes da hora." : "Cá o(a) esperamos na receção.") +
-                " Até breve! 👋",
-                firstReminder ? "18:04" : "18:07", 420);
-              guard(token);
-              break;
-            }
+
             await clinicSay(token,
-              "Sem problema — agradecemos o aviso atempado para libertar a vaga. Escolha uma nova data:",
-              "18:04", 420);
+              review.value === "review"
+                ? "Muito obrigado pela avaliação! ⭐ Desejamos-lhe continuação de muita saúde e cá estamos quando precisar."
+                : "Sem problema nenhum. Obrigado pela confiança e votos de muita saúde! 👋",
+              "19:16", 460);
             guard(token);
-            appt.slot = await pickDayAndTime(token, isFasting, "18:05");
-            guard(token);
-            await sendConfirmation(token, appt, "18:05", true);
-            guard(token);
-            firstReminder = false;
+
+            finishSteps();
+            scrollChat();
           }
 
-          /* Pedido de avaliação depois da consulta. */
-          await sleep(reduced ? 200 : 1400);
-          guard(token);
-          addDivider("Depois da marcação");
-          setStep(5);
-          await clinicSay(token,
-            "Obrigado pela sua visita à <strong>Clínica Exemplo</strong>! 💛 Se ficou satisfeito(a) com o atendimento, " +
-            "uma avaliação no Google ajuda outros utentes aqui no Cartaxo. Leva menos de um minuto:",
-            "19:10", 600);
-          guard(token);
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Excelente atendimento e simpatia!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigado.", value: "skip" }
-          ], "", "19:14");
-          guard(token);
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
 
-          await clinicSay(token,
-            review.value === "review"
-              ? "Muito obrigado pela avaliação! ⭐ Desejamos-lhe as maiores felicidades e saúde."
-              : "Sem problema nenhum. Estamos sempre disponíveis sempre que precisar! 👋",
-            "19:14", 460);
-          guard(token);
-
-          finishSteps();
-          scrollChat();
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
         }
 
-        function start() {
-          runToken += 1;
-          var token = runToken;
-          chat.innerHTML = "";
-          fineprint.hidden = false;
-          endNote.classList.remove("show");
-          restartBtn.classList.remove("attention");
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-          run(token).catch(function (err) {
-            if (!err || !err.cancelled) throw err;
-          });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
         }
-
-        restartBtn.addEventListener("click", start);
-        start();
       })();
     </script>
   </body>
