@@ -250,9 +250,15 @@
         line-height:1.3;
         color:var(--wa-dim);
       }
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
       .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
       .confirm-card div{display:flex;gap:8px;font-size:12.6px}
-      .confirm-card span{color:var(--wa-dim);flex:none;width:84px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:96px}
       .confirm-card .total{font-weight:700}
       .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
 
@@ -341,7 +347,7 @@
       .restart svg{transition:transform .5s ease}
       .restart:active svg{transform:rotate(-180deg)}
 
-      .micro,.end-note{
+      .micro{
         margin:0;
         font-size:11px;
         line-height:1.25;
@@ -349,9 +355,6 @@
         text-align:center;
       }
       .micro strong{color:var(--muted);font-weight:700}
-      .end-note{display:none;color:var(--muted)}
-      .end-note.show{display:block;animation:pop .35s ease both}
-      .end-note strong{color:var(--ink)}
 
       /* Ajuste extra para janelas muito baixas */
       @media(max-height:660px){
@@ -366,7 +369,7 @@
       }
 
       @media(prefers-reduced-motion:reduce){
-        .bubble,.choices,.end-note.show{animation:none}
+        .bubble,.choices{animation:none}
         .hint .dot,.typing-bubble i{animation:none}
         .restart,.restart svg{transition:none}
       }
@@ -377,7 +380,7 @@
     <main class="wrap">
 
       <section class="intro">
-        <h1>O cliente marca às <span class="hl-orange">22h42</span>. A oficina responde <span class="hl-blue">sozinha</span>.</h1>
+        <h1>O cliente marca às <span class="hl-orange">22h41</span>. A oficina responde <span class="hl-blue">sozinha</span>.</h1>
       </section>
 
       <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
@@ -394,7 +397,7 @@
         <div class="phone">
           <div class="screen">
             <div class="statusbar" aria-hidden="true">
-              <span>22:42</span>
+              <span>22:41</span>
               <span class="island"></span>
               <span class="status-icons">
                 <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
@@ -406,7 +409,7 @@
             <div class="wa-header">
               <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
               <div class="avatar" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
               </div>
               <div class="wa-who">
                 <div class="wa-name">Oficina Exemplo</div>
@@ -437,7 +440,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>
             Recomeçar simulação
           </button>
-          <p class="micro" id="fineprint">Demo de automação produzida por <strong>FACTOR 5</strong>.</p>
+          <p class="micro" id="fineprint">Demo de automação para WhatsApp produzida por <strong>FACTOR 5</strong>.</p>
         </div>
       </section>
 
@@ -447,374 +450,459 @@
       (function () {
         "use strict";
 
-        var chat = document.getElementById("chat");
-        var statusEl = document.getElementById("waStatus");
-        var endNote = document.getElementById("endNote");
-        var fineprint = document.getElementById("fineprint");
-        var restartBtn = document.getElementById("restartBtn");
-        var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        var SERVICES = [
-          {
-            label: "Revisão e Mudança de Óleo",
-            sub: "desde 95,00 € · óleo e filtros",
-            name: "Revisão e Óleo",
-            detailLabel: "Tipo",
-            detailQuestion: "Que tipo de revisão pretende fazer?",
-            options: [
-              { label: "Mudança de óleo e filtro", sub: "95,00 € · óleo incluído até 5L", client: "Quero mudança de óleo e filtro.", estimate: "95,00 € (indicativo)" },
-              { label: "Revisão padrão (óleo + filtros)", sub: "desde 150,00 € · citadino/utilitário", client: "Quero marcar uma revisão padrão.", estimate: "desde 150,00 €" },
-              { label: "Revisão maior", sub: "desde 350,00 € · manutenção completa", client: "Quero marcar uma revisão maior.", estimate: "desde 350,00 €" }
-            ],
-            extraLabel: "Motorização",
-            extraQuestion: "Qual é a motorização da viatura?",
-            extras: [
-              { label: "Gasolina", client: "É a gasolina.", value: "Gasolina" },
-              { label: "Gasóleo", client: "É a gasóleo.", value: "Gasóleo" },
-              { label: "Híbrido / Elétrico", client: "É híbrido / elétrico.", value: "Híbrido / Elétrico" }
-            ]
-          },
-          {
-            label: "Travões e Pneus",
-            sub: "pastilhas, furos e alinhamento",
-            name: "Travões e Pneus",
-            detailLabel: "Intervenção",
-            detailQuestion: "De que serviço precisa para a viatura?",
-            options: [
-              { label: "Substituir pastilhas de travão", sub: "desde 95,00 € · c/ diagnóstico", client: "Preciso de substituir as pastilhas de travão.", estimate: "desde 95,00 €" },
-              { label: "Alinhamento de direção", sub: "29,00 € (1 eixo) · 50,00 € (2 eixos)", client: "Quero fazer o alinhamento de direção.", estimate: "desde 29,00 €" },
-              { label: "Equilibragem de rodas", sub: "desde 5,90 € / roda", client: "Quero equilibrar as rodas.", estimate: "desde 23,60 € (4 rodas)" },
-              { label: "Reparação de furo", sub: "12,30 € · viatura ligeira", client: "Preciso de reparar um furo.", estimate: "12,30 € (indicativo)" }
-            ],
-            extraLabel: "Estado",
-            extraQuestion: "Nota algum sintoma especial ao conduzir?",
-            extras: [
-              { label: "Ruído ou vibração", client: "Tenho sentido ruído ou vibração.", value: "Ruído ou vibração" },
-              { label: "Carro foge para um lado", client: "O carro está a fugir para um lado.", value: "Direção desvia" },
-              { label: "Manutenção preventiva", client: "É apenas manutenção preventiva.", value: "Preventiva" }
-            ]
-          },
-          {
-            label: "Pré-IPO e Diagnóstico",
-            sub: "desde 30,00 € · check-up e IPO",
-            name: "Pré-IPO / Diagnóstico",
-            detailLabel: "Serviço",
-            detailQuestion: "Qual é o serviço pretendido?",
-            options: [
-              { label: "Inspeção Pré-IPO", sub: "30,00 € · travões, luzes e suspensão", client: "Quero marcar uma inspeção Pré-IPO.", estimate: "30,00 € (indicativo)" },
-              { label: "Diagnóstico eletrónico", sub: "30,00 € · leitura de erros", client: "Preciso de um diagnóstico eletrónico.", estimate: "30,00 € (indicativo)" },
-              { label: "Pré-IPO + levar ao centro", sub: "30,00 € + taxa IPO (37,47 €)", client: "Quero Pré-IPO e que levem o carro ao centro.", estimate: "67,47 € (30 € + taxa IPO)" }
-            ],
-            extraLabel: "Painel",
-            extraQuestion: "Tem alguma luz de aviso acesa no painel?",
-            extras: [
-              { label: "Sim, luz de aviso acesa", client: "Sim, tenho uma luz de aviso acesa.", value: "Com luz de aviso" },
-              { label: "Não, apenas prevenção", client: "Não, é apenas prevenção.", value: "Sem avisos no painel" }
-            ]
-          }
-        ];
-
-        var WEEKDAY_TIMES = ["08:30", "09:30", "11:00", "14:00", "15:30", "16:30"];
-        var SATURDAY_TIMES = ["09:00", "10:00", "11:00", "12:00"];
-
-        var runToken = 0;
-
-        function sleep(ms) {
-          return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
-        }
-        function guard(token) {
-          if (token !== runToken) throw { cancelled: true };
-        }
-        function scrollChat() {
-          requestAnimationFrame(function () {
-            chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
-          });
-        }
-        function setStep(n) {
-          stepEls.forEach(function (el) {
-            var s = parseInt(el.getAttribute("data-step"), 10);
-            el.classList.toggle("done", s < n);
-            el.classList.toggle("current", s === n);
-          });
-        }
-        function finishSteps() {
-          stepEls.forEach(function (el) {
-            el.classList.add("done");
-            el.classList.remove("current");
-          });
-          fineprint.hidden = true;
-          endNote.classList.add("show");
-          restartBtn.classList.add("attention");
-        }
-        function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-        function addDivider(text) {
-          var d = document.createElement("div");
-          d.className = "divider";
-          d.textContent = text;
-          chat.appendChild(d);
-          scrollChat();
-        }
-
-        function addBubble(side, html, time) {
-          var row = document.createElement("div");
-          row.className = "row " + side;
-          var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
-          row.innerHTML =
-            '<div class="bubble">' + html +
-            '<span class="meta">' + time + ticks + "</span></div>";
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-
-        function showTyping() {
-          statusEl.textContent = "a escrever…";
-          statusEl.classList.add("typing");
-          var row = document.createElement("div");
-          row.className = "row in";
-          row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
-          chat.appendChild(row);
-          scrollChat();
-          return row;
-        }
-        function hideTyping(row) {
-          if (row && row.parentNode) row.parentNode.removeChild(row);
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-        }
-
-        async function shopSay(token, html, time, pauseBefore) {
-          await sleep(pauseBefore == null ? 400 : pauseBefore);
-          guard(token);
-          var t = showTyping();
-          await sleep(680 + Math.min(html.length * 4, 580));
-          guard(token);
-          hideTyping(t);
-          addBubble("in", html, time);
-        }
-
-        async function clientSay(token, text, time) {
-          await sleep(240);
-          guard(token);
-          addBubble("out", text, time);
-        }
-
-        function askChoices(token, choices, variant, time) {
-          return new Promise(function (resolve, reject) {
-            var box = document.createElement("div");
-            box.className = "choices" + (variant ? " " + variant : "");
-            choices.forEach(function (choice) {
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.innerHTML = choice.sub
-                ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
-                : choice.label;
-              btn.addEventListener("click", function () {
-                if (token !== runToken) { reject({ cancelled: true }); return; }
-                box.classList.add("leaving");
-                setTimeout(function () {
-                  if (box.parentNode) box.parentNode.removeChild(box);
-                }, reduced ? 0 : 210);
-                clientSay(token, choice.client, time).then(function () {
-                  resolve(choice);
-                }, reject);
-              });
-              box.appendChild(btn);
-            });
-            chat.appendChild(box);
-            scrollChat();
-          });
-        }
-
-        /* Próximos 3 dias úteis/sábado (domingo encerrado). */
-        function nextDays() {
-          var days = [];
-          var d = new Date();
-          d.setDate(d.getDate() + 1);
-          var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
-          var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
-          var isTomorrow = true;
-          while (days.length < 3) {
-            if (d.getDay() !== 0) {
-              var isSat = d.getDay() === 6;
-              days.push({
-                label: cap(fmtBtn.format(d).replace(/\.$/, "")),
-                sub: isSat ? (isTomorrow ? "amanhã · só de manhã" : "só de manhã") : (isTomorrow ? "amanhã" : ""),
-                full: cap(fmtFull.format(d)),
-                isSaturday: isSat,
-                client: cap(fmtFull.format(d)) + ", por favor."
-              });
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Oficina Automóvel: elemento obrigatório #chat não encontrado.");
             }
-            isTomorrow = false;
-            d.setDate(d.getDate() + 1);
+            return;
           }
-          return days;
-        }
 
-        async function pickDayAndTime(token, time) {
-          setStep(2);
-          await shopSay(token, "Para que dia prefere deixar a viatura?", time, 380);
-          guard(token);
-          var day = await askChoices(token, nextDays(), "", time);
-          guard(token);
-          var slots = day.isSaturday ? SATURDAY_TIMES : WEEKDAY_TIMES;
-          var promptText = day.isSaturday
-            ? "Ao sábado trabalhamos apenas de manhã. Estas são as horas livres:"
-            : "Temos estas horas de entrada disponíveis nesse dia:";
-          await shopSay(token, promptText, time, 380);
-          guard(token);
-          var picked = await askChoices(token, slots.map(function (t) {
-            return { label: t, value: t, client: "Às " + t + ", por favor." };
-          }), "grid", time);
-          guard(token);
-          return { day: day, time: picked.value };
-        }
+          var statusEl = document.getElementById("waStatus");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
 
-        async function sendConfirmation(token, appt, time, changed) {
-          setStep(3);
-          var title = changed ? "✅ <strong>Marcação alterada</strong>" : "✅ <strong>Marcação confirmada</strong>";
-          var note = changed
-            ? "Fica reagendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Traga o livrete/DUA e, se precisar de alterar outra vez, responda a esta mensagem."
-            : "Confirmamos sempre o orçamento final antes de qualquer trabalho extra. Traga o DUA (e a ficha da última IPO, se tiver). Se precisar de alterar, basta responder aqui.";
-          var html = title +
-            '<div class="confirm-card">' +
-              "<div><span>Serviço</span>" + appt.service.name + "</div>" +
-              "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
-              "<div><span>" + appt.service.extraLabel + "</span>" + appt.extra.value + "</div>" +
-              "<div><span>Entrada</span>" + appt.slot.day.full + "</div>" +
-              "<div><span>Hora</span>" + appt.slot.time + "</div>" +
-              '<div class="total"><span>Estimativa</span>' + appt.option.estimate + "</div>" +
-            "</div>" +
-            '<div style="margin-top:6px">' + note + "</div>";
-          await shopSay(token, html, time, 480);
-          guard(token);
-        }
+          var SERVICES = [
+            {
+              id: "maintenance",
+              label: "Revisão e Manutenção",
+              sub: "desde 95,00 € · óleo, filtros e check-up",
+              name: "Revisão / Manutenção",
+              detailLabel: "Serviço",
+              detailQuestion: "Qual é o serviço de manutenção que pretende agendar?",
+              options: [
+                { label: "Mudança de óleo e filtro", sub: "95,00 € · até 5 L (indicativo)", client: "Quero marcar uma mudança de óleo e filtro.", estimate: "95,00 € (indicativo)" },
+                { label: "Revisão periódica (utilitário)", sub: "desde 150,00 € · óleo, filtros e pontos", client: "Quero fazer a revisão periódica do meu carro.", estimate: "desde 150,00 € (indicativo)" },
+                { label: "Revisão completa (familiar / SUV)", sub: "desde 220,00 € · conforme matrícula", client: "Quero agendar revisão para familiar ou SUV.", estimate: "desde 220,00 € (indicativo)" }
+              ],
+              extraLabel: "Motorização",
+              extraQuestion: "Qual é a motorização do veículo?",
+              extras: [
+                { label: "Gasolina", client: "É a gasolina.", value: "Gasolina" },
+                { label: "Gasóleo", client: "É a gasóleo.", value: "Gasóleo" },
+                { label: "Híbrido / Elétrico", client: "É híbrido ou elétrico.", value: "Híbrido / Elétrico", customEstimate: "Sob orçamento (matrícula)" }
+              ]
+            },
+            {
+              id: "diagnosis",
+              label: "Diagnóstico, Travões e Pneus",
+              sub: "desde 25,00 € · eletrónica e segurança",
+              name: "Diagnóstico / Segurança",
+              detailLabel: "Intervenção",
+              detailQuestion: "De que verificação ou reparação precisa?",
+              options: [
+                { label: "Diagnóstico eletrónico (luz no painel)", sub: "30,00 € · leitura de erros", client: "Acendeu uma luz no painel e quero fazer diagnóstico.", estimate: "30,00 € (indicativo)" },
+                { label: "Diagnóstico de travões", sub: "25,00 € · ruído ou vibração ao travar", client: "Notei ruído ou vibração nos travões.", estimate: "25,00 € (indicativo)" },
+                { label: "Substituição de pastilhas de travão", sub: "desde 80,00 € · consoante modelo", client: "Preciso de trocar as pastilhas de travão.", estimate: "desde 80,00 € (indicativo)" },
+                { label: "Alinhamento de direção", sub: "desde 28,95 € · verificação e ajuste", client: "Quero fazer o alinhamento da direção.", estimate: "desde 28,95 € (indicativo)" }
+              ],
+              extraLabel: "Circulação",
+              extraQuestion: "O carro está em condições de circular até à oficina?",
+              extras: [
+                { label: "Sim, levo o carro a conduzir", client: "Sim, levo a viatura a conduzir.", value: "Circula normalmente" },
+                { label: "Tenho dúvida / barulho forte", client: "Tenho alguma dúvida por causa do barulho.", value: "Confirmar antes de circular" },
+                { label: "Vai chegar de reboque", client: "Vou acionar a assistência para vir de reboque.", value: "Entrega por reboque" }
+              ]
+            },
+            {
+              id: "ipo",
+              label: "Pré-Inspeção e IPO",
+              sub: "30,00 € · verificação e centro IPO",
+              name: "Pré-IPO / Inspeção",
+              detailLabel: "Opção",
+              detailQuestion: "Como pretende tratar da inspeção periódica (IPO)?",
+              options: [
+                { label: "Inspeção Pré-IPO na oficina", sub: "30,00 € · luzes, travões e emissões", client: "Quero fazer uma verificação Pré-IPO.", estimate: "30,00 € (indicativo)", isIpo: true },
+                { label: "Pré-IPO + levar ao centro", sub: "30,00 € + taxa IPO oficial 37,47 €", client: "Quero Pré-IPO e que levem o carro ao centro.", estimate: "67,47 € (incl. taxa IPO 2026)", isIpo: true },
+                { label: "Reparação para reinspeção", sub: "orçamento · taxa oficial reinspeção 9,40 €", client: "O carro chumbou e preciso de preparar a reinspeção.", estimate: "Sob orçamento (+ 9,40 € IPO)", isIpo: true }
+              ],
+              extraLabel: "Prazo IPO",
+              extraQuestion: "Quando termina o prazo da inspeção (mês da matrícula)?",
+              extras: [
+                { label: "Ainda dentro do prazo", client: "Ainda está dentro do prazo.", value: "Dentro do prazo" },
+                { label: "Termina este mês", client: "O prazo termina este mês.", value: "Termina este mês" },
+                { label: "Já passou o prazo (urgente)", client: "Infelizmente já passou o prazo.", value: "Prazo ultrapassado", overdue: true }
+              ]
+            }
+          ];
 
-        async function run(token) {
-          setStep(1);
-          addDivider("Hoje · 22:42 — oficina fechada");
+          var WEEKDAY_TIMES = ["08:30", "09:30", "11:00", "14:00", "15:30", "17:00"];
+          var SATURDAY_TIMES = ["08:30", "09:30", "10:30", "11:30"];
 
-          await shopSay(token,
-            "Olá! 👋 Bem-vindo(a) à <strong>Oficina Exemplo</strong>, aqui no Cartaxo. " +
-            "Sou o assistente virtual da oficina e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
-            '<span class="urgent-note">Avaria na estrada? Acione a <strong>assistência em viagem</strong> do seu seguro (ou ligue <strong>112</strong> em caso de perigo na via).</span>',
-            "22:42", 520);
-          guard(token);
-          await shopSay(token, "Qual é o serviço que precisa para o seu carro?", "22:42", 340);
-          guard(token);
+          var runToken = 0;
 
-          var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
-            return { label: s.label, sub: s.sub, client: "Quero marcar: " + s.label + ".", value: s };
-          }), "", "22:43");
-          guard(token);
-          var service = serviceChoice.value;
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
+            });
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo da oficina automóvel:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
+            scrollChat();
+          }
 
-          await shopSay(token, service.detailQuestion, "22:43", 380);
-          guard(token);
-          var optionChoice = await askChoices(token, service.options.map(function (o) {
-            return { label: o.label, sub: o.sub || "", client: o.client, value: o };
-          }), "", "22:43");
-          guard(token);
-          var option = optionChoice.value;
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
 
-          await shopSay(token, service.extraQuestion, "22:44", 380);
-          guard(token);
-          var extraChoice = await askChoices(token, service.extras, "", "22:44");
-          guard(token);
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
 
-          var slot = await pickDayAndTime(token, "22:44");
-          guard(token);
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
 
-          var appt = {
-            service: service,
-            option: option,
-            extra: extraChoice,
-            slot: slot
-          };
-          await sendConfirmation(token, appt, "22:45", false);
-          guard(token);
+          async function shopSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
+            guard(token);
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
+            guard(token);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
 
-          /* Lembrete na véspera — permite confirmar ou remarcar. */
-          var firstReminder = true;
-          while (true) {
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
+
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
+              });
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
+
+          /* Próximos 3 dias de abertura (domingo encerrado; sábado só de manhã). */
+          function nextDays() {
+            var days = [];
+            var d = new Date();
+            d.setDate(d.getDate() + 1);
+            var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+            var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+            var isTomorrow = true;
+            while (days.length < 3) {
+              if (d.getDay() !== 0) {
+                var isSat = d.getDay() === 6;
+                days.push({
+                  label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                  sub: isSat
+                    ? (isTomorrow ? "amanhã · só de manhã" : "só de manhã")
+                    : (isTomorrow ? "amanhã" : ""),
+                  full: cap(fmtFull.format(d)),
+                  isSaturday: isSat,
+                  client: cap(fmtFull.format(d)) + ", por favor."
+                });
+              }
+              isTomorrow = false;
+              d.setDate(d.getDate() + 1);
+            }
+            return days;
+          }
+
+          async function pickDayAndTime(token, isReschedule, time) {
+            setStep(2);
+            var dayQuestion = isReschedule
+              ? "Escolha um novo dia para entregar a viatura:"
+              : "Para que dia pretende deixar a viatura na oficina?";
+            await shopSay(token, dayQuestion, time, 380);
+            guard(token);
+            var day = await askChoices(token, nextDays(), "", time);
+            guard(token);
+            var slots = day.isSaturday ? SATURDAY_TIMES : WEEKDAY_TIMES;
+            var promptText = day.isSaturday
+              ? "Ao sábado atendemos apenas de manhã. Estas são as vagas de receção:"
+              : "Temos estas horas livres para receção da viatura:";
+            await shopSay(token, promptText, time, 380);
+            guard(token);
+            var picked = await askChoices(token, slots.map(function (t) {
+              return { label: t, value: t, client: "Às " + t + ", por favor." };
+            }), "grid", time);
+            guard(token);
+            return { day: day, time: picked.value };
+          }
+
+          async function sendConfirmation(token, appt, time, changed) {
+            setStep(3);
+            var estimate = appt.extra.customEstimate || appt.option.estimate;
+            var title = changed
+              ? "✅ <strong>Marcação alterada</strong>"
+              : "✅ <strong>Marcação confirmada</strong>";
+            var extraNote = appt.option.isIpo
+              ? "Traga o DUA (Certificado de Matrícula). Na tarifa oficial da IPO em 2026 (37,47 €), a consulta de <em>recalls</em> já está incluída."
+              : (appt.extra.value === "Entrega por reboque"
+                  ? "Assim que o reboque sair, avise-nos aqui para prepararmos a entrada na baia."
+                  : "Traga o DUA e o livro de revisões (se aplicável). Qualquer peça extra é sempre orçamentada e aprovada por si antes de avançar.");
+            if (appt.extra.overdue) {
+              extraNote += " <em>Nota: circular sem inspeção válida pode dar coima entre 250 € e 1 250 €.</em>";
+            }
+            var note = changed
+              ? "Fica reagendado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. " + extraNote
+              : extraNote;
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Serviço</span>" + appt.service.name + "</div>" +
+                "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
+                "<div><span>" + appt.extraLabel + "</span>" + appt.extra.value + "</div>" +
+                "<div><span>Data</span>" + appt.slot.day.full + "</div>" +
+                "<div><span>Receção</span>" + appt.slot.time + "</div>" +
+                '<div class="total"><span>Estimativa</span>' + estimate + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await shopSay(token, html, time, 480);
+            guard(token);
+          }
+
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 22:41 — oficina já fechada");
+
+            await shopSay(token,
+              "Olá! 👋 Bem-vindo(a) à <strong>Oficina Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual da oficina e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
+              '<span class="urgent-note">Avaria grave na estrada, fumo ou travões a falhar? Não circule — contacte a assistência em viagem ou o <strong>112</strong> em caso de perigo.</span>',
+              "22:41", 520);
+            guard(token);
+            await shopSay(token, "Que serviço precisa para a sua viatura?", "22:41", 340);
+            guard(token);
+
+            var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
+              return { label: s.label, sub: s.sub, client: "Quero marcar: " + s.label + ".", value: s };
+            }), "", "22:42");
+            guard(token);
+            var service = serviceChoice.value;
+
+            await shopSay(token, service.detailQuestion, "22:42", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, service.options.map(function (o) {
+              return { label: o.label, sub: o.sub || "", client: o.client, value: o };
+            }), "", "22:42");
+            guard(token);
+            var option = optionChoice.value;
+
+            await shopSay(token, service.extraQuestion, "22:43", 380);
+            guard(token);
+            var extraChoice = await askChoices(token, service.extras, "", "22:43");
+            guard(token);
+
+            if (extraChoice.value === "Confirmar antes de circular") {
+              await shopSay(token,
+                "Por segurança, se o pedal afundar ou sentir ruído metálico forte, evite conduzir e chame o reboque do seguro. Podemos já deixar a vaga guardada:",
+                "22:43", 400);
+              guard(token);
+            }
+
+            var slot = await pickDayAndTime(token, false, "22:43");
+            guard(token);
+
+            var appt = {
+              service: service,
+              option: option,
+              extraLabel: service.extraLabel,
+              extra: extraChoice,
+              slot: slot
+            };
+            await sendConfirmation(token, appt, "22:44", false);
+            guard(token);
+
+            /* Lembrete na véspera — permite confirmar ou remarcar. */
+            var firstReminder = true;
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
+              guard(token);
+              setStep(4);
+              var remTime = firstReminder ? "17:30" : "17:35";
+              var remReply = firstReminder ? "17:34" : "17:37";
+              var remNext = firstReminder ? "17:35" : "17:38";
+              addDivider(firstReminder ? "Véspera da marcação · " + remTime : "Horário atualizado · " + remTime);
+              await shopSay(token,
+                "Boa tarde! 🔧 Lembrete da sua marcação na <strong>Oficina Exemplo</strong>: <strong>" +
+                option.label + "</strong> para <strong>" + appt.slot.day.full +
+                " às " + appt.slot.time + "</strong>. Mantém a entrega da viatura a essa hora?",
+                remTime, 600);
+              guard(token);
+              var answer = await askChoices(token, [
+                { label: "Sim, confirmo às " + appt.slot.time, client: "Sim, confirmo às " + appt.slot.time + ". Obrigado!", value: "confirm" },
+                { label: "Preciso de remarcar", client: "Afinal preciso de remarcar para outro dia.", value: "reschedule" }
+              ], "", remReply);
+              guard(token);
+              if (answer.value === "confirm") {
+                await shopSay(token,
+                  "Perfeito — a nossa equipa fica à sua espera às " + appt.slot.time + " com a ficha pronta. Até amanhã! 🚗",
+                  remReply, 420);
+                guard(token);
+                break;
+              }
+              await shopSay(token,
+                "Sem problema — obrigado por avisar com antecedência, assim libertamos o elevador. Escolha um novo dia:",
+                remReply, 420);
+              guard(token);
+              appt.slot = await pickDayAndTime(token, true, remNext);
+              guard(token);
+              await sendConfirmation(token, appt, remNext, true);
+              guard(token);
+              firstReminder = false;
+            }
+
+            /* Pedido de avaliação depois do levantamento da viatura. */
             await sleep(reduced ? 200 : 1400);
             guard(token);
-            setStep(4);
-            addDivider(firstReminder ? "Véspera da marcação · 17:30" : "Horário atualizado · 17:35");
+            addDivider("Depois do levantamento da viatura");
+            setStep(5);
             await shopSay(token,
-              "Boa tarde! ⏰ Lembrete da sua marcação na <strong>Oficina Exemplo</strong>: <strong>" +
-              option.label + "</strong> agendada para <strong>" + appt.slot.day.full +
-              " às " + appt.slot.time + "</strong>. Consegue trazer a viatura?",
-              firstReminder ? "17:30" : "17:35", 600);
+              "Obrigado por confiar na <strong>Oficina Exemplo</strong>! 💛 Se ficou satisfeito(a) com o serviço, " +
+              "uma avaliação no Google ajuda outros condutores aqui no Cartaxo. Leva menos de um minuto:",
+              "19:10", 600);
             guard(token);
-            var answer = await askChoices(token, [
-              { label: "Sim, confirmo", client: "Sim, lá estarei às " + appt.slot.time + ". Obrigado!", value: "confirm" },
-              { label: "Preciso de remarcar", client: "Afinal preciso de remarcar para outro dia.", value: "reschedule" }
-            ], "", firstReminder ? "17:34" : "17:37");
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Serviço transparente, rápido e dentro do orçamento!', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigado.", value: "skip" }
+            ], "", "19:16");
             guard(token);
-            if (answer.value === "confirm") {
-              await shopSay(token,
-                "Ótimo — a sua vaga fica reservada às " + appt.slot.time + ". Até lá! 🔧",
-                firstReminder ? "17:34" : "17:37", 420);
-              guard(token);
-              break;
-            }
+
             await shopSay(token,
-              "Sem problema — obrigado por avisar a tempo, assim libertamos o elevador. Escolha um novo dia:",
-              "17:34", 420);
+              review.value === "review"
+                ? "Muito obrigado pela avaliação! ⭐ Boas viagens e cá estamos quando precisar."
+                : "Sem problema nenhum. Obrigado pela confiança e boas viagens! 👋",
+              "19:16", 460);
             guard(token);
-            appt.slot = await pickDayAndTime(token, "17:35");
-            guard(token);
-            await sendConfirmation(token, appt, "17:35", true);
-            guard(token);
-            firstReminder = false;
+
+            finishSteps();
+            scrollChat();
           }
 
-          /* Pedido de avaliação depois da entrega da viatura. */
-          await sleep(reduced ? 200 : 1400);
-          guard(token);
-          addDivider("Depois da entrega da viatura");
-          setStep(5);
-          await shopSay(token,
-            "Obrigado por confiar o seu carro à <strong>Oficina Exemplo</strong>! 💛 Se ficou satisfeito com o trabalho, " +
-            "uma avaliação no Google ajuda outros condutores aqui no Cartaxo. Leva menos de um minuto:",
-            "18:40", 600);
-          guard(token);
-          var review = await askChoices(token, [
-            { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Serviço rápido, transparente e de confiança!', value: "review" },
-            { label: "Agora não", client: "Agora não, obrigado.", value: "skip" }
-          ], "", "18:46");
-          guard(token);
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
 
-          await shopSay(token,
-            review.value === "review"
-              ? "Muito obrigado pela avaliação! ⭐ Boas viagens e cá estamos quando precisar."
-              : "Sem problema nenhum. Boas viagens e obrigado pela confiança! 👋",
-            "18:46", 460);
-          guard(token);
-
-          finishSteps();
-          scrollChat();
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
         }
 
-        function start() {
-          runToken += 1;
-          var token = runToken;
-          chat.innerHTML = "";
-          fineprint.hidden = false;
-          endNote.classList.remove("show");
-          restartBtn.classList.remove("attention");
-          statusEl.textContent = "online · responde de imediato";
-          statusEl.classList.remove("typing");
-          run(token).catch(function (err) {
-            if (!err || !err.cancelled) throw err;
-          });
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
         }
-
-        restartBtn.addEventListener("click", start);
-        start();
       })();
     </script>
   </body>
