@@ -225,4 +225,698 @@
         max-width:86%;
         padding:6px 9px 5px;
         font-size:13.5px;line-height:1.36;color:var(--wa-text);
-        border
+        border-radius:9px;
+        box-shadow:0 1px 1px rgba(11,20,26,.13);
+        overflow-wrap:break-word;
+        animation:pop .26s ease both;
+      }
+      .row.in .bubble{background:var(--wa-in);border-top-left-radius:2px}
+      .row.out .bubble{background:var(--wa-out);border-top-right-radius:2px}
+      @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+      .bubble .meta{
+        float:right;margin:7px 0 0 8px;
+        font-size:10px;color:rgba(17,27,33,.55);
+        display:inline-flex;align-items:center;gap:2px;
+        user-select:none;
+      }
+      .bubble .ticks{color:var(--wa-tick);font-size:11px;letter-spacing:-3.5px}
+      .bubble strong{font-weight:700}
+      .urgent-note{
+        display:block;
+        margin-top:5px;
+        padding-top:4px;
+        border-top:1px solid rgba(17,27,33,.10);
+        font-size:11.5px;
+        line-height:1.3;
+        color:var(--wa-dim);
+      }
+      .error-banner{
+        align-self:center;margin:12px 4px;padding:9px 12px;
+        border-radius:9px;background:#fff4ed;color:#9a3412;
+        border:1px solid #fdba74;font-size:12px;line-height:1.35;
+        text-align:center;max-width:94%;
+      }
+      .confirm-card{margin-top:6px;border-top:1px solid rgba(17,27,33,.12);padding-top:6px;display:grid;gap:4px}
+      .confirm-card div{display:flex;gap:8px;font-size:12.6px}
+      .confirm-card span{color:var(--wa-dim);flex:none;width:92px}
+      .confirm-card .total{font-weight:700}
+      .stars{color:#e8a00c;letter-spacing:2px;font-size:15px}
+
+      .typing-bubble{display:inline-flex;gap:4px;align-items:center;padding:10px 12px}
+      .typing-bubble i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:blink 1.1s infinite}
+      .typing-bubble i:nth-child(2){animation-delay:.18s}
+      .typing-bubble i:nth-child(3){animation-delay:.36s}
+      @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+      .choices{
+        align-self:flex-start;width:min(90%,320px);
+        display:flex;flex-direction:column;gap:2px;
+        margin:2px 0 6px;
+        animation:pop .26s ease both;
+      }
+      .choices button{
+        appearance:none;border:0;cursor:pointer;
+        background:var(--wa-in);color:var(--wa-link);
+        font:inherit;font-size:13.5px;font-weight:600;
+        padding:8px 12px;min-height:36px;
+        display:flex;align-items:center;justify-content:center;gap:6px;
+        text-align:center;
+        box-shadow:0 1px 1px rgba(11,20,26,.13);
+        transition:background .15s;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .choices button:first-child{border-radius:9px 9px 3px 3px}
+      .choices button:last-child{border-radius:3px 3px 9px 9px}
+      .choices button:only-child{border-radius:9px}
+      .choices button:hover,.choices button:active{background:#f5f6f6}
+      .choices button:focus-visible{outline:2px solid var(--wa-link);outline-offset:2px}
+      .choices button .sub{display:block;font-size:11.5px;color:var(--wa-dim);font-weight:400;margin-top:1px}
+      .choices button .stack{display:block}
+      .choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(90%,320px)}
+      .choices.grid button{border-radius:9px;color:var(--wa-text);font-weight:600}
+      .choices.grid button:hover{color:var(--wa-link)}
+      .choices.leaving{opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+
+      .wa-inputbar{
+        flex:none;display:flex;align-items:center;gap:7px;
+        padding:5px 8px 7px;
+        background:transparent;
+      }
+      .wa-field{
+        flex:1;display:flex;align-items:center;gap:8px;
+        background:#ffffff;border-radius:24px;
+        box-shadow:0 1px 2px rgba(11,20,26,.16);
+        padding:7px 13px;color:var(--wa-dim);font-size:13.5px;
+      }
+      .wa-mic{
+        width:35px;height:35px;border-radius:50%;flex:none;
+        display:grid;place-items:center;background:#00a884;color:#fff;
+      }
+
+      /* ---------- Rodapé compacto (altura fixa, sem scroll) ---------- */
+      .bottom-bar{
+        flex:none;
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:6px;
+        padding-top:2px;
+      }
+      .restart{
+        appearance:none;cursor:pointer;
+        display:inline-flex;align-items:center;justify-content:center;gap:7px;
+        font:inherit;font-size:13px;font-weight:800;
+        color:#fff;height:36px;padding:0 16px;
+        border-radius:999px;border:1px solid rgba(10,127,224,.35);
+        background:linear-gradient(135deg,#1a8bf0,#0b63c4);
+        box-shadow:0 6px 16px rgba(10,127,224,.26);
+        transition:transform .15s,box-shadow .15s,background .2s;
+        white-space:nowrap;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .restart:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(10,127,224,.32)}
+      .restart:active{transform:translateY(0)}
+      .restart:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+      .restart.attention{
+        background:linear-gradient(135deg,#ff8a3d,#e85d04);
+        border-color:rgba(255,138,61,.55);
+        box-shadow:0 6px 16px rgba(255,122,26,.30);
+      }
+      .restart svg{transition:transform .5s ease}
+      .restart:active svg{transform:rotate(-180deg)}
+
+      .micro{
+        margin:0;
+        font-size:11px;
+        line-height:1.25;
+        color:var(--faint);
+        text-align:center;
+      }
+      .micro strong{color:var(--muted);font-weight:700}
+
+      /* Ajuste extra para janelas muito baixas */
+      @media(max-height:660px){
+        .wrap{padding:6px 12px 6px;gap:5px}
+        h1{font-size:clamp(14px,2vw,18px);margin-bottom:0}
+        .phone-col{gap:4px}
+        .hint{font-size:11px}
+        .steps li{padding-top:13px;font-size:9px}
+        .choices button{min-height:31px;padding:5px 10px;font-size:12.8px}
+        .bubble{font-size:12.8px;padding:5px 8px 4px}
+        .restart{height:32px;font-size:12px;padding:0 14px}
+      }
+
+      @media(prefers-reduced-motion:reduce){
+        .bubble,.choices{animation:none}
+        .hint .dot,.typing-bubble i{animation:none}
+        .restart,.restart svg{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="wrap">
+
+      <section class="intro">
+        <h1>O cliente reserva às <span class="hl-orange">22h54</span>. O restaurante responde <span class="hl-blue">sozinho</span>.</h1>
+      </section>
+
+      <section class="phone-col" aria-label="Simulação de conversa de WhatsApp">
+        <p class="hint"><span class="dot" aria-hidden="true"></span> Toque nas opções da conversa, como faria o cliente.</p>
+
+        <ol class="steps" id="steps" aria-label="Progresso da simulação">
+          <li data-step="1">Serviço</li>
+          <li data-step="2">Dia e hora</li>
+          <li data-step="3">Confirmação</li>
+          <li data-step="4">Lembrete</li>
+          <li data-step="5">Avaliação</li>
+        </ol>
+
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true">
+              <span>22:54</span>
+              <span class="island"></span>
+              <span class="status-icons">
+                <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".35"/></svg>
+                <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM8 5.9c1.7 0 3.3.67 4.5 1.86l-1.7 1.7A4 4 0 0 0 8 8.4c-1.06 0-2.06.4-2.8 1.06L3.5 7.76A6.4 6.4 0 0 1 8 5.9ZM8 .9c2.9 0 5.63 1.13 7.68 3.18l-1.7 1.7A8.5 8.5 0 0 0 8 3.4c-2.27 0-4.4.88-6 2.38L.32 4.08A10.9 10.9 0 0 1 8 .9Z" transform="translate(0,-1.4) scale(.92)"/></svg>
+                <svg width="22" height="11" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg>
+              </span>
+            </div>
+
+            <div class="wa-header">
+              <svg class="wa-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <div class="avatar" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <div class="wa-who">
+                <div class="wa-name">Restaurante Exemplo</div>
+                <div class="wa-status" id="waStatus">online · responde de imediato</div>
+              </div>
+              <div class="wa-actions" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/></svg>
+              </div>
+            </div>
+
+            <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversa simulada"></div>
+
+            <div class="wa-inputbar" aria-hidden="true">
+              <div class="wa-field">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg>
+                Mensagem
+              </div>
+              <div class="wa-mic">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="restart" id="restartBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>
+            Recomeçar simulação
+          </button>
+          <p class="micro" id="fineprint">Demo de automação produzida por <strong>FACTOR 5</strong>.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        function init() {
+          var chat = document.getElementById("chat");
+          if (!chat) {
+            if (window.console && console.warn) {
+              console.warn("Demo Restaurante: elemento obrigatório #chat não encontrado.");
+            }
+            return;
+          }
+
+          var statusEl = document.getElementById("waStatus");
+          var fineprint = document.getElementById("fineprint");
+          var restartBtn = document.getElementById("restartBtn");
+          var stepEls = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+          var reduced = window.matchMedia
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            : false;
+
+          var SERVICES = [
+            {
+              id: "reservation",
+              label: "Reservar mesa",
+              sub: "almoço ou jantar · até 8 pessoas",
+              name: "Reserva de mesa",
+              detailLabel: "Pessoas",
+              detailQuestion: "Com todo o gosto! Para quantas pessoas é a mesa?",
+              estimateLabel: "Estado",
+              dateLabel: "Data",
+              options: [
+                { label: "Mesa para 2 pessoas", sub: "casal ou refeição tranquila", client: "Quero reservar mesa para 2 pessoas.", estimate: "Confirmada (sem sinal)" },
+                { label: "Mesa para 4 pessoas", sub: "família ou amigos", client: "Quero reservar mesa para 4 pessoas.", estimate: "Confirmada (sem sinal)" },
+                { label: "Mesa para 6 a 8 pessoas", sub: "sujeito à disponibilidade de sala", client: "Somos entre 6 e 8 pessoas.", estimate: "Confirmada (sem sinal)" }
+              ],
+              extraLabel: "Preferência",
+              extraQuestion: "Tem alguma preferência ou pedido especial?",
+              extras: [
+                { label: "Interior (sala principal)", client: "Prefiro no interior, por favor.", value: "Interior" },
+                { label: "Esplanada (se o tempo permitir)", client: "Se o tempo permitir, esplanada.", value: "Esplanada" },
+                { label: "Cadeira de bebé / acessibilidade", client: "Precisamos de cadeira de bebé ou acesso facilitado.", value: "Cadeira de bebé / acesso" },
+                { label: "Sem preferência", client: "Sem preferência.", value: "Sem preferência" }
+              ]
+            },
+            {
+              id: "takeaway",
+              label: "Encomenda Take-away",
+              sub: "levantar no balcão · valores indicativos",
+              name: "Take-away",
+              detailLabel: "Pedido",
+              detailQuestion: "Qual destas opções mais pedidas pretende encomendar?",
+              estimateLabel: "Total",
+              dateLabel: "Levantamento",
+              options: [
+                { label: "Prato do dia + sobremesa", sub: "12,50 € · menu individual", client: "Quero o prato do dia com sobremesa.", estimate: "12,50 € (indicativo)" },
+                { label: "Bacalhau à Brás (dose p/ 2)", sub: "24,00 € · c/ batata palha", client: "Quero uma dose de bacalhau à Brás.", estimate: "24,00 € (indicativo)" },
+                { label: "Mista de grelhados (dose p/ 2)", sub: "26,00 € · c/ acompanhamentos", client: "Quero uma mista de grelhados.", estimate: "26,00 € (indicativo)" },
+                { label: "Frango no churrasco inteiro", sub: "11,50 € · c/ batata frita", client: "Quero um frango no churrasco inteiro.", estimate: "11,50 € (indicativo)" }
+              ],
+              extraLabel: "Detalhe",
+              extraQuestion: "Quer acrescentar alguma indicação ao pedido?",
+              extras: [
+                { label: "Com molho picante à parte", client: "Se possível, molho picante à parte.", value: "Picante à parte" },
+                { label: "Incluir talheres e guardanapos", client: "Por favor, incluam talheres e guardanapos.", value: "Com talheres" },
+                { label: "Sem extras", client: "Sem extras, obrigado.", value: "Sem extras" }
+              ]
+            },
+            {
+              id: "group",
+              label: "Menu de grupo / Evento",
+              sub: "aniversários e empresas · desde 25,00 €/p",
+              name: "Menu de grupo",
+              detailLabel: "Menu",
+              detailQuestion: "Que formato de menu prefere para o seu grupo?",
+              estimateLabel: "Estimativa",
+              dateLabel: "Data",
+              options: [
+                { label: "Menu Tradicional (8 a 15 pessoas)", sub: "25,00 € / pessoa · entradas, prato e bebida", client: "Interessa-me o Menu Tradicional.", estimate: "25,00 € / pessoa" },
+                { label: "Menu Completo (8 a 15 pessoas)", sub: "35,00 € / pessoa · peixe, carne e sobremesa", client: "Interessa-me o Menu Completo.", estimate: "35,00 € / pessoa" },
+                { label: "Orçamento personalizado (+15 pessoas)", sub: "fechado diretamente com a gerência", client: "Somos mais de 15 pessoas e queremos orçamento.", estimate: "Sob consulta" }
+              ],
+              extraLabel: "Ocasião",
+              extraQuestion: "Qual é a ocasião do encontro?",
+              extras: [
+                { label: "Aniversário (espaço para bolo)", client: "É um aniversário, vamos levar bolo.", value: "Aniversário" },
+                { label: "Jantar de empresa / equipa", client: "É um jantar de empresa.", value: "Empresa / equipa" },
+                { label: "Almoço ou jantar de família", client: "É um convívio de família.", value: "Família" }
+              ]
+            }
+          ];
+
+          var REGULAR_TIMES = ["12:30", "13:30", "19:30", "20:30", "21:00", "21:30"];
+          var SUNDAY_TIMES = ["12:30", "13:00", "13:30", "14:00"];
+
+          var runToken = 0;
+
+          function sleep(ms) {
+            return new Promise(function (resolve) { setTimeout(resolve, reduced ? Math.min(ms, 90) : ms); });
+          }
+          function guard(token) {
+            if (token !== runToken) throw { cancelled: true };
+          }
+          function scrollChat() {
+            var doScroll = function () {
+              if (!chat) return;
+              if (typeof chat.scrollTo === "function") {
+                chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+              } else {
+                chat.scrollTop = chat.scrollHeight;
+              }
+            };
+            if (typeof requestAnimationFrame === "function") {
+              requestAnimationFrame(doScroll);
+            } else {
+              setTimeout(doScroll, 0);
+            }
+          }
+          function setStep(n) {
+            stepEls.forEach(function (el) {
+              var s = parseInt(el.getAttribute("data-step"), 10);
+              el.classList.toggle("done", s < n);
+              el.classList.toggle("current", s === n);
+            });
+          }
+          function finishSteps() {
+            stepEls.forEach(function (el) {
+              el.classList.add("done");
+              el.classList.remove("current");
+            });
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.add("attention");
+          }
+          function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+          function isLunchSlot(t) {
+            return parseInt(t.split(":")[0], 10) < 16;
+          }
+          function showError(err) {
+            if (window.console && console.error) {
+              console.error("Erro ao executar a demo do restaurante:", err);
+            }
+            var banner = document.createElement("div");
+            banner.className = "error-banner";
+            banner.setAttribute("role", "alert");
+            var msg = err && err.message ? err.message : "erro inesperado";
+            banner.textContent = "Não foi possível iniciar a simulação (" + msg + "). Carregue em Recomeçar simulação.";
+            chat.appendChild(banner);
+            scrollChat();
+          }
+
+          function addDivider(text) {
+            var d = document.createElement("div");
+            d.className = "divider";
+            d.textContent = text;
+            chat.appendChild(d);
+            scrollChat();
+          }
+
+          function addBubble(side, html, time) {
+            var row = document.createElement("div");
+            row.className = "row " + side;
+            var ticks = side === "out" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "";
+            row.innerHTML =
+              '<div class="bubble">' + html +
+              '<span class="meta">' + time + ticks + "</span></div>";
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+
+          function showTyping() {
+            if (statusEl) {
+              statusEl.textContent = "a escrever…";
+              statusEl.classList.add("typing");
+            }
+            var row = document.createElement("div");
+            row.className = "row in";
+            row.innerHTML = '<div class="bubble typing-bubble" aria-hidden="true"><i></i><i></i><i></i></div>';
+            chat.appendChild(row);
+            scrollChat();
+            return row;
+          }
+          function hideTyping(row) {
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+          }
+
+          async function shopSay(token, html, time, pauseBefore) {
+            await sleep(pauseBefore == null ? 400 : pauseBefore);
+            guard(token);
+            var t = showTyping();
+            await sleep(680 + Math.min(html.length * 4, 580));
+            guard(token);
+            hideTyping(t);
+            addBubble("in", html, time);
+          }
+
+          async function clientSay(token, text, time) {
+            await sleep(240);
+            guard(token);
+            addBubble("out", text, time);
+          }
+
+          function askChoices(token, choices, variant, time) {
+            return new Promise(function (resolve, reject) {
+              if (!choices || !choices.length) {
+                reject(new Error("sem opções disponíveis"));
+                return;
+              }
+              var box = document.createElement("div");
+              box.className = "choices" + (variant ? " " + variant : "");
+              var chosen = false;
+              choices.forEach(function (choice) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.innerHTML = choice.sub
+                  ? '<span class="stack">' + choice.label + '<span class="sub">' + choice.sub + "</span></span>"
+                  : choice.label;
+                btn.addEventListener("click", function () {
+                  if (chosen) return;
+                  if (token !== runToken) { reject({ cancelled: true }); return; }
+                  chosen = true;
+                  box.classList.add("leaving");
+                  setTimeout(function () {
+                    if (box.parentNode) box.parentNode.removeChild(box);
+                  }, reduced ? 0 : 210);
+                  clientSay(token, choice.client, time).then(function () {
+                    resolve(choice);
+                  }, reject);
+                });
+                box.appendChild(btn);
+              });
+              chat.appendChild(box);
+              scrollChat();
+            });
+          }
+
+          /* Próximos 3 dias de abertura (segunda-feira encerrado; domingo só almoço). */
+          function nextDays() {
+            var days = [];
+            var d = new Date();
+            d.setDate(d.getDate() + 1);
+            var fmtBtn = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "short" });
+            var fmtFull = new Intl.DateTimeFormat("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+            var isTomorrow = true;
+            while (days.length < 3) {
+              if (d.getDay() !== 1) {
+                var isSun = d.getDay() === 0;
+                days.push({
+                  label: cap(fmtBtn.format(d).replace(/\.$/, "")),
+                  sub: isSun
+                    ? (isTomorrow ? "amanhã · só almoço" : "só almoço")
+                    : (isTomorrow ? "amanhã" : ""),
+                  full: cap(fmtFull.format(d)),
+                  isSunday: isSun,
+                  client: cap(fmtFull.format(d)) + ", por favor."
+                });
+              }
+              isTomorrow = false;
+              d.setDate(d.getDate() + 1);
+            }
+            return days;
+          }
+
+          async function pickDayAndTime(token, serviceId, time) {
+            setStep(2);
+            var dayQuestion = serviceId === "takeaway"
+              ? "Para que dia quer levantar o pedido?"
+              : "Para que dia pretende reservar?";
+            await shopSay(token, dayQuestion, time, 380);
+            guard(token);
+            var day = await askChoices(token, nextDays(), "", time);
+            guard(token);
+            var slots = day.isSunday ? SUNDAY_TIMES : REGULAR_TIMES;
+            var promptText = day.isSunday
+              ? "Ao domingo servimos apenas almoço. Estes são os horários disponíveis:"
+              : (serviceId === "takeaway"
+                  ? "Temos estas horas de levantamento livres:"
+                  : "Temos estas horas disponíveis nesse dia:");
+            await shopSay(token, promptText, time, 380);
+            guard(token);
+            var picked = await askChoices(token, slots.map(function (t) {
+              return { label: t, value: t, client: "Às " + t + ", por favor." };
+            }), "grid", time);
+            guard(token);
+            return { day: day, time: picked.value };
+          }
+
+          async function sendConfirmation(token, appt, time, changed) {
+            setStep(3);
+            var isGroup = appt.service.id === "group";
+            var isTakeaway = appt.service.id === "takeaway";
+            var title = changed
+              ? "✅ <strong>Horário alterado</strong>"
+              : (isGroup ? "✅ <strong>Pré-reserva registada</strong>" : (isTakeaway ? "✅ <strong>Pedido confirmado</strong>" : "✅ <strong>Reserva confirmada</strong>"));
+            var note = changed
+              ? "Fica atualizado para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Se precisar de alterar outra vez, basta responder aqui."
+              : (isTakeaway
+                  ? "Pode pagar por MB WAY ou no levantamento ao balcão. Se precisar de mudar a hora, responda a esta mensagem."
+                  : (isGroup
+                      ? "A gerência confirma o menu final e o sinal (se aplicável) antes do evento. Para ajustar o número de pessoas, responda aqui."
+                      : "Guardamos a mesa com 15 minutos de tolerância. Se precisar de alterar o número de pessoas ou a hora, basta responder aqui."));
+            var html = title +
+              '<div class="confirm-card">' +
+                "<div><span>Serviço</span>" + appt.service.name + "</div>" +
+                "<div><span>" + appt.service.detailLabel + "</span>" + appt.option.label + "</div>" +
+                "<div><span>" + appt.service.extraLabel + "</span>" + appt.extra.value + "</div>" +
+                "<div><span>" + appt.service.dateLabel + "</span>" + appt.slot.day.full + "</div>" +
+                "<div><span>Hora</span>" + appt.slot.time + "</div>" +
+                '<div class="total"><span>' + appt.service.estimateLabel + "</span>" + (changed && appt.service.id === "reservation" ? "Alterada (sem sinal)" : appt.option.estimate) + "</div>" +
+              "</div>" +
+              '<div style="margin-top:6px">' + note + "</div>";
+            await shopSay(token, html, time, 480);
+            guard(token);
+          }
+
+          async function run(token) {
+            setStep(1);
+            addDivider("Hoje · 22:54 — restaurante já fechado");
+
+            await shopSay(token,
+              "Olá! 👋 Bem-vindo(a) ao <strong>Restaurante Exemplo</strong>, aqui no Cartaxo. " +
+              "Sou o assistente virtual do restaurante e respondo de imediato, a qualquer hora — mesmo depois de fecharmos." +
+              '<span class="urgent-note">Alergias, intolerâncias alimentares ou grupos com mais de 8 pessoas: confirmamos sempre os detalhes diretamente com a cozinha.</span>',
+              "22:54", 520);
+            guard(token);
+            await shopSay(token, "Como podemos ajudar hoje?", "22:54", 340);
+            guard(token);
+
+            var serviceChoice = await askChoices(token, SERVICES.map(function (s) {
+              return { label: s.label, sub: s.sub, client: "Quero: " + s.label + ".", value: s };
+            }), "", "22:55");
+            guard(token);
+            var service = serviceChoice.value;
+
+            await shopSay(token, service.detailQuestion, "22:55", 380);
+            guard(token);
+            var optionChoice = await askChoices(token, service.options.map(function (o) {
+              return { label: o.label, sub: o.sub || "", client: o.client, value: o };
+            }), "", "22:55");
+            guard(token);
+            var option = optionChoice.value;
+
+            await shopSay(token, service.extraQuestion, "22:56", 380);
+            guard(token);
+            var extraChoice = await askChoices(token, service.extras, "", "22:56");
+            guard(token);
+
+            var slot = await pickDayAndTime(token, service.id, "22:56");
+            guard(token);
+
+            var appt = {
+              service: service,
+              option: option,
+              extra: extraChoice,
+              slot: slot
+            };
+            await sendConfirmation(token, appt, "22:57", false);
+            guard(token);
+
+            /* Lembrete no próprio dia — permite confirmar ou remarcar. */
+            var firstReminder = true;
+            while (true) {
+              await sleep(reduced ? 200 : 1400);
+              guard(token);
+              setStep(4);
+              var lunch = isLunchSlot(appt.slot.time);
+              var remTime = lunch ? "10:30" : "17:00";
+              var remReply = lunch ? "10:34" : "17:04";
+              var greet = lunch ? "Bom dia!" : "Boa tarde!";
+              var divLabel = firstReminder
+                ? (service.id === "takeaway" ? "Dia do pedido · " : (service.id === "group" ? "Dia do evento · " : "Dia da reserva · ")) + remTime
+                : "Horário atualizado · " + remTime;
+              addDivider(divLabel);
+
+              var remMsg = service.id === "takeaway"
+                ? greet + " ⏰ Lembrete do seu pedido de take-away (<strong>" + option.label + "</strong>), previsto para levantamento em <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Mantém a hora?"
+                : (service.id === "group"
+                    ? greet + " ⏰ Lembrete da sua pré-reserva (<strong>" + option.label + "</strong>) para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Mantemos tudo confirmado?"
+                    : greet + " ⏰ Lembrete da sua reserva no <strong>Restaurante Exemplo</strong>: <strong>" + option.label + "</strong> para <strong>" + appt.slot.day.full + " às " + appt.slot.time + "</strong>. Conseguem comparecer?");
+              await shopSay(token, remMsg, remTime, 600);
+              guard(token);
+
+              var answer = await askChoices(token, [
+                { label: "Sim, confirmo", client: "Sim, confirmo às " + appt.slot.time + ". Obrigado!", value: "confirm" },
+                { label: "Preciso de remarcar", client: "Afinal preciso de alterar o dia ou a hora.", value: "reschedule" }
+              ], "", remReply);
+              guard(token);
+
+              if (answer.value === "confirm") {
+                var okMsg = service.id === "takeaway"
+                  ? "Ótimo — fica tudo preparado a tempo às " + appt.slot.time + ". Até já! 🍽️"
+                  : "Ótimo — a sua mesa fica reservada às " + appt.slot.time + ". Até já! 🍽️";
+                await shopSay(token, okMsg, remReply, 420);
+                guard(token);
+                break;
+              }
+              var rescheduleMsg = service.id === "takeaway"
+                ? "Sem problema — obrigado por avisar a tempo. Escolha um novo dia para o levantamento:"
+                : "Sem problema — obrigado por avisar a tempo, assim libertamos a mesa. Escolha um novo dia:";
+              await shopSay(token, rescheduleMsg, remReply, 420);
+              guard(token);
+              appt.slot = await pickDayAndTime(token, service.id, remReply);
+              guard(token);
+              await sendConfirmation(token, appt, remReply, true);
+              guard(token);
+              firstReminder = false;
+            }
+
+            /* Pedido de avaliação depois da refeição/levantamento. */
+            await sleep(reduced ? 200 : 1400);
+            guard(token);
+            addDivider(service.id === "takeaway" ? "Depois do levantamento" : "Depois da refeição");
+            setStep(5);
+            var revHour = isLunchSlot(appt.slot.time) ? "16:15" : "23:10";
+            var revReply = isLunchSlot(appt.slot.time) ? "16:21" : "23:15";
+            await shopSay(token,
+              "Obrigado por escolher o <strong>Restaurante Exemplo</strong>! 💛 Se gostou da refeição, " +
+              "uma avaliação no Google ajuda outros clientes aqui no Cartaxo. Leva menos de um minuto:",
+              revHour, 600);
+            guard(token);
+            var review = await askChoices(token, [
+              { label: "⭐ Avaliar no Google", client: '<span class="stars">★★★★★</span> Comida excelente, bom ambiente e atendimento rápido!', value: "review" },
+              { label: "Agora não", client: "Agora não, obrigado.", value: "skip" }
+            ], "", revReply);
+            guard(token);
+
+            await shopSay(token,
+              review.value === "review"
+                ? "Muito obrigado pela avaliação! ⭐ Esperamos voltar a recebê-lo(a) em breve."
+                : "Sem problema nenhum. Obrigado pela visita e até breve! 👋",
+              revReply, 460);
+            guard(token);
+
+            finishSteps();
+            scrollChat();
+          }
+
+          function start() {
+            runToken += 1;
+            var token = runToken;
+            chat.innerHTML = "";
+            if (fineprint) fineprint.hidden = false;
+            if (restartBtn) restartBtn.classList.remove("attention");
+            if (statusEl) {
+              statusEl.textContent = "online · responde de imediato";
+              statusEl.classList.remove("typing");
+            }
+            try {
+              run(token).catch(function (err) {
+                if (err && err.cancelled) return;
+                if (token === runToken) showError(err);
+              });
+            } catch (err) {
+              if (!err || !err.cancelled) showError(err);
+            }
+          }
+
+          if (restartBtn) restartBtn.addEventListener("click", start);
+          start();
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
+</html>
